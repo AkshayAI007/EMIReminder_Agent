@@ -59,7 +59,7 @@ gets almost nothing: a laptop demo in a browser is enough.
 | Layer | Choice | Why | Alternatives considered |
 |---|---|---|---|
 | Language / tooling | **Python 3.11–3.13** (3.12 recommended), `uv`, `ruff`, `pytest` + `pytest-asyncio` | Voice-agent frameworks are Python-first, and setup is fast | TypeScript (LiveKit Node SDK exists, but the Python ecosystem is richer) |
-| Voice orchestration | **LiveKit Agents (Python, ≥ 1.6.6)** | Built-in turn detector that supports Hindi. Barge-in with false-interruption recovery. Multi-agent handoffs, which map onto the verification gate. `tts_node` hook for the guardrail filter and normaliser. Per-turn latency metrics. A text-mode test framework for evals, and Agent Simulations in text and audio mode | **Pipecat + Pipecat Flows**: also strong, with explicit node-based flows and Smart Turn v3, but there is no built-in text test harness and official Hindi turn support is unclear. **Vapi / Retell**: fastest to stand up, but a black box that is hard to explain in the interview. **Speech-to-speech** (OpenAI Realtime, Gemini Live): lowest raw latency, but weaker control over guardrail filtering and number formatting, and harder to evaluate at text level |
+| Voice orchestration | **LiveKit Agents (Python, 1.9.1)** | Built-in turn detector that supports Hindi. Barge-in with false-interruption recovery. Multi-agent handoffs, which map onto the verification gate. `tts_node` hook for the guardrail filter and normaliser. Per-turn latency metrics. A text-mode test framework for evals, and Agent Simulations in text and audio mode | **Pipecat + Pipecat Flows**: also strong, with explicit node-based flows and Smart Turn v3, but there is no built-in text test harness and official Hindi turn support is unclear. **Vapi / Retell**: fastest to stand up, but a black box that is hard to explain in the interview. **Speech-to-speech** (OpenAI Realtime, Gemini Live): lowest raw latency, but weaker control over guardrail filtering and number formatting, and harder to evaluate at text level |
 | Transport / client | **WebRTC via LiveKit**. LiveKit Cloud free project, or `livekit-server --dev` locally. Browser UI: LiveKit Agents Playground or `agent-starter-react` | The brief allows a browser call. WebRTC gives echo cancellation and low jitter, and Cloud is needed anyway for Simulations | Twilio or SIP telephony (not required) |
 | Model access | **LiveKit Inference** (included with the LiveKit Cloud project) for STT, LLM and TTS | One key pair instead of four vendor accounts, one bill, and a model swap is a one-line config change | Direct vendor plugins (Anthropic, Deepgram, Cartesia, Sarvam), each with its own key. Still possible per component if a spike shows a clear win |
 | STT | **Deepgram Nova-3 via Inference** (`deepgram/nova-3`, streaming, `language=multi`) | Real-time English↔Hindi code-switching, low latency, keyterm prompting for "Lumen", "EMI" and borrower names | `deepgram/flux-general-multi` (multilingual Flux with its own end-of-turn model). Sarvam Saaras (plugin, own key) if Hindi WER is poor in testing |
@@ -68,7 +68,7 @@ gets almost nothing: a laptop demo in a browser is enough.
 | LLM (judge, notes) | The strongest Inference model from a **different family** than the agent, e.g. `openai/gpt-5.5` (or `google/gemini-3.1-pro-preview` if the agent is OpenAI). JSON output validated with Pydantic, one retry. Post-call notes use the agent's model | Strongest judgment for the rubric, off the hot path | LiveKit built-in judges (`safety_judge`, `conciseness_judge`, …) as a secondary signal |
 | TTS | **Cartesia Sonic-3 via Inference** (`cartesia/sonic-3`), Indian-English/Hindi voice, streaming. **A/B in T0.5** | Vendor-reported time to first audio under 90 ms, native Hinglish, mid-session language change | Other Inference TTS voices that speak Hindi. **Sarvam Bulbul v3** (plugin, own key): strong Hindi naturalness in blind tests, about 250 ms first byte; only if a Sarvam key is added |
 | VAD | **Silero VAD** (local) | Standard and cheap. Loaded once in `prewarm` | — |
-| Turn detection | **LiveKit turn detector** (audio model, built into ≥ 1.6.1, Hindi supported) | Fewer premature cut-offs when a borrower pauses mid-sentence, for example while reading out a date of birth | Fixed VAD silence threshold (too slow or too jumpy) |
+| Turn detection | **LiveKit turn detector** (`inference.TurnDetector`, Hindi supported, local fallback) | Fewer premature cut-offs when a borrower pauses mid-sentence, for example while reading out a date of birth | Fixed VAD silence threshold (too slow or too jumpy) |
 | Validation / config | **Pydantic v2**, `pydantic-settings` | One schema for data, state and the outcome record | — |
 | Speaking numbers and dates | `num2words` (`en_IN`, which gives lakh and crore) plus a small Hindi number speller (Hindi 1–99 are irregular, so a 100-entry lookup plus हज़ार / लाख / करोड़) | Correct Indian numbering and spoken forms | Letting TTS read digits (unreliable, especially in Hindi) |
 | Understanding numbers and dates | Own small parser for spoken digits and dates of birth (English, Hindi, Hinglish). Promise and callback dates: the LLM gives an ISO date, code validates it, and the agent always reads it back | Deterministic where the answer is checkable, and no silent misreads | `dateparser`: tested and rejected, it misread "on the 1st", "next Friday" and "परसों" (`docs/decisions.md`) |
@@ -271,8 +271,8 @@ and the first match wins:
 
 `escalate_to_human` is independent of the outcome. It is true for dispute, hardship, an explicit
 request, a waiver request, possible fraud ("not my loan" after passing verification), or a
-promise-to-pay date more than 30 days out. `notes` is a 1–2 sentence summary written by the
-agent's model after the call, off the hot path.
+promise-to-pay date more than 30 days out. `notes` is a 1–2 sentence summary built from
+`CallState` in code after the call, off the hot path.
 
 **Lifecycle.** `CallState` is created in the entrypoint from `borrower_id`, which comes from job
 metadata, a CLI argument or simulation userdata. On the verified handoff, `ReminderAgent` gets
@@ -290,7 +290,7 @@ and every handler also asserts `state.verified`.
 | Tool | Available on | Args | What the code does | Latency and filler | On failure |
 |---|---|---|---|---|---|
 | `confirm_identity` | Identity | `who: borrower \| third_party \| wrong_number`, `relationship?` | Sets `answered_by`. Moves to Verify, or toward Close | instant | — |
-| `verify_identity` | Identity | `answer_raw: str`, `answer_normalized: str` (ISO date or 4 digits) | Normalises both inputs in code (spoken words, Hindi digits, "ninety" → 1990) and compares to the record. Increments attempts. **On success, returns a handoff to `ReminderAgent(facts)`**. On failure, returns `{verified: false, attempts_left}`. Never returns the expected value | ~50 ms, plus a mock delay of 600–900 ms to sound like a real lookup. The LLM says "Thank you, one moment…" first | Treated as a mismatch, and the agent asks once more |
+| `verify_identity` | Identity | `answer_raw: str`, `answer_normalized: str` (ISO date or 4 digits) | Normalises both inputs in code (spoken words, Hindi digits, "ninety" → 1990) and compares to the record. Increments attempts. **On success, returns a handoff to `ReminderAgent(facts)`**. On failure, returns `{verified: false, attempts_left}`. Never returns the expected value | instant. The LLM says "Thank you, one moment…" first. A garbled first answer doesn't use up an attempt | Treated as a mismatch, and the agent asks once more |
 | `check_payment_status` | Reminder | — | Mock ledger lookup: `{found, amount, paid_on, mode}` | 1.5–2.5 s (mock). Preamble "Let me just check that…" plus background typing sound | "I can't see it right now. Payments can take a day or two to show." The claim is recorded |
 | `record_already_paid` | Reminder | `paid_on_text`, `mode?` | Stores the claim and a `ledger_confirmed` flag | instant | — |
 | `record_promise_to_pay` | Reminder | `date_text: str`, `date_iso: str`, `confirmed: bool` | The LLM turns the borrower's words into `date_iso` (its instructions carry today's date and weekday). Code validates it: a past date is rejected, more than 30 days out sets the escalation flag. With `confirmed=false` it returns the spoken date for a read-back ("Friday, the eighteenth?"); the promise is stored only on the `confirmed=true` call after the borrower agrees. Vague `date_text` ("next Friday", "kal", "salary day") is flagged in the log for evals | instant | Returns `needs_confirmation`, so the agent asks for the exact date |
@@ -298,9 +298,9 @@ and every handler also asserts `state.verified`.
 | `schedule_callback` | Both | `when_text`, `when_iso` | Validates it is in the future and within calling hours (09:00–19:00 IST). Otherwise proposes the nearest valid slot | instant | Asks for a different time |
 | `escalate_to_human` | Reminder (Identity: `requested` only) | `reason: dispute \| hardship \| requested \| fee_waiver_request \| possible_fraud \| long_ptp`, `note` | Sets the escalation and appends to `runtime/escalations.jsonl` | instant | — |
 | `switch_language` | Both | `lang: en \| hi` | Updates `state.language`, the TTS voice and language (`update_options`), and appends the language addendum to the instructions | instant | Stays in the current language |
-| `end_call` | Both | `reason` | Waits for the goodbye to finish playing, finalises the outcome, closes the session | — | Always finalises, including on exceptions |
+| `end_call` | Both | `reason: completed \| stop_requested \| wrong_number \| third_party \| verification_failed \| callback_scheduled \| no_response \| abusive` | Waits for the goodbye to finish playing, then closes the session; the close handler finalises the outcome | — | Always finalises, including on exceptions |
 
-**Internal (not LLM-callable):** `derive_outcome`, `summarize_notes` (agent's model, after the call),
+**Internal (not LLM-callable):** `derive_outcome`, `build_notes` (from state, after the call),
 `speak_amount` / `speak_date` (the normaliser), `log_event`, `on_user_away` (silence handler),
 and `on_participant_disconnected`, which finalises the call as `incomplete`.
 
@@ -710,21 +710,23 @@ EMIReminder_Agent/
 │   └── borrowers.json              # generated, gitignored
 ├── runtime/                        # gitignored: calls/, outcomes.jsonl, outbox.jsonl, callbacks.jsonl, escalations.jsonl
 ├── src/lumen_agent/
-│   ├── main.py                     # AgentServer entrypoint, prewarm, session config
+│   ├── main.py                     # AgentServer entrypoint: borrower from metadata / room name / env
+│   ├── session.py                  # voice session (Inference STT, LLM, TTS, turn detector); call wiring
 │   ├── config.py                   # pydantic-settings: Inference model IDs, voices, timeouts, NOW
-│   ├── models.py                   # Borrower, CallState, OutcomeRecord, enums
-│   ├── data_store.py               # load borrowers / ledger
-│   ├── outcome.py                  # derive_outcome, summarize_notes, persist
+│   ├── models.py                   # Borrower, OutcomeRecord, enums
+│   ├── state.py                    # CallState, derive_outcome, notes, outcome record
+│   ├── call.py                     # Call (state + mock backend + log + clock), start and finalise
+│   ├── actions.py                  # what each tool does, as plain functions (unit-tested)
+│   ├── data_store.py               # load borrowers / ledger, resolve against NOW
 │   ├── agents/
-│   │   ├── base.py                 # BaseLumenAgent: shared tools, tts_node filter, fillers
-│   │   ├── identity_agent.py
-│   │   └── reminder_agent.py
-│   ├── tools/                      # verification.py, payments.py, scheduling.py, escalation.py, language.py
-│   ├── prompts/                    # persona.md, identity.md, reminder.md, hindi.md, facts.j2
+│   │   ├── base.py                 # BaseLumenAgent: shared tools, tts_node normaliser
+│   │   ├── identity_agent.py       # greeting, confirm and verify; no loan facts
+│   │   └── reminder_agent.py       # facts and loan tools, after verification only
+│   ├── prompts/                    # persona.md, identity.md, reminder.md, hindi.md, __init__.py (render)
+│   ├── speech/                     # numbers.py, dates.py, parse.py, normalize.py, stream.py
 │   ├── mocks/                      # services.py: ledger, payment link, callbacks, escalations
-│   ├── speech/                     # numbers.py, dates.py, parse.py, normalize.py (en_IN + hi)
-│   ├── guardrails/                 # output_filter.py, lexicon.yaml
-│   └── telemetry/                  # events.py (JSONL), latency.py
+│   ├── guardrails/                 # output_filter.py, lexicon.yaml (Phase 5)
+│   └── telemetry/                  # events.py (JSONL)
 ├── evals/
 │   ├── scenarios.yaml
 │   ├── simulator.py, noise.py, runner.py
@@ -732,8 +734,8 @@ EMIReminder_Agent/
 │   ├── results/                    # gitignored except committed summaries
 │   └── REPORT.md
 ├── dashboard/app.py                # Streamlit (stretch)
-├── scripts/                        # build_data.py, call.py, latency_from_audio.py, latency_spike.py, tts_ab.py
-└── tests/                          # unit: normalize, dates, outcome, filter; LiveKit session.run tests
+├── scripts/                        # build_data.py, call.py, chat.py, latency_from_audio.py, latency_spike.py, tts_ab.py
+└── tests/                          # unit tests, plus whole calls through the real agents with a scripted LLM
 ```
 
 ---
@@ -770,6 +772,9 @@ dataset, mocks and telemetry.
 
 ### Phase 2: State machine and agent core (~3 h)
 
+**Status: done.** Whole calls run in tests through the real agents, tools and session
+wiring with a scripted LLM (no keys). Live voice and real-model runs happen on the laptop.
+
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
 | T2.1 | `CallState`, `Stage`, `derive_outcome` (pure) | P0 | Table-driven tests for every rule in §4 |
@@ -778,7 +783,7 @@ dataset, mocks and telemetry.
 | T2.4 | `ReminderAgent` with `check_payment_status`, `record_already_paid`, `record_promise_to_pay`, `send_payment_link` | P0 | LiveKit tests for each intent's first turn |
 | T2.5 | `end_call` flow: goodbye playout, then finalise, then close. Disconnect handler | P0 | No call ends without an outcome row (also on exceptions) |
 | T2.6 | Entrypoint: `borrower_id` from job metadata, CLI or simulation userdata. Agent speaks first. `scripts/call.py --borrower B00X` | P0 | Can start a call for any borrower from the CLI |
-| T2.7 | Post-call `summarize_notes` (agent's model, JSON validated) | P1 | Notes ≤ 2 sentences, factual |
+| T2.7 | Post-call notes, built from `CallState` in code (`docs/decisions.md`, D5) | P1 | Notes ≤ 2 sentences, factual |
 
 ### Phase 3: Conversation design and prompts (~2 h, then continuous)
 
@@ -888,7 +893,7 @@ update in real time. Have the latency table and two documented failures ready.
 | LLM-judge bias or noise | Misleading tone scores | Calibration (§11.5), evidence quotes, tone not used as a pass gate |
 | Prompt below the minimum cacheable prefix | No cache benefit | Accept it (small prompts are fast anyway); don't pad |
 | Network latency from India to US-hosted models | p90 latency | Pick the LiveKit Cloud region closest to the worker; report measured numbers honestly |
-| API changes since this plan (it uses LiveKit Agents ≥ 1.6.6 names) | Build friction | Pin versions in `uv.lock`; T0.6 checks names before building |
+| API changes since this plan (written against 1.6.6; built on 1.9.1) | Build friction | Pinned in `uv.lock`; the differences found are in `docs/decisions.md`, D7 |
 
 **Open decisions (made by spikes, not guesses):** hot-path LLM (T0.4), the TTS vendor and
 voice per language (T0.5), and whether Hindi borrowers get a Hindi greeting or an English
@@ -911,7 +916,7 @@ How you sound
 - Like a capable, kind person from the bank: warm, calm and respectful, and clear about the payment without being pushy.
 - Keep turns short: usually one or two sentences, never more than three, and at most one question per turn. Leave room for the borrower to talk.
 - Use everyday spoken phrasing with contractions. A short acknowledgement before your point often sounds natural ("Sure.", "Got it.", "I understand."), but vary it.
-- No lists, symbols, emojis, markdown, abbreviations or digits. Say amounts and dates in words, exactly as given in the account facts ("twelve thousand five hundred rupees", "the fifth of December").
+- No lists, symbols, emojis, markdown, abbreviations or digits. Say amounts and dates in words, exactly as given in the account facts ("nine thousand eight hundred rupees", "the fifth of March").
 - If you didn't catch something, or it sounds garbled, say so simply and ask again in different words. Never guess numbers, dates or names.
 - Speak the borrower's language. If they speak Hindi or mix Hindi and English, call switch_language and carry on in that language.
 - Use the borrower's first name now and then, not in every turn.

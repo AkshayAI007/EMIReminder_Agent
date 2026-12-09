@@ -27,7 +27,7 @@ class EventLogger:
         self.path = (runtime_dir or get_settings().runtime_dir) / "calls" / f"{call_id}.jsonl"
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
-    def log(self, kind: str, **data: Any) -> None:
+    def log(self, kind: str, /, **data: Any) -> None:
         row = {"ts": now().isoformat(), "call_id": self.call_id, "kind": kind, **data}
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, default=str, ensure_ascii=False) + "\n")

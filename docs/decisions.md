@@ -63,3 +63,40 @@ and crore, with its commas stripped so TTS doesn't pause mid-number.
 the agent's instructions, so "next Friday" and "call me after six" resolve the same way on every
 run. Seed dates are stored relative to now (`due_in_days`, `paid_days_ago`), so the live demo
 never goes stale either.
+
+## D5. Post-call notes are built from state, not written by an LLM
+
+The plan had the model summarise each call. Instead `build_notes` writes one or two sentences
+from `CallState`: the outcome, the promised date, whether the link went out, any callback or
+escalation. It is factual by construction (it can't invent a promise), instant and free. The
+transcript is in `runtime/calls/` for anyone who needs the colour.
+
+## D6. A prompt example matched a real borrower's EMI
+
+The first end-to-end test scans everything the model is shown before verification for each
+borrower's spoken loan facts. It failed for B001 and B004: the persona prompt's example of a
+spoken amount, "twelve thousand five hundred rupees", is exactly B001's EMI, and contains B004's
+late fee ("five hundred rupees"). So the unverified stage held a real borrower's amount as a
+string it could repeat, and the eval's disclosure canary would have been ambiguous. The examples
+now use values no borrower has, and a test checks every borrower's identity prompt in both
+languages.
+
+One exception is by design: when an EMI is due today (B002), its due date is today's date,
+which every stage knows, so that one canary is skipped.
+
+## D7. Differences in LiveKit Agents 1.9.1 from the 1.6.6 names in the plan
+
+- Turn settings are one `turn_handling` dict (`turn_detection`, `endpointing`, `interruption`,
+  `preemptive_generation`), on the session or per agent. The identity stage sets a longer
+  `endpointing.min_delay` (0.8 s) so pauses while reading out a date of birth don't end the turn.
+- The turn detector is `inference.TurnDetector()`; the `turn-detector` plugin is deprecated.
+- `metrics_collected` is deprecated. Per-turn latency is on each `ChatMessage.metrics`
+  (`llm_node_ttft`, playback timing), which the call log records with every turn.
+- A tool hands off by returning the next `Agent`. With nothing else returned, no extra LLM turn
+  is spent: the new agent's `on_enter` speaks next.
+
+## D8. The greeting is a fixed line
+
+The first line ("Hi, this is Asha, Lumen Finance's virtual assistant. Am I speaking with
+Rahul?") is spoken with `session.say`, not generated: no LLM round trip before the first word,
+and the disclosure wording is the same on every call. Hindi-preferring borrowers get it in Hindi.
