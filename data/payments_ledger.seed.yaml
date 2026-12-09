@@ -1,0 +1,11 @@
+# Recent payments the mock "check payment status" lookup can find. paid_days_ago is relative to now.
+- loan_id: LF-CL-760158  # B007 Vikram: paid yesterday
+  amount: 15200
+  paid_days_ago: 1
+  mode: upi
+  reference: UPI-883104727719
+- loan_id: LF-PL-200341  # B001 Rahul: last month's EMI, to show the lookup ignores older payments
+  amount: 12500
+  paid_days_ago: 27
+  mode: auto_debit
+  reference: NACH-55120981

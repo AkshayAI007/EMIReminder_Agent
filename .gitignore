@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime output (calls, outcomes, outbox, queues) and generated data
+runtime/
+data/borrowers.json
+evals/results/*
+!evals/results/.gitkeep
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
