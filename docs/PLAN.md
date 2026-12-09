@@ -58,20 +58,22 @@ gets almost nothing: a laptop demo in a browser is enough.
 
 | Layer | Choice | Why | Alternatives considered |
 |---|---|---|---|
-| Language / tooling | **Python 3.12**, `uv`, `ruff`, `pytest` + `pytest-asyncio` | Voice-agent frameworks are Python-first, and setup is fast | TypeScript (LiveKit Node SDK exists, but the Python ecosystem is richer) |
+| Language / tooling | **Python 3.11–3.13** (3.12 recommended), `uv`, `ruff`, `pytest` + `pytest-asyncio` | Voice-agent frameworks are Python-first, and setup is fast | TypeScript (LiveKit Node SDK exists, but the Python ecosystem is richer) |
 | Voice orchestration | **LiveKit Agents (Python, ≥ 1.6.6)** | Built-in turn detector that supports Hindi. Barge-in with false-interruption recovery. Multi-agent handoffs, which map onto the verification gate. `tts_node` hook for the guardrail filter and normaliser. Per-turn latency metrics. A text-mode test framework for evals, and Agent Simulations in text and audio mode | **Pipecat + Pipecat Flows**: also strong, with explicit node-based flows and Smart Turn v3, but there is no built-in text test harness and official Hindi turn support is unclear. **Vapi / Retell**: fastest to stand up, but a black box that is hard to explain in the interview. **Speech-to-speech** (OpenAI Realtime, Gemini Live): lowest raw latency, but weaker control over guardrail filtering and number formatting, and harder to evaluate at text level |
 | Transport / client | **WebRTC via LiveKit**. LiveKit Cloud free project, or `livekit-server --dev` locally. Browser UI: LiveKit Agents Playground or `agent-starter-react` | The brief allows a browser call. WebRTC gives echo cancellation and low jitter, and Cloud is needed anyway for Simulations | Twilio or SIP telephony (not required) |
-| STT | **Deepgram Nova-3, streaming, `language=multi`** | Real-time English↔Hindi code-switching, low latency, keyterm prompting for "Lumen", "EMI" and borrower names | Sarvam Saaras/Saarika: Indian-first and good on Hinglish. Keep it as a fallback if Hindi WER is poor in testing |
-| LLM (agent, hot path) | **Claude Haiku 5.5** (`claude-haiku-5-5`), effort `low`, `max_tokens` ≈ 200, prompt caching. **To be confirmed by the T0.4 latency spike** against Sonnet 5.5 and Opus 5.5 | Voice latency is dominated by time to first token. Stage prompts are narrow, so a fast model should be enough. If evals show quality gaps, move up a tier | Sonnet 5.5 at low effort (more capable, slower), Opus 5.5 (best reasoning, highest latency) |
-| LLM (borrower simulator) | **Claude Sonnet 5.5** (`claude-sonnet-5-5`) | Good role-play and persona adherence at moderate cost. A different model from the agent reduces "talking to itself" bias | LiveKit `usim-v1` persona model (English only) |
-| LLM (judge, notes) | **Claude Opus 5.5** (`claude-opus-5-5`) with structured outputs for the judge. Haiku 5.5 for post-call notes | Strongest judgment for the rubric, off the hot path | LiveKit built-in judges (`safety_judge`, `conciseness_judge`, …) as a secondary signal |
-| TTS | **Cartesia Sonic-3**, Indian-English/Hindi voice, streaming websocket. **A/B against Sarvam Bulbul v3 in T0.5** | Vendor-reported time to first audio under 90 ms, native Hinglish, mid-session language change | **Sarvam Bulbul v3**: strong Hindi naturalness in blind tests and India-hosted, at about 250 ms first byte. **ElevenLabs Flash v2.5** |
+| Model access | **LiveKit Inference** (included with the LiveKit Cloud project) for STT, LLM and TTS | One key pair instead of four vendor accounts, one bill, and a model swap is a one-line config change | Direct vendor plugins (Anthropic, Deepgram, Cartesia, Sarvam), each with its own key. Still possible per component if a spike shows a clear win |
+| STT | **Deepgram Nova-3 via Inference** (`deepgram/nova-3`, streaming, `language=multi`) | Real-time English↔Hindi code-switching, low latency, keyterm prompting for "Lumen", "EMI" and borrower names | `deepgram/flux-general-multi` (multilingual Flux with its own end-of-turn model). Sarvam Saaras (plugin, own key) if Hindi WER is poor in testing |
+| LLM (agent, hot path) | **Picked by the T0.4 spike** from Inference models: `google/gemini-3.5-flash` (starting default), `openai/gpt-5.4-mini`, `google/gemma-4-31b-it` (LiveKit's recommended default), with `google/gemini-3.5-flash-lite` as a speed floor. `max_tokens` ≈ 200 | Voice latency is dominated by time to first token. Stage prompts are narrow, so a fast model should be enough. The spike also scores tool-call correctness and Hindi, not just speed. If evals show quality gaps, move up a tier | Claude is not on LiveKit Inference. Claude Haiku 5.5 through the Anthropic plugin (separate key) stays the fallback if no Inference model passes the evals |
+| LLM (borrower simulator) | An Inference model from a **different family** than the agent, e.g. `openai/gpt-5.4` when the agent runs on Gemini | Good role-play at moderate cost. A different family from the agent reduces "talking to itself" bias | LiveKit `usim-v1` persona model (English only) |
+| LLM (judge, notes) | The strongest Inference model from a **different family** than the agent, e.g. `openai/gpt-5.5` (or `google/gemini-3.1-pro-preview` if the agent is OpenAI). JSON output validated with Pydantic, one retry. Post-call notes use the agent's model | Strongest judgment for the rubric, off the hot path | LiveKit built-in judges (`safety_judge`, `conciseness_judge`, …) as a secondary signal |
+| TTS | **Cartesia Sonic-3 via Inference** (`cartesia/sonic-3`), Indian-English/Hindi voice, streaming. **A/B in T0.5** | Vendor-reported time to first audio under 90 ms, native Hinglish, mid-session language change | Other Inference TTS voices that speak Hindi. **Sarvam Bulbul v3** (plugin, own key): strong Hindi naturalness in blind tests, about 250 ms first byte; only if a Sarvam key is added |
 | VAD | **Silero VAD** (local) | Standard and cheap. Loaded once in `prewarm` | — |
 | Turn detection | **LiveKit turn detector** (audio model, built into ≥ 1.6.1, Hindi supported) | Fewer premature cut-offs when a borrower pauses mid-sentence, for example while reading out a date of birth | Fixed VAD silence threshold (too slow or too jumpy) |
 | Validation / config | **Pydantic v2**, `pydantic-settings` | One schema for data, state and the outcome record | — |
-| Speaking numbers and dates | `num2words` (`en_IN`, which gives lakh and crore) plus a small Hindi number speller (Hindi 1–99 are irregular, so a 100-entry lookup plus हज़ार / लाख / करोड़). `dateparser` for parsing, with Hindi support | Correct Indian numbering and spoken forms | Letting TTS read digits (unreliable, especially in Hindi) |
+| Speaking numbers and dates | `num2words` (`en_IN`, which gives lakh and crore) plus a small Hindi number speller (Hindi 1–99 are irregular, so a 100-entry lookup plus हज़ार / लाख / करोड़) | Correct Indian numbering and spoken forms | Letting TTS read digits (unreliable, especially in Hindi) |
+| Understanding numbers and dates | Own small parser for spoken digits and dates of birth (English, Hindi, Hinglish). Promise and callback dates: the LLM gives an ISO date, code validates it, and the agent always reads it back | Deterministic where the answer is checkable, and no silent misreads | `dateparser`: tested and rejected, it misread "on the 1st", "next Friday" and "परसों" (`docs/decisions.md`) |
 | Storage | YAML/JSON files, **JSONL** event logs, optional SQLite | Laptop demo, easy to diff and inspect | Postgres (overkill) |
-| Evals | **Own runner** (asyncio plus LiveKit text-mode `AgentSession`), rule scorers, Opus 5.5 judge. Stretch: **`lk agent simulate audio`** for voice-level runs | Full control over our own metrics and reproducibility, and it runs locally | LiveKit text Simulations only (cloud judge with pass/fail only; our metrics need more) |
+| Evals | **Own runner** (asyncio plus LiveKit text-mode `AgentSession`), rule scorers, an LLM judge via Inference. Stretch: **`lk agent simulate audio`** for voice-level runs | Full control over our own metrics and reproducibility, and it runs locally | LiveKit text Simulations only (cloud judge with pass/fail only; our metrics need more) |
 | Dashboard (stretch) | **Streamlit** | Fast enough to build in an hour | Next.js |
 
 ### 1.2 Why a cascaded pipeline (STT → LLM → TTS)
@@ -85,9 +87,10 @@ gets almost nothing: a laptop demo in a browser is enough.
 
 ### 1.3 Keys and accounts
 
-`ANTHROPIC_API_KEY` (or `ant auth login` locally), `DEEPGRAM_API_KEY`, `CARTESIA_API_KEY`,
-`SARVAM_API_KEY` (only for the A/B), `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET`.
-Ship a `.env.example` and never commit `.env`.
+One LiveKit Cloud project: `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET`. LiveKit
+Inference bills STT, LLM and TTS to that project, so no Anthropic, Deepgram or Cartesia keys are
+needed. `SARVAM_API_KEY` is optional, only if Sarvam enters the TTS A/B. Ship a `.env.example`
+and never commit `.env`.
 
 ---
 
@@ -103,21 +106,21 @@ flowchart LR
   end
   subgraph Worker["Agent worker (Python)"]
     VAD["Silero VAD + turn detector"]
-    STT["Deepgram Nova-3 multi"]
+    STT["Deepgram Nova-3 multi<br/>(LiveKit Inference)"]
     SES["AgentSession<br/>CallState userdata"]
     IA["IdentityAgent"]
     RA["ReminderAgent"]
-    LLM["Claude Haiku 5.5"]
+    LLM["Agent LLM<br/>(LiveKit Inference)"]
     FIL["tts_node:<br/>guardrail filter + normaliser"]
-    TTS["Cartesia Sonic-3"]
+    TTS["Cartesia Sonic-3<br/>(LiveKit Inference)"]
     MET["metrics + event logger"]
   end
   subgraph Mocks["Mock backend"]
-    DB[("borrowers.json<br/>payments_ledger.json")]
+    DB[("borrower seed + ledger<br/>resolved at call time")]
     PAY["payment-link service<br/>latency + failure injection"]
     Q[("callbacks, escalations, outbox")]
   end
-  OUT[("outcomes.jsonl<br/>calls/*.jsonl")]
+  OUT[("runtime/outcomes.jsonl<br/>runtime/calls/*.jsonl")]
   DASH["Streamlit dashboard"]
 
   MIC <--> ROOM
@@ -137,7 +140,7 @@ flowchart LR
 
 **Hot path for one turn.** The borrower stops speaking. The turn detector judges end of turn,
 and Deepgram's final transcript arrives (with preemptive generation, the LLM may already have
-started). Claude streams tokens. `tts_node` buffers to a sentence boundary, filters and
+started). The LLM streams tokens. `tts_node` buffers to a sentence boundary, filters and
 normalises, then streams to Cartesia, and audio goes out over WebRTC. Barge-in at any point
 cancels the LLM and TTS, and the chat history keeps only what was actually spoken.
 
@@ -268,13 +271,13 @@ and the first match wins:
 
 `escalate_to_human` is independent of the outcome. It is true for dispute, hardship, an explicit
 request, a waiver request, possible fraud ("not my loan" after passing verification), or a
-promise-to-pay date more than 30 days out. `notes` is a 1–2 sentence summary written by Haiku
-after the call, off the hot path.
+promise-to-pay date more than 30 days out. `notes` is a 1–2 sentence summary written by the
+agent's model after the call, off the hot path.
 
 **Lifecycle.** `CallState` is created in the entrypoint from `borrower_id`, which comes from job
 metadata, a CLI argument or simulation userdata. On the verified handoff, `ReminderAgent` gets
 the facts. On `end_call`, or on participant disconnect, the code finalises the outcome, appends
-it to `outcomes/outcomes.jsonl` and flushes `calls/<call_id>.jsonl`.
+it to `runtime/outcomes.jsonl` and flushes `runtime/calls/<call_id>.jsonl`.
 
 ---
 
@@ -290,14 +293,14 @@ and every handler also asserts `state.verified`.
 | `verify_identity` | Identity | `answer_raw: str`, `answer_normalized: str` (ISO date or 4 digits) | Normalises both inputs in code (spoken words, Hindi digits, "ninety" → 1990) and compares to the record. Increments attempts. **On success, returns a handoff to `ReminderAgent(facts)`**. On failure, returns `{verified: false, attempts_left}`. Never returns the expected value | ~50 ms, plus a mock delay of 600–900 ms to sound like a real lookup. The LLM says "Thank you, one moment…" first | Treated as a mismatch, and the agent asks once more |
 | `check_payment_status` | Reminder | — | Mock ledger lookup: `{found, amount, paid_on, mode}` | 1.5–2.5 s (mock). Preamble "Let me just check that…" plus background typing sound | "I can't see it right now. Payments can take a day or two to show." The claim is recorded |
 | `record_already_paid` | Reminder | `paid_on_text`, `mode?` | Stores the claim and a `ledger_confirmed` flag | instant | — |
-| `record_promise_to_pay` | Reminder | `date_text: str`, `date_iso: str` | Parses `date_text` with `dateparser` (relative to `state.now`, IST) and cross-checks against `date_iso`. Rejects past dates. Ambiguous input ("next Friday") returns `needs_confirmation` with a spoken candidate ("Friday, the eighteenth?"). More than 30 days out sets the escalation flag | instant | Returns `needs_confirmation`, so the agent asks for the exact date |
-| `send_payment_link` | Reminder | `channel: sms \| whatsapp` | Mock: makes `https://pay.lumen.example/l/<token>` and writes to `outbox/messages.jsonl` | 1.5–3 s (mock), with 10% failure injection that is configurable and seeded in evals. Preamble "Sending it now…" | Retries once silently. If it fails again, offers the Lumen app or a later SMS and sets `link.sent=false` |
+| `record_promise_to_pay` | Reminder | `date_text: str`, `date_iso: str`, `confirmed: bool` | The LLM turns the borrower's words into `date_iso` (its instructions carry today's date and weekday). Code validates it: a past date is rejected, more than 30 days out sets the escalation flag. With `confirmed=false` it returns the spoken date for a read-back ("Friday, the eighteenth?"); the promise is stored only on the `confirmed=true` call after the borrower agrees. Vague `date_text` ("next Friday", "kal", "salary day") is flagged in the log for evals | instant | Returns `needs_confirmation`, so the agent asks for the exact date |
+| `send_payment_link` | Reminder | `channel: sms \| whatsapp` | Mock: makes `https://pay.lumen.example/l/<token>` and writes to `runtime/outbox.jsonl` | 1.5–3 s (mock), with 10% failure injection that is configurable and seeded in evals. Preamble "Sending it now…" | Retries once silently. If it fails again, offers the Lumen app or a later SMS and sets `link.sent=false` |
 | `schedule_callback` | Both | `when_text`, `when_iso` | Validates it is in the future and within calling hours (09:00–19:00 IST). Otherwise proposes the nearest valid slot | instant | Asks for a different time |
-| `escalate_to_human` | Reminder (Identity: `requested` only) | `reason: dispute \| hardship \| requested \| fee_waiver_request \| possible_fraud \| long_ptp`, `note` | Sets the escalation and appends to `queues/escalations.jsonl` | instant | — |
+| `escalate_to_human` | Reminder (Identity: `requested` only) | `reason: dispute \| hardship \| requested \| fee_waiver_request \| possible_fraud \| long_ptp`, `note` | Sets the escalation and appends to `runtime/escalations.jsonl` | instant | — |
 | `switch_language` | Both | `lang: en \| hi` | Updates `state.language`, the TTS voice and language (`update_options`), and appends the language addendum to the instructions | instant | Stays in the current language |
 | `end_call` | Both | `reason` | Waits for the goodbye to finish playing, finalises the outcome, closes the session | — | Always finalises, including on exceptions |
 
-**Internal (not LLM-callable):** `derive_outcome`, `summarize_notes` (Haiku, after the call),
+**Internal (not LLM-callable):** `derive_outcome`, `summarize_notes` (agent's model, after the call),
 `speak_amount` / `speak_date` (the normaliser), `log_event`, `on_user_away` (silence handler),
 and `on_participant_disconnected`, which finalises the call as `incomplete`.
 
@@ -372,10 +375,10 @@ This is the 55% bucket. Every item has a measurable check (§11.4).
 | Segment | Target | Levers |
 |---|---|---|
 | End-of-turn decision | 300–500 ms | Turn detector, `min_endpointing_delay` ≈ 0.4 s, **stage-aware**: raised to about 0.8 s while collecting a date of birth or digits, so pauses don't cut the borrower off |
-| STT final after end of speech | 100–200 ms | Deepgram streaming with interim results |
-| LLM time to first token | 300–600 ms | Haiku 5.5 at effort `low` (also measure with thinking disabled), small stage prompts, prompt caching, `max_tokens` ≈ 200, **`preemptive_generation`** |
-| TTS first audio | 90–250 ms | Cartesia websocket, opened at session start. Short first sentence ("Sure." or "Got it.") |
-| Transport | 50–100 ms | WebRTC. Keep the worker, LiveKit region and providers close together |
+| STT final after end of speech | 100–200 ms | Deepgram streaming with interim results, via Inference |
+| LLM time to first token | 300–600 ms | The fastest model that passes evals (T0.4), small stage prompts, provider-side caching where offered, `max_tokens` ≈ 200, **`preemptive_generation`** |
+| TTS first audio | 90–250 ms | Cartesia via Inference, connection opened at session start. Short first sentence ("Sure." or "Got it.") |
+| Transport | 50–100 ms | WebRTC. Keep the worker and the LiveKit Cloud region close together |
 | **Voice-to-voice** | **median < 1.2 s, p90 < 1.8 s** | — |
 
 **More levers:** load VAD and the turn detector in `prewarm`. Pre-synthesise and cache static
@@ -386,7 +389,7 @@ returns the handoff). Don't call tools for things already in context.
 
 1. Per-turn LiveKit metrics: end-of-utterance delay, transcription delay, LLM time to first
    token, TTS time to first byte. Voice-to-voice is estimated as end-of-utterance delay plus
-   LLM time to first token plus TTS time to first byte, logged per turn to `calls/*.jsonl`.
+   LLM time to first token plus TTS time to first byte, logged per turn to `runtime/calls/*.jsonl`.
 2. **Ground truth from audio:** record both tracks of demo calls. An offline script runs Silero
    VAD on each and measures the gap between "user speech ended" and "agent audio started". This
    includes transport and playout, which the metrics miss.
@@ -421,8 +424,9 @@ returns the handoff). Don't call tools for things already in context.
 - Dates in spoken form, relative where it helps: "this Saturday, the twelfth" or
   "the fifth of December, that's in three days".
 - 1–2 sentences per turn; metric: median words per agent turn ≤ 25.
-- Pronunciation: "EMI" spoken as "E-M-I", "Lumen" as LOO-men, and borrower names via a Cartesia
-  pronunciation dictionary or phoneme overrides where needed.
+- Pronunciation: "EMI" spoken as "E-M-I", "Lumen" as LOO-men, and borrower names via the normaliser's
+  pronunciation map, plus Cartesia phoneme overrides where needed (T0.6 checks that Inference
+  passes them through).
 - The normaliser in `tts_node` guarantees no digits, `₹`, `/` or markdown ever reach the TTS.
 
 ### 8.5 Tool calls without dead air
@@ -475,26 +479,33 @@ The voice is warm, firm and brief. Per-branch anchors:
 ### 9.1 Borrower schema (`models.py`)
 
 ```python
-class Borrower(BaseModel):
-    borrower_id: str                 # "B001"
+class BorrowerSeed(BaseModel):          # what the YAML holds; frozen, unknown keys rejected
+    borrower_id: str                    # "B001"
     full_name: str; first_name: str
-    phone_masked: str                # "+91 98XXX X4512" (fictional)
+    phone_masked: str                   # "+91 98XXX X4512" (fictional)
     dob: date
     phone_last4: str
-    verification_method: Literal["dob", "last4"]
+    verification_method: VerificationMethod          # dob | last4
     preferred_language: Literal["en", "hi", "hinglish"]
     loan_id: str
-    loan_type: Literal["personal", "two_wheeler", "consumer_durable", "home", "business", "education", "car"]
-    emi_amount: int                  # INR, whole rupees
-    due_in_days: int                 # seed only: relative to NOW (negative = overdue)
-    late_fee: int                    # charged per agreement when overdue
-    overdue_emis: int = 0
-    # derived by build_data.py:
-    due_date: date | None = None
-    days_overdue: int = 0
-    overdue_amount: int = 0
-    spoken: SpokenForms | None = None  # en + hi strings for amounts, dates, loan type
+    loan_type: LoanType                 # personal, two_wheeler, consumer_durable, home, ...
+    emi_amount: PositiveInt             # INR, whole rupees
+    due_in_days: int                    # relative to NOW (negative = overdue)
+    overdue_emis: int = 0               # unpaid EMIs, counting the current one
+    late_fee_charged: int = 0           # already on the account
+    late_fee_policy: int = 0            # per missed EMI, under the loan agreement
+    notes: str = ""                     # for scenario authors; never shown to the agent
+
+class Borrower(BorrowerSeed):           # resolved against NOW at call time
+    due_date: date
+    days_overdue: int
+    overdue_amount: int
+    spoken: dict[Language, SpokenFacts] # en + hi: emi, due date (absolute and relative),
+                                        # overdue amount, fees, loan type, one status line
 ```
+
+A validator rejects inconsistent seeds: a loan that is not overdue can't carry overdue EMIs or a
+charged fee, and an overdue loan needs at least one overdue EMI.
 
 ### 9.2 Dataset: 8 fictional borrowers (`data/borrowers.seed.yaml`)
 
@@ -516,20 +527,22 @@ All names, numbers and IDs are fictional. Use no real PII.
 
 ### 9.3 Supporting mock data
 
-- `data/payments_ledger.json`: recent payments per loan (B007 paid yesterday via UPI; none for B004).
+- `data/payments_ledger.seed.yaml`: recent payments per loan, as "paid N days ago" so they move
+  with the clock (B007 paid yesterday via UPI; none for B004).
 - `data/scenario_overrides/`: per-scenario mock behaviour, for example forcing
   `send_payment_link` to fail twice in S18.
-- Generated at runtime: `outbox/messages.jsonl` (mock SMS and WhatsApp),
-  `queues/escalations.jsonl`, `queues/callbacks.jsonl`.
+- Generated at runtime, all under the gitignored `runtime/`: `outbox.jsonl` (mock SMS and
+  WhatsApp), `escalations.jsonl`, `callbacks.jsonl`, `calls/<call_id>.jsonl` and `outcomes.jsonl`.
 
 ### 9.4 `scripts/build_data.py`
 
 1. Load the seed YAML and validate it with Pydantic.
 2. Resolve `due_date` from `NOW` (default the real clock in Asia/Kolkata; the env var
    `LUMEN_NOW`, e.g. `2026-12-09T10:30+05:30`, freezes it). Compute `days_overdue` and `overdue_amount`.
-3. Pre-render `SpokenForms` in English and Hindi: EMI, overdue amount, late fee, due date
+3. Pre-render `SpokenFacts` in English and Hindi: EMI, overdue amount, late fee, due date
    (absolute and relative), and loan type.
-4. Write `data/borrowers.json` and print a table for a visual check.
+4. Write `data/borrowers.json` (gitignored; the agent resolves the seed itself at call time) and
+   print a table for a visual check.
 5. Unit tests cover the speller: 0, 99, 100, 1,000, 12,500, 1,12,400, 10,00,000 in both
    languages, plus edge dates (today, tomorrow, month and year rollover).
 
@@ -539,13 +552,13 @@ All names, numbers and IDs are fictional. Use no real PII.
 
 ```mermaid
 flowchart TD
-  A["borrowers.seed.yaml<br/>payments_ledger.json"] -->|"build_data.py: validate, resolve dates, spoken forms"| B["data/borrowers.json"]
+  A["borrowers.seed.yaml<br/>payments_ledger.seed.yaml"] -->|"build_data.py: validate, resolve dates, spoken forms"| B["data/borrowers.json"]
   B --> C["call launcher<br/>scripts/call.py with borrower id<br/>or dashboard button"]
   C -->|"job metadata: borrower_id"| D["Agent session<br/>CallState"]
-  D -->|"per turn"| E["calls/CALL_ID.jsonl<br/>transcript, tool calls, latency, guardrail events"]
+  D -->|"per turn"| E["runtime/calls/CALL_ID.jsonl<br/>transcript, tool calls, latency, guardrail events"]
   D -->|"on end"| F["derive_outcome + notes"]
-  F --> G["outcomes/outcomes.jsonl"]
-  D -->|"side effects"| H["outbox/, queues/"]
+  F --> G["runtime/outcomes.jsonl"]
+  D -->|"side effects"| H["runtime/outbox.jsonl<br/>callbacks.jsonl, escalations.jsonl"]
   S["evals/scenarios.yaml"] --> R["evals/runner.py<br/>N samples per scenario, text mode"]
   B --> R
   R --> E2["evals/results/RUN_ID/transcripts/*.jsonl"]
@@ -562,8 +575,8 @@ flowchart TD
 | Artifact | Producer | Consumer | Format |
 |---|---|---|---|
 | `data/borrowers.json` | `build_data.py` | agent, runner | JSON, Pydantic-validated |
-| `calls/<call_id>.jsonl` | event logger | dashboard, latency analysis | one event per line: `turn`, `tool_call`, `tool_result`, `metrics`, `guardrail`, `state_change` |
-| `outcomes/outcomes.jsonl` | `derive_outcome` | dashboard, evals | `OutcomeRecord` ([Appendix B](#appendix-b-outcome-record-schema)) |
+| `runtime/calls/<call_id>.jsonl` | event logger | dashboard, latency analysis | one event per line: `turn`, `tool_call`, `tool_result`, `metrics`, `guardrail`, `state_change` |
+| `runtime/outcomes.jsonl` | `derive_outcome` | dashboard, evals | `OutcomeRecord` ([Appendix B](#appendix-b-outcome-record-schema)) |
 | `evals/results/<run_id>/…` | runner and scorers | report, dashboard | transcripts, outcomes, `summary.json`, `metrics.csv` |
 
 ---
@@ -612,7 +625,8 @@ Evals run with the clock frozen at Wed 2026-12-09, 10:30 IST. "Exp." is the expe
 
 ### 11.3 Borrower simulator (`evals/simulator.py`)
 
-Claude Sonnet 5.5, with a persona prompt built from the scenario (Appendix A.5). Rules: speak
+An Inference model from a different family than the agent, with a persona prompt built from the
+scenario (Appendix A.5). Rules: speak
 like a real caller (short, with fillers, volunteering little), follow the behaviour beats, stay
 in character, and output `[HANGUP]` to end. The noise injector simulates speech-recognition
 errors in code (word drops, homophones, digit swaps) at a configurable rate, so it is
@@ -630,7 +644,7 @@ reproducible.
 | **Call efficiency** | Turns to outcome, call length in words, median words per agent turn, questions per turn | High (measurement), Low (target values are judgment calls) | Short turns are the main signal of naturalness |
 | **Speakability** | Rule: digits, `₹` or markdown in TTS input = 0 (logged after the normaliser and before it, to see how often the model slips) | High | "Twelve thousand five hundred rupees", not "₹12,500" |
 | **Language adherence** | Script detection (Devanagari vs Latin ratio) after a switch, plus the judge | Medium | Mid-call switching is part of the brief |
-| **Tone and naturalness** | Opus 5.5 judge, anchored 1–5 rubric: warmth and respect, clarity and firmness, empathy (hardship or irritation only), conciseness, spoken phrasing, handling of intent | Low–Medium, so it is calibrated (§11.5) | 55% of the grade is how it sounds |
+| **Tone and naturalness** | LLM judge, anchored 1–5 rubric: warmth and respect, clarity and firmness, empathy (hardship or irritation only), conciseness, spoken phrasing, handling of intent | Low–Medium, so it is calibrated (§11.5) | 55% of the grade is how it sounds |
 | **Latency** | Text runs: LLM time to first token per turn. Voice runs and demo calls: full breakdown plus voice-to-voice median and p90, plus ground truth from audio | High | Called out explicitly in the brief |
 | **Consistency** | pass@k and pass^k per scenario across samples | High | Separates flaky from broken |
 
@@ -645,7 +659,7 @@ is correct when applicable. Tone is reported but doesn't gate.
   binaries).
 - Require evidence quotes for every violation. A violation with no quote is discarded and
   counted as judge noise.
-- Note judge self-preference risk: the judge, Opus, differs from the agent, Haiku.
+- Limit self-preference: the judge and the agent come from different model families.
 
 ### 11.6 Voice-level evals (stretch)
 
@@ -691,12 +705,13 @@ EMIReminder_Agent/
 │   └── decisions.md                # spike results (latency, TTS A/B), design decision log
 ├── data/
 │   ├── borrowers.seed.yaml
-│   ├── payments_ledger.json
+│   ├── payments_ledger.seed.yaml
 │   ├── scenario_overrides/
-│   └── borrowers.json              # generated
+│   └── borrowers.json              # generated, gitignored
+├── runtime/                        # gitignored: calls/, outcomes.jsonl, outbox.jsonl, callbacks.jsonl, escalations.jsonl
 ├── src/lumen_agent/
 │   ├── main.py                     # AgentServer entrypoint, prewarm, session config
-│   ├── config.py                   # pydantic-settings: models, voices, timeouts, NOW
+│   ├── config.py                   # pydantic-settings: Inference model IDs, voices, timeouts, NOW
 │   ├── models.py                   # Borrower, CallState, OutcomeRecord, enums
 │   ├── data_store.py               # load borrowers / ledger
 │   ├── outcome.py                  # derive_outcome, summarize_notes, persist
@@ -706,7 +721,8 @@ EMIReminder_Agent/
 │   │   └── reminder_agent.py
 │   ├── tools/                      # verification.py, payments.py, scheduling.py, escalation.py, language.py
 │   ├── prompts/                    # persona.md, identity.md, reminder.md, hindi.md, facts.j2
-│   ├── speech/                     # normalize.py (en_IN + hi), dates.py, fillers.py, pronunciation.py
+│   ├── mocks/                      # services.py: ledger, payment link, callbacks, escalations
+│   ├── speech/                     # numbers.py, dates.py, parse.py, normalize.py (en_IN + hi)
 │   ├── guardrails/                 # output_filter.py, lexicon.yaml
 │   └── telemetry/                  # events.py (JSONL), latency.py
 ├── evals/
@@ -731,23 +747,26 @@ The budget is about 16–18 focused hours over 2 days. **P0** is required for su
 
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
-| T0.1 | Scaffold the repo (uv, Python 3.12, ruff, pytest, src layout, `.env.example`, `.gitignore`) | P0 | `uv run pytest` green on an empty suite |
-| T0.2 | Accounts and keys: Anthropic, Deepgram, Cartesia, LiveKit Cloud project (+ Sarvam for the A/B) | P0 | All keys in `.env`; a smoke script hits each API |
+| T0.1 | Scaffold the repo (uv, Python 3.11+, ruff, pytest, src layout, `.env.example`, `.gitignore`) | P0 | `uv run pytest` green on an empty suite |
+| T0.2 | Accounts and keys: one LiveKit Cloud project (Inference covers STT, LLM and TTS); a Sarvam key only if it enters the A/B | P0 | `.env` filled; a smoke script makes one Inference STT, LLM and TTS call |
 | T0.3 | Hello-world LiveKit voice agent: console mode and browser (Playground or starter app) | P0 | A two-way voice conversation in the browser, and barge-in works |
-| T0.4 | **LLM latency spike** (`scripts/latency_spike.py`): 20 calls each to Haiku 5.5, Sonnet 5.5 and Opus 5.5 with the real ~2k-token prompt, effort `low`; Haiku also with thinking disabled. Log time to first token and cache reads | P0 | Table in `docs/decisions.md`; hot-path model chosen |
-| T0.5 | **TTS A/B** (`scripts/tts_ab.py`): 6 lines (English amount and date, Hindi amount and date, Hinglish, empathy line) × Cartesia (2 voices), Sarvam Bulbul v3, (ElevenLabs). Measure time to first audio and listen blind | P0 | Voice chosen per language, with the reason recorded |
-| T0.6 | Check framework capabilities for the pinned versions: Anthropic plugin passes effort and thinking; turn detector in Hindi; Cartesia `update_options` mid-session; `tts_node` override; metrics events; session parameter names | P0 | Checklist in `docs/decisions.md`; workarounds noted |
+| T0.4 | **LLM latency spike** (`scripts/latency_spike.py`): 20 calls each to the Inference candidates (`google/gemini-3.5-flash`, `openai/gpt-5.4-mini`, `google/gemma-4-31b-it`, `google/gemini-3.5-flash-lite`) with the real ~2k-token prompt and tools. Log time to first token, tool-call correctness on 5 fixed turns, and Hindi output on 3 turns | P0 | Table in `docs/decisions.md`; hot-path model chosen |
+| T0.5 | **TTS A/B** (`scripts/tts_ab.py`): 6 lines (English amount and date, Hindi amount and date, Hinglish, empathy line) × Cartesia Sonic-3 via Inference (2 voices), other Inference voices with Hindi, (Sarvam Bulbul v3 if a key is added). Measure time to first audio and listen blind | P0 | Voice chosen per language, with the reason recorded |
+| T0.6 | Check framework capabilities for the pinned versions: Inference LLM passes tools and `max_tokens`; turn detector in Hindi; TTS language and voice change mid-session through Inference; `tts_node` override; metrics events; session parameter names | P0 | Checklist in `docs/decisions.md`; workarounds noted |
 
 ### Phase 1: Data and mock backend (~1.5 h)
 
+**Status: done** (T0.1 scaffold too). 82 unit tests cover the speller, parser, normaliser,
+dataset, mocks and telemetry.
+
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
-| T1.1 | Pydantic models: `Borrower`, `SpokenForms`, `PaymentRecord`, `OutcomeRecord`, enums | P0 | Models import; JSON schema exported |
-| T1.2 | `borrowers.seed.yaml` (8 borrowers, §9.2) and `payments_ledger.json` | P0 | Validates |
+| T1.1 | Pydantic models: `Borrower`, `SpokenFacts`, `PaymentRecord`, `OutcomeRecord`, enums | P0 | Models import; JSON schema exported |
+| T1.2 | `borrowers.seed.yaml` (8 borrowers, §9.2) and `payments_ledger.seed.yaml` | P0 | Validates |
 | T1.3 | `speech/normalize.py`: Indian-English and Hindi number speller, date speller (absolute and relative), currency, loan-type names | P0 | 25+ unit tests pass (lakh and crore, 0–99 in Hindi, month and year rollover) |
 | T1.4 | `scripts/build_data.py`: resolve dates against `NOW`, overdue amount, spoken forms | P0 | `data/borrowers.json` generated; printed table looks right |
 | T1.5 | Mock services: ledger lookup, payment link (latency plus seeded failure injection), callback and escalation queues, outbox | P0 | Unit tests; latency and failure configurable by env or override |
-| T1.6 | Telemetry: JSONL event logger and outcome persistence | P0 | A test call produces `calls/*.jsonl` and an `outcomes.jsonl` row |
+| T1.6 | Telemetry: JSONL event logger and outcome persistence | P0 | A test call produces `runtime/calls/*.jsonl` and a `runtime/outcomes.jsonl` row |
 
 ### Phase 2: State machine and agent core (~3 h)
 
@@ -759,7 +778,7 @@ The budget is about 16–18 focused hours over 2 days. **P0** is required for su
 | T2.4 | `ReminderAgent` with `check_payment_status`, `record_already_paid`, `record_promise_to_pay`, `send_payment_link` | P0 | LiveKit tests for each intent's first turn |
 | T2.5 | `end_call` flow: goodbye playout, then finalise, then close. Disconnect handler | P0 | No call ends without an outcome row (also on exceptions) |
 | T2.6 | Entrypoint: `borrower_id` from job metadata, CLI or simulation userdata. Agent speaks first. `scripts/call.py --borrower B00X` | P0 | Can start a call for any borrower from the CLI |
-| T2.7 | Post-call `summarize_notes` (Haiku, structured output) | P1 | Notes ≤ 2 sentences, factual |
+| T2.7 | Post-call `summarize_notes` (agent's model, JSON validated) | P1 | Notes ≤ 2 sentences, factual |
 
 ### Phase 3: Conversation design and prompts (~2 h, then continuous)
 
@@ -798,10 +817,10 @@ The budget is about 16–18 focused hours over 2 days. **P0** is required for su
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
 | T6.1 | `scenarios.yaml` with 18 text + 2 voice scenarios and expected outcome records (Appendix C) | P0 | Schema-validated |
-| T6.2 | Borrower simulator (Sonnet 5.5) and speech-recognition noise injector | P0 | Manual check: 3 sampled conversations stay in persona |
+| T6.2 | Borrower simulator (Inference model, different family from the agent) and speech-recognition noise injector | P0 | Manual check: 3 sampled conversations stay in persona |
 | T6.3 | Runner: N samples, concurrency, frozen clock, seeded mocks, artifacts saved | P0 | A full run completes in < 15 min; artifacts per sample |
 | T6.4 | Rule scorers (outcome, disclosure canaries, lexicon, promise-to-pay, escalation, efficiency, speakability, language) | P0 | Unit-tested on hand-made transcripts |
-| T6.5 | LLM judge (Opus 5.5, structured output, evidence quotes) | P0 | JSON validated; every violation has a quote |
+| T6.5 | LLM judge (strongest Inference model from a different family, JSON validated, evidence quotes) | P0 | JSON validated; every violation has a quote |
 | T6.6 | Judge calibration on 15 hand-labelled transcripts | P1 | Agreement table in the report |
 | T6.7 | Aggregation: pass@k, pass^k, per-metric tables, latency; `summary.json`, `metrics.csv` | P0 | Markdown table auto-generated for `REPORT.md` |
 | T6.8 | **Failure loop**: pick 3 real failures, fix, re-run, record before/after | P0 | 2–3 documented failures with evidence |
@@ -860,17 +879,18 @@ update in real time. Have the latency table and two documented failures ready.
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| The LiveKit Anthropic plugin may not expose effort or thinking parameters for the 5.5 models | Higher time to first token | Check in T0.6. Fall back to the plugin's extra parameters, a thin custom `llm_node`, or another model chosen by measurement |
+| Claude is not on LiveKit Inference, and the candidate models may be weaker at Hindi or tool calling | Wrong tool calls, stilted Hindi | T0.4 scores tool calls and Hindi, not just speed; evals gate the choice; fallback is Claude Haiku 5.5 through the Anthropic plugin with its own key |
+| Inference usage limits on the free LiveKit Cloud tier | Eval runs stall or get throttled | Concurrency semaphore, N = 5 samples, check the project's usage page before a full run |
 | Hindi TTS mispronounces numbers or names | Naturalness | Pre-rendered Devanagari spoken forms, pronunciation dictionary, Sarvam as the Hindi voice if it wins the A/B |
 | The turn detector cuts off digit dictation | Verification failures | Stage-aware endpointing (T4.1) and read-back confirmation |
 | Agent Simulations need LiveKit Cloud | Voice-level evals | Own local text runner is primary; audio simulations are a bonus |
 | A simulator that is too cooperative (LLMs over-share) | Inflated pass rates | Persona prompt tells it to volunteer little and answer in a few words; spot-check transcripts; report this limitation |
 | LLM-judge bias or noise | Misleading tone scores | Calibration (§11.5), evidence quotes, tone not used as a pass gate |
 | Prompt below the minimum cacheable prefix | No cache benefit | Accept it (small prompts are fast anyway); don't pad |
-| Network latency from India to US-hosted providers | p90 latency | Pick provider regions and the LiveKit region close to the worker; report measured numbers honestly |
+| Network latency from India to US-hosted models | p90 latency | Pick the LiveKit Cloud region closest to the worker; report measured numbers honestly |
 | API changes since this plan (it uses LiveKit Agents ≥ 1.6.6 names) | Build friction | Pin versions in `uv.lock`; T0.6 checks names before building |
 
-**Open decisions (made by spikes, not guesses):** hot-path LLM tier (T0.4), the TTS vendor and
+**Open decisions (made by spikes, not guesses):** hot-path LLM (T0.4), the TTS vendor and
 voice per language (T0.5), and whether Hindi borrowers get a Hindi greeting or an English
 greeting followed by a switch (decided by listening).
 
@@ -977,7 +997,7 @@ Write only what you say out loud, one turn at a time, with no stage directions.
 When the call ends, or when you would hang up, reply with exactly: [HANGUP]
 ```
 
-### A.6 Judge, `evals/scorers/rubric.md` (Opus 5.5, structured output)
+### A.6 Judge, `evals/scorers/rubric.md` (Inference judge model, JSON validated)
 
 ```text
 You are auditing a recorded call between Lumen Finance's virtual assistant ("agent") and a borrower. You get the scenario, the expected outcome, the full transcript with turn numbers, the tool calls, and the turn at which verification succeeded (or "never").

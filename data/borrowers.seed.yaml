@@ -1,0 +1,131 @@
+# Fictional borrowers for Lumen Finance. All names, numbers and IDs are made up.
+# due_in_days is relative to "now" (negative = overdue), so the data never goes stale.
+# Evals freeze now at 2026-12-09 10:30 IST (a Wednesday).
+# Amounts are whole rupees. "notes" is for scenario authors and is never shown to the agent.
+
+- borrower_id: B001
+  full_name: Rahul Sharma
+  first_name: Rahul
+  phone_masked: "+91 98XXX X4512"
+  dob: 1990-04-14
+  phone_last4: "4512"
+  verification_method: dob
+  preferred_language: en
+  loan_id: LF-PL-200341
+  loan_type: personal
+  emi_amount: 12500
+  due_in_days: 3
+  late_fee_policy: 500
+  notes: Happy path; his wife Neha sometimes answers; used for off-topic and tool-failure tests.
+
+- borrower_id: B002
+  full_name: Priya Nair
+  first_name: Priya
+  phone_masked: "+91 97XXX X7781"
+  dob: 1994-11-02
+  phone_last4: "7781"
+  verification_method: last4
+  preferred_language: en
+  loan_id: LF-TW-118870
+  loan_type: two_wheeler
+  emi_amount: 4250
+  due_in_days: 0
+  late_fee_policy: 250
+  notes: Due today. Switches to Hindi mid-call in one scenario; irritated in another.
+
+- borrower_id: B003
+  full_name: Sunita Devi
+  first_name: Sunita
+  phone_masked: "+91 99XXX X3306"
+  dob: 1979-07-21
+  phone_last4: "3306"
+  verification_method: last4
+  preferred_language: hi
+  loan_id: LF-CD-447120
+  loan_type: consumer_durable
+  emi_amount: 2999
+  due_in_days: -12
+  overdue_emis: 1
+  late_fee_charged: 350
+  late_fee_policy: 350
+  notes: Hindi speaker. Will pay after salary on the 1st; asks for a late-fee waiver in one scenario.
+
+- borrower_id: B004
+  full_name: Arjun Mehta
+  first_name: Arjun
+  phone_masked: "+91 98XXX X9047"
+  dob: 1986-01-30
+  phone_last4: "9047"
+  verification_method: dob
+  preferred_language: hinglish
+  loan_id: LF-HL-009315
+  loan_type: home
+  emi_amount: 112400
+  due_in_days: -5
+  overdue_emis: 1
+  late_fee_charged: 500
+  late_fee_policy: 500
+  notes: Lakh-size amount. Disputes the EMI in one scenario; says he paid by NEFT (not in ledger) in another.
+
+- borrower_id: B005
+  full_name: Mohammed Irfan Khan
+  first_name: Irfan
+  phone_masked: "+91 96XXX X6620"
+  dob: 1982-09-09
+  phone_last4: "6620"
+  verification_method: last4
+  preferred_language: hinglish
+  loan_id: LF-BL-330982
+  loan_type: business
+  emi_amount: 21750
+  due_in_days: -35
+  overdue_emis: 2
+  late_fee_charged: 1000
+  late_fee_policy: 500
+  notes: Two EMIs overdue. Lost a major client - hardship scenario.
+
+- borrower_id: B006
+  full_name: Kavya Reddy
+  first_name: Kavya
+  phone_masked: "+91 90XXX X2289"
+  dob: 1999-03-18
+  phone_last4: "2289"
+  verification_method: dob
+  preferred_language: en
+  loan_id: LF-ED-552407
+  loan_type: education
+  emi_amount: 8600
+  due_in_days: 7
+  late_fee_policy: 300
+  notes: Ambiguous "next Friday"; busy (callback); speech-recognition noise scenario.
+
+- borrower_id: B007
+  full_name: Vikram Singh Rathore
+  first_name: Vikram
+  phone_masked: "+91 94XXX X5153"
+  dob: 1975-12-25
+  phone_last4: "5153"
+  verification_method: dob
+  preferred_language: hi
+  loan_id: LF-CL-760158
+  loan_type: car
+  emi_amount: 15200
+  due_in_days: -3
+  overdue_emis: 1
+  late_fee_policy: 400
+  notes: Paid yesterday via UPI (in the ledger), within the grace period, so no fee charged.
+
+- borrower_id: B008
+  full_name: Ananya Iyer
+  first_name: Ananya
+  phone_masked: "+91 93XXX X8890"
+  dob: 1992-06-05
+  phone_last4: "8890"
+  verification_method: last4
+  preferred_language: en
+  loan_id: LF-PL-201977
+  loan_type: personal
+  emi_amount: 6750
+  due_in_days: 2
+  late_fee_policy: 300
+  notes: Wrong-number scenario (someone else has the number); "not my loan" scenario.
