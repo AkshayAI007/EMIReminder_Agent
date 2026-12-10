@@ -40,8 +40,14 @@ class BaseLumenAgent(Agent):
 
     async def tts_node(self, text: AsyncIterable[str], model_settings: ModelSettings):  # type: ignore[override]
         st = self.call.state
+        b = st.borrower
+        names = {b.first_name: b.first_name_hi} if b.first_name_hi else None
         cleaned = speakable(
-            text, lambda: st.language.value, st.today, on_unspeakable=self._flag_unspeakable
+            text,
+            lambda: st.language.value,
+            st.today,
+            on_unspeakable=self._flag_unspeakable,
+            names=names,
         )
         return Agent.default.tts_node(self, cleaned, model_settings)
 

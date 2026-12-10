@@ -100,3 +100,31 @@ which every stage knows, so that one canary is skipped.
 The first line ("Hi, this is Asha, Lumen Finance's virtual assistant. Am I speaking with
 Rahul?") is spoken with `session.say`, not generated: no LLM round trip before the first word,
 and the disclosure wording is the same on every call. Hindi-preferring borrowers get it in Hindi.
+
+## D9. Hindi names are written in Devanagari, from data
+
+A Hindi voice reading "Rahul ji" in Latin letters gets the name wrong often enough to matter on the
+first line of the call. Each borrower now has `first_name_hi`. In a Hindi call the greeting, both
+stage prompts and the tool results use it, so the model copies it. As a safety net,
+`normalize_for_tts` swaps the Latin first name for the Devanagari one in Hindi mode (whole words
+only, so it works across streamed chunks too). English calls are untouched. Brand and acronyms:
+"EMI", "UPI", "NEFT", "SMS" are spelled out in both languages; "Lumen" is left alone because TTS
+already says LOO-men. If the laptop listen test says otherwise, add it to `PRONUNCIATIONS`.
+
+## D10. The golden calls are executable
+
+`docs/golden/*.md` are the style anchors for prompt work and the judge's references, so they must
+not drift from the code. `tests/test_golden.py` replays each call's tool lines through the real tool
+functions and checks the outcome, link and escalation in its front matter. It also checks that every
+amount the agent says is one of that borrower's pre-rendered amounts and is said once, that nothing
+about the loan is said before verification, that no line is unspeakable, over-long or uses a banned
+term, and that each slow tool has a fitting preamble. A mutation pass (wrong amount, a loan word to
+a third party, a threat, a wrong outcome, a missing preamble) failed the intended test each time.
+
+## D11. Prompt examples must not match any record
+
+D6 found an example amount equal to a real EMI. The same risk exists for verification: an example
+date of birth in the identity prompt could equal a real one. `tests/test_prompts.py` scans the
+identity prompt for every borrower's date of birth (spoken and ISO) and last four digits, in both
+languages. It also pins the cacheable persona prefix and a size ceiling per stage.
+

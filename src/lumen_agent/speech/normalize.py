@@ -8,6 +8,7 @@ says "twelve comma five hundred". It runs on each sentence in ``tts_node``.
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from datetime import date
 
 from .dates import speak_date
@@ -46,8 +47,17 @@ def _ordinal_words(n: int, lang: str) -> str:
     return en_ordinal(n)
 
 
-def normalize_for_tts(text: str, lang: str = "en", today: date | None = None) -> str:
-    """Rewrite digits, currency, numeric dates, symbols and acronyms into speakable words."""
+def normalize_for_tts(
+    text: str,
+    lang: str = "en",
+    today: date | None = None,
+    names: Mapping[str, str] | None = None,
+) -> str:
+    """Rewrite digits, currency, numeric dates, symbols and acronyms into speakable words.
+
+    `names` maps a Latin-script name to its Devanagari spelling. It applies only to Hindi, where
+    the prompt asks for Devanagari names but the model sometimes writes "Rahul ji" anyway.
+    """
     today = today or date.today()
 
     def currency(m: re.Match[str]) -> str:
@@ -77,6 +87,9 @@ def normalize_for_tts(text: str, lang: str = "en", today: date | None = None) ->
     text = _NUMBER.sub(number, text)
     for written, spoken in PRONUNCIATIONS.items():
         text = re.sub(rf"\b{re.escape(written)}\b", spoken, text)
+    if lang == "hi" and names:
+        for written, spoken in names.items():
+            text = re.sub(rf"\b{re.escape(written)}\b", spoken, text)
     return _SPACES.sub(" ", text).strip()
 
 

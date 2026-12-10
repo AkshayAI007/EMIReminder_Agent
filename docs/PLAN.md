@@ -787,6 +787,10 @@ wiring with a scripted LLM (no keys). Live voice and real-model runs happen on t
 
 ### Phase 3: Conversation design and prompts (~2 h, then continuous)
 
+**Status: done, except what needs real audio or the eval loop.** T3.1 and T3.2 are done. T3.3 is
+done as far as text goes (Devanagari names, acronym spelling, tests); the listen test for all eight
+names is a laptop task. T3.4 waits for the Phase 6 eval results.
+
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
 | T3.1 | Write the persona, identity, reminder and Hindi prompts (Appendix A) and tool descriptions | P0 | Reviewed against §7 and §8.4 |

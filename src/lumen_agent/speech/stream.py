@@ -7,7 +7,7 @@ until the sentence ends, so "12," and "500" aren't normalised as two separate nu
 from __future__ import annotations
 
 import re
-from collections.abc import AsyncIterable, AsyncIterator, Callable
+from collections.abc import AsyncIterable, AsyncIterator, Callable, Mapping
 from datetime import date
 
 from .normalize import has_unspeakable, normalize_for_tts
@@ -31,6 +31,7 @@ async def speakable(
     lang: Callable[[], str],
     today: date | None = None,
     on_unspeakable: Callable[[str], None] | None = None,
+    names: Mapping[str, str] | None = None,
 ) -> AsyncIterator[str]:
     """Yield TTS-safe text. `on_unspeakable` sees each raw segment that needed fixing."""
 
@@ -40,7 +41,7 @@ async def speakable(
         # normalize_for_tts trims; keep the edges so streamed pieces don't run together.
         lead = " " if segment[:1].isspace() else ""
         trail = " " if segment[-1:].isspace() else ""
-        return lead + normalize_for_tts(segment, lang=lang(), today=today) + trail
+        return lead + normalize_for_tts(segment, lang=lang(), today=today, names=names) + trail
 
     buf = ""
     async for chunk in text:

@@ -49,7 +49,7 @@ NORMALIZED_FORMAT = {
 
 
 def greeting_line(call: Call) -> str:
-    first = call.state.borrower.first_name
+    first = call.state.borrower.spoken_first_name(call.state.language)
     if call.state.language == Language.HI:
         return (
             f"नमस्ते, मैं आशा, Lumen Finance की virtual assistant बोल रही हूँ। "
@@ -68,7 +68,7 @@ def identity_instructions(call: Call) -> str:
     b = call.state.borrower
     stage = _load("identity").format(
         full_name=b.full_name,
-        first_name=b.first_name,
+        first_name=b.spoken_first_name(call.state.language),
         today_line=_today_line(call),
         greeting_line=greeting_line(call),
         verification_question=VERIFICATION_QUESTION[(b.verification_method, call.state.language)],
@@ -81,7 +81,7 @@ def reminder_instructions(call: Call) -> str:
     st = call.state
     facts = st.borrower.spoken[st.language]
     stage = _load("reminder").format(
-        first_name=st.borrower.first_name,
+        first_name=st.borrower.spoken_first_name(st.language),
         today_line=_today_line(call),
         loan_type=facts.loan_type,
         emi=facts.emi,

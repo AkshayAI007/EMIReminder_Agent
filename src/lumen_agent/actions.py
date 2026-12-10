@@ -68,7 +68,7 @@ def _lang(call: Call) -> str:
 
 def confirm_identity(call: Call, who: Who, relationship: str | None = None) -> str:
     st = call.state
-    first = st.borrower.first_name
+    first = st.borrower.spoken_first_name(st.language)
     st.answered_by = who
     call.log("identity", who=who, relationship=relationship)
     if who == "borrower":

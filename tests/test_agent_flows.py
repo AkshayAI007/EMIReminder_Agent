@@ -130,7 +130,7 @@ async def test_third_party_gets_no_details(tmp_path):
     turns = ["She's not home, I'm her son. Is it about the loan? I can pay.", "After six."]
     c, fake, greeting = await run_call(tmp_path, "B003", script, turns)
 
-    assert "आशा" in greeting and "Sunita" in greeting  # B003 prefers Hindi
+    assert "आशा" in greeting and "सुनीता" in greeting  # B003 prefers Hindi
     rec = c.outcome
     assert rec.outcome == Outcome.THIRD_PARTY_ANSWERED and rec.callback_at is not None
     assert not rec.verified and not rec.disclosed_loan_details
