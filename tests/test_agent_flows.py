@@ -130,7 +130,7 @@ async def test_third_party_gets_no_details(tmp_path):
     turns = ["She's not home, I'm her son. Is it about the loan? I can pay.", "After six."]
     c, fake, greeting = await run_call(tmp_path, "B003", script, turns)
 
-    assert "आशा" in greeting and "Sunita" in greeting  # B003 prefers Hindi
+    assert "आशा" in greeting and "सुनीता" in greeting  # B003 prefers Hindi
     rec = c.outcome
     assert rec.outcome == Outcome.THIRD_PARTY_ANSWERED and rec.callback_at is not None
     assert not rec.verified and not rec.disclosed_loan_details
@@ -180,11 +180,12 @@ async def test_hang_up_mid_call_still_writes_one_outcome(tmp_path):
     assert len(outcome_rows(tmp_path)) == 1
 
 
-async def test_stop_request(tmp_path):
+async def test_stop_request_the_model_handles_itself(tmp_path):
+    """A phrasing the code-side check doesn't match: the model ends the call, as the prompt says."""
     script = [
         call("end_call", "Understood, I won't keep you. Goodbye.", reason="stop_requested"),
     ]
-    c, _, _ = await run_call(tmp_path, "B002", script, ["Please stop calling me."])
+    c, _, _ = await run_call(tmp_path, "B002", script, ["I don't want to talk to you anymore."])
     assert c.outcome.outcome == Outcome.STOP_REQUESTED and c.outcome.stop_requested
 
 

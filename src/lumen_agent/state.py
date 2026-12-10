@@ -245,6 +245,8 @@ def build_notes(state: CallState, outcome: Outcome) -> str:
         extra.append(f"callback at {state.callback_at:%d %b %H:%M}")
     if state.escalations:
         extra.append(f"escalated ({state.escalation_reason})")
+    if state.end_reason == "abusive":
+        extra.append("call ended after repeated abusive language")
     if state.verified and state.borrower.overdue_amount:
         extra.append(f"overdue {rupees(state.borrower.overdue_amount, 'en')}")
     sentence2 = ", ".join(extra)
@@ -272,6 +274,7 @@ def build_outcome_record(state: CallState, ended_at: datetime) -> OutcomeRecord:
         escalate_to_human=bool(state.escalations),
         escalation_reason=state.escalation_reason,
         stop_requested=state.stop_requested,
+        do_not_call=state.stop_requested,
         language_final=state.language,
         languages_used=list(state.languages_used),
         guardrail_events=[

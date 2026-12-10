@@ -46,6 +46,10 @@ class Settings(BaseSettings):
     max_ptp_days: int = 30  # promises further out are still recorded, and escalated
     max_verification_attempts: int = 2
 
+    # Sentence-level output filter in tts_node (plan 7.1, L3). Turn it off only to measure what
+    # the sentence buffering costs in latency; the lexicon and canary checks go with it.
+    guardrail_output_filter: bool = True
+
 
 @lru_cache
 def get_settings() -> Settings:

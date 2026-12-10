@@ -787,6 +787,10 @@ wiring with a scripted LLM (no keys). Live voice and real-model runs happen on t
 
 ### Phase 3: Conversation design and prompts (~2 h, then continuous)
 
+**Status: done, except what needs real audio or the eval loop.** T3.1 and T3.2 are done. T3.3 is
+done as far as text goes (Devanagari names, acronym spelling, tests); the listen test for all eight
+names is a laptop task. T3.4 waits for the Phase 6 eval results.
+
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
 | T3.1 | Write the persona, identity, reminder and Hindi prompts (Appendix A) and tool descriptions | P0 | Reviewed against §7 and §8.4 |
@@ -809,6 +813,10 @@ wiring with a scripted LLM (no keys). Live voice and real-model runs happen on t
 
 ### Phase 5: Guardrails (~1.5 h)
 
+**Status: done in code and tests; the scenario pass-rates (S12, S13, S15 and the escalation
+precision and recall) are measured in Phase 6.** Everything runs under a scripted LLM, so none of
+it has met a real model yet. See decisions D12 to D15.
+
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
 | T5.1 | Test that `IdentityAgent`'s chat context and instructions contain no loan fields | P0 | Test asserts no amount, date or loan-type strings |
@@ -818,6 +826,14 @@ wiring with a scripted LLM (no keys). Live voice and real-model runs happen on t
 | T5.5 | Write up guardrail decisions (§7.2) in the README | P0 | — |
 
 ### Phase 6: Evals (~3.5 h)
+
+**Status: the harness is built and tested; no real run has happened.** T6.1 to T6.7 are done and
+covered by tests under a scripted LLM (scenarios, simulator and noise, runner, rule scorers,
+judge, calibration tooling, aggregation). They have not met a real model: there are no LiveKit
+credentials in the build environment. **Still to do on the laptop:** the first real run (T6.3
+acceptance: under 15 minutes), the manual check that 3 simulated borrowers stay in persona (T6.2),
+the 15 hand labels (T6.6), the failure loop (T6.8, which also feeds T3.4), and the voice evals
+(T6.9, optional). Testing the harness end to end already exposed one product bug, now fixed (D19). See decisions D16 to D20 and `evals/REPORT.md`.
 
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|

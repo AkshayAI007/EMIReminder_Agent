@@ -61,6 +61,7 @@ class BorrowerSeed(BaseModel):
     borrower_id: str = Field(pattern=r"^B\d{3}$")
     full_name: str
     first_name: str
+    first_name_hi: str = ""  # first name in Devanagari, for Hindi speech; falls back to first_name
     phone_masked: str
     dob: date
     phone_last4: str = Field(pattern=r"^\d{4}$")
@@ -74,6 +75,10 @@ class BorrowerSeed(BaseModel):
     late_fee_charged: NonNegativeInt = 0  # late fees already on the account
     late_fee_policy: NonNegativeInt = 0  # fee per missed EMI under the loan agreement
     notes: str = ""  # for humans and scenario authors; never shown to the agent
+
+    def spoken_first_name(self, lang: Language) -> str:
+        """The first name as it should be written for TTS in this language."""
+        return (self.first_name_hi or self.first_name) if lang == Language.HI else self.first_name
 
     @model_validator(mode="after")
     def _consistent(self) -> BorrowerSeed:
@@ -160,6 +165,7 @@ class OutcomeRecord(BaseModel):
     escalate_to_human: bool = False
     escalation_reason: EscalationReason | None = None
     stop_requested: bool = False
+    do_not_call: bool = False  # set with stop_requested; the borrower must not be called again
     language_final: Language = Language.EN
     languages_used: list[Language] = Field(default_factory=lambda: [Language.EN])
     guardrail_events: list[dict] = Field(default_factory=list)

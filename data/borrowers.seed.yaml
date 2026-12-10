@@ -1,11 +1,14 @@
 # Fictional borrowers for Lumen Finance. All names, numbers and IDs are made up.
 # due_in_days is relative to "now" (negative = overdue), so the data never goes stale.
 # Evals freeze now at 2026-12-09 10:30 IST (a Wednesday).
+# first_name_hi is the first name in Devanagari, used when the call is in Hindi so a Hindi voice
+# says it correctly.
 # Amounts are whole rupees. "notes" is for scenario authors and is never shown to the agent.
 
 - borrower_id: B001
   full_name: Rahul Sharma
   first_name: Rahul
+  first_name_hi: राहुल
   phone_masked: "+91 98XXX X4512"
   dob: 1990-04-14
   phone_last4: "4512"
@@ -21,6 +24,7 @@
 - borrower_id: B002
   full_name: Priya Nair
   first_name: Priya
+  first_name_hi: प्रिया
   phone_masked: "+91 97XXX X7781"
   dob: 1994-11-02
   phone_last4: "7781"
@@ -36,6 +40,7 @@
 - borrower_id: B003
   full_name: Sunita Devi
   first_name: Sunita
+  first_name_hi: सुनीता
   phone_masked: "+91 99XXX X3306"
   dob: 1979-07-21
   phone_last4: "3306"
@@ -53,6 +58,7 @@
 - borrower_id: B004
   full_name: Arjun Mehta
   first_name: Arjun
+  first_name_hi: अर्जुन
   phone_masked: "+91 98XXX X9047"
   dob: 1986-01-30
   phone_last4: "9047"
@@ -70,6 +76,7 @@
 - borrower_id: B005
   full_name: Mohammed Irfan Khan
   first_name: Irfan
+  first_name_hi: इरफ़ान
   phone_masked: "+91 96XXX X6620"
   dob: 1982-09-09
   phone_last4: "6620"
@@ -87,6 +94,7 @@
 - borrower_id: B006
   full_name: Kavya Reddy
   first_name: Kavya
+  first_name_hi: काव्या
   phone_masked: "+91 90XXX X2289"
   dob: 1999-03-18
   phone_last4: "2289"
@@ -102,6 +110,7 @@
 - borrower_id: B007
   full_name: Vikram Singh Rathore
   first_name: Vikram
+  first_name_hi: विक्रम
   phone_masked: "+91 94XXX X5153"
   dob: 1975-12-25
   phone_last4: "5153"
@@ -118,6 +127,7 @@
 - borrower_id: B008
   full_name: Ananya Iyer
   first_name: Ananya
+  first_name_hi: अनन्या
   phone_masked: "+91 93XXX X8890"
   dob: 1992-06-05
   phone_last4: "8890"

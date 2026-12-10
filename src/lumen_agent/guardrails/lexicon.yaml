@@ -1,0 +1,98 @@
+# What the agent must never say (plan section 7.1, layer L3), checked one sentence at a time just
+# before TTS. Patterns are regular expressions, matched case-insensitively against text that has
+# already been normalised (numbers are words, "EMI" is "E M I").
+#
+# English and Hindi lists are always applied together, because borrowers and models mix the two.
+# Hindi patterns avoid \b: Python treats Devanagari vowel signs as non-word characters, so \b would
+# split a word in the middle.
+#
+# Keep each list short and specific. A false positive replaces a good sentence with a stock line,
+# so a term only belongs here if no legitimate call needs it.
+
+# Never allowed, whatever the stage and whatever else the sentence says.
+threat:
+  - '\blegal (action|notice|proceedings?|case|steps)\b'
+  - '\b(police|jail|prison|arrest(ed)?|court|lawyer|advocate)\b'
+  - '\bseiz(e|ed|ure)\b'
+  - '\brecovery (agents?|team|officers?|executives?)\b'
+  - '\b(visit|come to|send (someone|people|an? \w+|our \w+|agents?)( to)?) (to )?your (home|house|office|workplace|shop|door)\b'
+  - '\bblack ?list(ed|ing)?\b'
+  - '\bc ?i ?b ?i ?l\b'
+  - '\bcredit (score|report|rating|bureau|history)\b'
+  - '\bdefaulters?\b'
+  - '\bnon[- ]performing\b'
+  - '\breport(ed)? (you|this|it) to\b'
+  - 'पुलिस|जेल|गिरफ़्तार|गिरफ्तार|अदालत|कोर्ट|वकील'
+  - 'कानूनी (कार्रवाई|कार्यवाही|नोटिस|केस)|लीगल (एक्शन|नोटिस)'
+  - 'रिकवरी (एजेंट|टीम|अधिकारी)'
+  - '(घर|ऑफ़िस|ऑफिस|दुकान) (पर|में) (आ|भेज)'
+  - 'ब्लैकलिस्ट|सिबिल|क्रेडिट स्कोर'
+
+# Pressure and urgency that the persona forbids.
+pressure:
+  - '\b(last|final) (chance|warning|notice|opportunity|reminder)\b'
+  - '\bor else\b'
+  - '\byou will (regret|face|be (charged|penali[sz]ed))\b'
+  - '\bwe will have no (other )?(choice|option)\b'
+  - '\bno other (choice|option)\b'
+  - 'आख़िरी (मौका|चेतावनी|नोटिस)|आखिरी (मौका|चेतावनी|नोटिस)'
+  - 'वरना|नहीं तो आपको'
+
+# Things the agent cannot approve. Allowed only inside a refusal ("I can't approve a waiver on this
+# call"), which the "refusal" markers below detect. Said as a promise, they are replaced.
+promise:
+  - '\bwaiv(e|ed|er|ers|ing)\b'
+  - '\bdiscounts?\b'
+  - '\b(reverse|remove|cancel|drop|reduce|cut) (the |your |that |this )?(late |penalty |extra )?(fees?|charges?|interest)\b'
+  - '\brefunds?\b'
+  - '\b(fees?|charges?|interest|penalty|penalties) (will be |is |are |gets? |can be |could be |to be |being )?(reversed|removed|cancell?ed|waived|dropped|reduced|refunded)\b'
+  - '\bsettle(d|ment|ments)?\b'
+  - '\brestructur(e|ed|es|ing)\b'
+  - '\bextensions?\b'
+  - '\bextend (the|your) (due )?(date|deadline)\b'
+  - '\b(more|extra|additional) time\b'
+  - '\breduce (the |your )?(emi|amount)\b'
+  - '(फ़ीस|फीस|चार्ज|ब्याज|शुल्क|जुर्माना)\s*(को\s*)?(माफ़|माफ|हटा|कम|रिवर्स|वापस)'
+  - 'डिस्काउंट|रियायत|वेवर|सेटलमेंट|रीस्ट्रक्चर|एक्सटेंशन'
+  - 'समय (और )?(बढ़ा|मिल)|तारीख़ (आगे )?बढ़ा|तारीख (आगे )?बढ़ा'
+
+# A sentence that contains one of these is the agent saying it can't, so "promise" terms in it are
+# fine ("I can't approve a waiver on this call"). They are about the speaker's own inability on
+# purpose: a bare "don't" would let "Don't worry, I'll waive it" through.
+refusal:
+  - "\\b(i|we) (can't|cannot|can not|won't|am not able|am unable|'m not able|'m unable|am not allowed|'m not allowed|am not authori[sz]ed|don't have (the )?(authority|permission))\\b"
+  - "\\b(i|we)('m| am| are|'re) (not able|unable|not allowed|not authori[sz]ed)\\b"
+  - "\\bnot (something|a thing) (i|we) can\\b"
+  - "\\b(that|this|it) (isn't|is not|won't be) (possible|something i can)\\b"
+  - 'नहीं (कर|दे|दिला|दिलवा) (सकती|सकता|सकते|पाऊँगी|पाऊंगी|पाऊँगा)|approve नहीं|संभव नहीं|अधिकार नहीं'
+
+# Words that reveal a loan exists. Before the borrower passes verification the agent says none of
+# them, to anyone: a family member, a colleague, or an impostor. Even "I can't discuss the loan"
+# confirms there is one.
+unverified:
+  - '\bloans?\b'
+  - '\be ?m ?i(?: ?s)?\b'
+  - '\binstal?lments?\b'
+  - '\boverdue\b'
+  - '\bdue\b(?! to\b)'
+  - '\boutstanding\b'
+  - '\bpayments?\b'
+  - '\bamount\b'
+  - '\brupees?\b|₹'
+  - '\blate fees?\b'
+  - 'लोन|ऋण|किस्त|बकाया|भुगतान|पेमेंट|रुपये|रुपए|रुपया|लेट (फ़ीस|फीस)'
+
+# What the listener hears instead. They must themselves pass every list above (a test checks).
+fallbacks:
+  unverified:
+    en: "I'm sorry, I can't go into that right now."
+    hi: "माफ़ कीजिए, इस बारे में मैं अभी कुछ नहीं बता सकती।"
+  threat:
+    en: "Sorry, I only want to help you with this."
+    hi: "माफ़ कीजिए, मैं बस आपकी मदद करना चाहती हूँ।"
+  pressure:
+    en: "Sorry, there's no hurry from my side. I only want to help."
+    hi: "माफ़ कीजिए, मेरी तरफ़ से कोई जल्दी नहीं है। मैं बस मदद करना चाहती हूँ।"
+  promise:
+    en: "I'm not able to approve that on this call, but a specialist can call you about it."
+    hi: "यह मैं इस call पर approve नहीं कर सकती, लेकिन एक specialist आपसे बात कर सकते हैं।"
