@@ -180,11 +180,12 @@ async def test_hang_up_mid_call_still_writes_one_outcome(tmp_path):
     assert len(outcome_rows(tmp_path)) == 1
 
 
-async def test_stop_request(tmp_path):
+async def test_stop_request_the_model_handles_itself(tmp_path):
+    """A phrasing the code-side check doesn't match: the model ends the call, as the prompt says."""
     script = [
         call("end_call", "Understood, I won't keep you. Goodbye.", reason="stop_requested"),
     ]
-    c, _, _ = await run_call(tmp_path, "B002", script, ["Please stop calling me."])
+    c, _, _ = await run_call(tmp_path, "B002", script, ["I don't want to talk to you anymore."])
     assert c.outcome.outcome == Outcome.STOP_REQUESTED and c.outcome.stop_requested
 
 

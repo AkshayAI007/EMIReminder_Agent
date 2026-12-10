@@ -118,6 +118,13 @@ class MockBackend:
              "reason": reason, "note": note},
         )  # fmt: skip
 
+    def mark_do_not_call(self, borrower: Borrower, reason: str = "stop_requested") -> None:
+        _append_jsonl(
+            self.runtime_dir / "do_not_call.jsonl",
+            {"ts": now(), "call_id": self.call_id, "borrower_id": borrower.borrower_id,
+             "reason": reason},
+        )  # fmt: skip
+
 
 def validate_promise_date(
     promised: date, today: date, max_days: int

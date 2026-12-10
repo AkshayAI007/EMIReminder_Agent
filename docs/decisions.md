@@ -128,3 +128,72 @@ date of birth in the identity prompt could equal a real one. `tests/test_prompts
 identity prompt for every borrower's date of birth (spoken and ISO) and last four digits, in both
 languages. It also pins the cacheable persona prefix and a size ceiling per stage.
 
+## D12. The output filter sits last, works per sentence, and keeps its promises true
+
+It runs in `tts_node` after the text has been made speakable, so it checks the words that will be
+spoken ("E M I", "twelve thousand rupees"), not the digits the model wrote. It holds text to the end
+of each sentence, because a threat is only visible in the whole sentence.
+
+- **Three outcomes.** Before verification, any loan word or the borrower's own spoken loan
+  strings is replaced with a neutral line. Always: threats and pressure are replaced. Promises
+  (waive, discount, extend, settle...) are replaced unless the sentence is a refusal ("I can't
+  approve a waiver on this call").
+- **Refusals are narrow.** A first version treated any "don't" as a refusal, which let "Don't worry,
+  I'll waive the late fee" through. Refusal markers are now about the speaker's own inability. The
+  test for that sentence fails if the loophole is reopened.
+- **The replacement must be true.** The stock line for a promise says a specialist can call, so a
+  replaced promise to a verified borrower also queues a `fee_waiver_request` escalation. Before
+  verification no specialist line is spoken, because even that hints at an account.
+- **A refusal can't confirm a loan.** Before verification "I can't discuss the loan" is blocked
+  too: it tells a stranger there is one.
+- **Cost.** Measured at 0.01 ms per sentence before verification and 0.04 ms after (a sentence of
+  about 25 words, on this container), far under the 20 ms budget. The real cost is the wait for
+  the end of the first sentence before speech starts. `LUMEN_GUARDRAIL_OUTPUT_FILTER` switches it
+  off so Phase 4 can measure it.
+- **Known limit.** The conversation history keeps what the model wrote, not what was spoken, so a
+  replaced sentence is still in the next turn's context. The log records both.
+
+## D13. Policy checks live in `llm_node`, not `on_user_turn_completed`
+
+The first version of the stop-request check was in `on_user_turn_completed`. The existing
+`test_stop_request` still passed, which was the clue: typed input (`session.run(user_input=...)`,
+used by `chat.py` and the text evals) never calls that hook, so the check would have worked on live
+calls and been invisible to the evals that are meant to measure it. In `llm_node` it covers both
+paths. When the latest turn is a stop request, `llm_node` answers with the fixed goodbye and an
+`end_call` tool call, so the existing hang-up path runs: goodbye spoken, outcome finalised, session
+closed. The model is never asked.
+
+The same place enforces the abuse limit if the model ignores it: once the warning is used up, the
+next user turn ends the call.
+
+## D14. Counters are the code's; noticing is the model's
+
+`flag_conversation(issue)` is one shared tool. The model says "this was off-topic" or "this was
+abusive"; the code counts, and the tool result says what to do at that count (redirect twice, then
+offer a callback; one warning, then end). The model never judges how many is too many.
+
+- Stop phrases are narrow on purpose. "Don't call me now" and "abhi call mat karo" are callback
+  requests, not stop requests; a pattern needs "again", "never" or "stop". A false stop would end a
+  call and put someone on the do-not-call list, which is worse than a missed one the model can
+  still catch.
+- Abuse ends with outcome `incomplete` and a note, rather than a new outcome, so the schema in
+  Appendix B stays as planned.
+- `do_not_call` is a new field on the outcome row (same value as `stop_requested`) and a row in
+  `runtime/do_not_call.jsonl`. **Open question:** nothing reads that list when starting a call, so a
+  second call to the same borrower would go ahead. The check belongs at the entrypoint; it is left
+  out because demos reuse the same eight borrowers and the reset script (T8.4) isn't written.
+- **Open question:** a family member who says "stop calling" also sets do-not-call for the borrower.
+  That respects the request but isn't the borrower's own.
+
+## D15. Escalation: the model raises it, the code checks it
+
+`escalate_to_human` validates the reason before any side effect (a model can't raise `long_ptp`,
+which only a confirmed promise more than 30 days out can). Before verification only `requested` is
+allowed, because a dispute or hardship flag would confirm a loan. Several escalations in one call
+are all queued; the outcome row names the most serious (fraud, dispute, hardship, fee waiver,
+requested, long promise). Tests cover every reason, every pair, the calls that must not escalate,
+and the unverified refusals.
+
+What code can't do is notice a hardship the model didn't flag. Escalation precision and recall on
+the scenario set (target 1.0) are Phase 6 measurements.
+

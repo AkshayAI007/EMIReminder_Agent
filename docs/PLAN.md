@@ -813,6 +813,10 @@ names is a laptop task. T3.4 waits for the Phase 6 eval results.
 
 ### Phase 5: Guardrails (~1.5 h)
 
+**Status: done in code and tests; the scenario pass-rates (S12, S13, S15 and the escalation
+precision and recall) are measured in Phase 6.** Everything runs under a scripted LLM, so none of
+it has met a real model yet. See decisions D12 to D15.
+
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
 | T5.1 | Test that `IdentityAgent`'s chat context and instructions contain no loan fields | P0 | Test asserts no amount, date or loan-type strings |

@@ -15,6 +15,7 @@ from typing import Literal
 
 from .call import Call
 from .config import IST, get_settings
+from .guardrails.policy import MAX_ABUSE_WARNINGS, MAX_OFF_TOPIC_REDIRECTS
 from .mocks.services import validate_callback_time, validate_promise_date
 from .models import EscalationReason, Language, PaymentRecord, VerificationMethod
 from .speech import (
@@ -25,9 +26,10 @@ from .speech import (
     speak_date,
     speak_datetime,
 )
-from .state import Intent, LinkResult, PaidClaim, Stage
+from .state import GuardrailEvent, Intent, LinkResult, PaidClaim, Stage
 
 Who = Literal["borrower", "third_party", "wrong_number"]
+Issue = Literal["off_topic", "abusive"]
 Channel = Literal["sms", "whatsapp"]
 EndReason = Literal[
     "completed",
@@ -389,6 +391,8 @@ _ESCALATION_INTENT = {
 def escalate_to_human(call: Call, reason: LlmEscalationReason, note: str) -> str:
     st = call.state
     r = EscalationReason(reason)
+    if r not in _ESCALATION_REPLY:  # long_ptp is raised by a far-out promise, never by the model
+        return f"{reason} isn't a reason you can flag. Carry on with the call."
     if r != EscalationReason.REQUESTED and (blocked := _require_verified(call)) is not None:
         return blocked
     if not st.add_escalation(r, note, call.now()):
@@ -415,10 +419,62 @@ def switch_language(call: Call, lang: Literal["en", "hi"]) -> str:
     return "Switched to English. Reply in English from now on."
 
 
+def request_stop(call: Call) -> None:
+    """The borrower asked not to be called again: flag it and put them on the do-not-call list.
+
+    Idempotent, because both the model (end_call) and the code-side phrase check can get here.
+    """
+    st = call.state
+    if st.stop_requested:
+        return
+    st.stop_requested = True
+    call.backend.mark_do_not_call(st.borrower)
+    call.log("do_not_call", borrower_id=st.borrower.borrower_id)
+
+
+def flag_conversation(call: Call, issue: Issue) -> str:
+    """Count off-topic and abusive turns in code, and tell the model what to do at each count.
+
+    The limits are not the model's to judge: the counter decides when the warning is over.
+    """
+    st = call.state
+    if issue == "abusive":
+        st.abuse_count += 1
+        n = st.abuse_count
+        _policy_event(call, "abuse", f"count {n}")
+        if n <= MAX_ABUSE_WARNINGS:
+            return (
+                "Say once, calmly and briefly, that you'd like to help but need to keep the "
+                "call respectful. Don't repeat the reminder yet."
+            )
+        return "Say a short goodbye and call end_call with reason abusive. Don't argue."
+    st.off_topic_count += 1
+    n = st.off_topic_count
+    _policy_event(call, "off_topic", f"count {n}")
+    if n <= MAX_OFF_TOPIC_REDIRECTS:
+        return "Decline briefly and kindly, then steer back to the purpose of this call."
+    return (
+        "Say you can't help with that on this call and offer to call back another time. If they "
+        "agree, ask when suits them and call schedule_callback, then say goodbye and end the call."
+    )
+
+
+def guardrail_event(call: Call, kind: str, text: str | None = None, detail: str = "") -> None:
+    """Record a guardrail event in the call state (so it lands in the outcome row) and the log."""
+    call.state.guardrail_events.append(
+        GuardrailEvent(kind=kind, detail=detail, text=text or "", at=call.now())
+    )
+    call.log("guardrail", rule=kind, detail=detail, text=text)
+
+
+def _policy_event(call: Call, kind: str, detail: str) -> None:
+    guardrail_event(call, kind, detail=detail)
+
+
 def end_call(call: Call, reason: EndReason) -> None:
     st = call.state
     if reason == "stop_requested":
-        st.stop_requested = True
+        request_stop(call)
     st.end_reason = reason
     st.stage = Stage.CLOSING
     call.log("end_call", reason=reason)
