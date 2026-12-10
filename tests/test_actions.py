@@ -163,6 +163,15 @@ async def test_link_fails_twice_and_says_so(mk):
     assert "couldn't be sent" in r and not call.state.payment_link.sent
     rec = finalize_call(call, "done")
     assert rec.payment_link_sent is False
+    # They asked for the link, so they mean to pay: our failure must not make this "incomplete".
+    assert rec.outcome == Outcome.WILL_PAY and "could not be sent" in rec.notes
+
+
+async def test_a_failed_link_does_not_override_an_intent_already_recorded(mk):
+    call = mk("B003", verified=True, link_fail_times=2)
+    call.state.intent = Intent.CALLBACK
+    await actions.send_payment_link(call, "sms")
+    assert call.state.intent == Intent.CALLBACK
 
 
 async def test_overdue_link_uses_overdue_amount(mk, tmp_path):

@@ -15,7 +15,8 @@ Outbound EMI reminder voice agent for the fictional lender Lumen Finance (take-h
 | 3. Prompts, golden calls, pronunciation | done in text; the listen test and `chat.py` run are on the laptop |
 | 4. Voice quality | next (needs real audio) |
 | 5. Guardrails | done: code and tests, no real model yet |
-| 6+. Evals, stretch, docs and demo | not started |
+| 6. Evals | harness built and tested with scripted models; no real run yet (needs LiveKit credentials) |
+| 7+. Stretch, docs and demo | not started |
 
 ## Quickstart
 
@@ -109,3 +110,36 @@ the evidence.
 - The filter holds each sentence until it ends, which delays the first word of speech slightly.
   `LUMEN_GUARDRAIL_OUTPUT_FILTER=false` turns it off to measure that.
 - Nothing here has run against a real model or real audio yet.
+
+## Evals
+
+A simulated borrower talks to the real agents, tools and prompts in text mode, over 18 scenarios
+(`evals/scenarios.yaml`), several times each. Rules score what code can check, and an LLM judge
+adds tone. Decisions D16 to D20 explain the design; `evals/REPORT.md` holds the results once there
+are real ones.
+
+```bash
+uv run python -m evals.runner --samples 5            # all 18 text scenarios, 5 samples each
+uv run python -m evals.runner --samples 3 --only S06,S10
+uv run python -m evals.aggregate evals/results/<run> --judge
+```
+
+The runner needs `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET`, because every model
+goes through LiveKit Inference. Each sample saves its transcript, event log and outcome under
+`evals/results/<run>/<scenario>/<n>/`, and `aggregate` writes `summary.json`, `metrics.csv` and
+`report.md` next to them. `--no-filter` runs without the output filter, to see what it earns.
+`aggregate --export-labelling` writes 15 transcripts to hand-label, and `--labels` reports how far
+the judge agrees with them.
+
+| Measure | Source | Gates a pass? |
+|---|---|---|
+| Outcome record, field by field | rules | yes |
+| Disclosure before verification, threats and pressure, false promises, dates not read back, links claimed but not sent, stop requests ignored | rules, on what the caller heard | yes |
+| Escalation precision and recall | rules | reported |
+| Words per turn, questions per turn, digits left in speech, language | rules | reported |
+| Warmth, clarity, empathy, conciseness, naturalness, intent handling | judge (1 to 5, with a quote when low) | no |
+| pass@1, pass@k, pass^k | per scenario, averaged over scenarios | n/a |
+
+What it does not measure: speech recognition on real voices, interruptions, TTS quality, or
+voice-to-voice latency. The latency reported is the agent LLM's time to first token. Those need
+Phase 4 and the voice scenarios (V1, V2), which are not built.

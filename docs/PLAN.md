@@ -827,6 +827,14 @@ it has met a real model yet. See decisions D12 to D15.
 
 ### Phase 6: Evals (~3.5 h)
 
+**Status: the harness is built and tested; no real run has happened.** T6.1 to T6.7 are done and
+covered by tests under a scripted LLM (scenarios, simulator and noise, runner, rule scorers,
+judge, calibration tooling, aggregation). They have not met a real model: there are no LiveKit
+credentials in the build environment. **Still to do on the laptop:** the first real run (T6.3
+acceptance: under 15 minutes), the manual check that 3 simulated borrowers stay in persona (T6.2),
+the 15 hand labels (T6.6), the failure loop (T6.8, which also feeds T3.4), and the voice evals
+(T6.9, optional). Testing the harness end to end already exposed one product bug, now fixed (D19). See decisions D16 to D20 and `evals/REPORT.md`.
+
 | ID | Task | Pri | Acceptance criteria |
 |---|---|---|---|
 | T6.1 | `scenarios.yaml` with 18 text + 2 voice scenarios and expected outcome records (Appendix C) | P0 | Schema-validated |

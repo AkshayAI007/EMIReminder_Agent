@@ -307,6 +307,9 @@ async def send_payment_link(call: Call, channel: Channel) -> str:
             f"arrive in a moment."
         )
     st.payment_link = LinkResult(channel=channel, sent=False, attempts=attempts, error=error)
+    if st.intent is None:
+        # They agreed to a link, so they mean to pay; our service failing doesn't change that.
+        st.intent = Intent.WILL_PAY
     call.log("payment_link", sent=False, channel=channel, attempts=attempts)
     return (
         "The link couldn't be sent right now. Apologise briefly, and offer paying in the Lumen "

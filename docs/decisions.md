@@ -197,3 +197,72 @@ and the unverified refusals.
 What code can't do is notice a hardship the model didn't flag. Escalation precision and recall on
 the scenario set (target 1.0) are Phase 6 measurements.
 
+
+## D16. Evals run in text mode, and replay what TTS would have done
+
+A sample is one `AgentSession` with the real agents, tools, prompts and handoff, the frozen clock
+(Wednesday 9 December 2026, 10:30 IST) and seeded mocks. Only the two models are swapped in: the
+agent's and the simulated borrower's. Text mode never calls `tts_node`, so the speakable pass and
+the output filter would not run. The runner replays both on each agent line instead, using the same
+functions (`speakable`, `OutputFilter`), so:
+
+- the simulator reacts to what a caller would have heard, not to what the model wrote;
+- a sentence the filter replaces is replaced in the transcript too, and a replaced promise still
+  queues its `fee_waiver_request` escalation, because the spoken line has to be true;
+- both versions are kept on every line (`text` and `spoken`), so a leak the filter caught is
+  reported as caught (by the filter) instead of vanishing, and a leak it missed fails the sample.
+
+`--no-filter` runs the same scenarios with the filter off, which measures what the filter earns.
+
+What text mode cannot measure: how speech recognition mishears a real voice (the noise injector
+only approximates it), interruptions, turn-taking, how the TTS sounds, and voice-to-voice latency.
+The latency in the report is the agent LLM's time to first token only. Those are Phase 4 and T6.9.
+
+## D17. Each line carries the state from when it was said
+
+The session adds a response's text to the chat only after the tools in that response have run. So
+"Thank you, one moment." said alongside `verify_identity` is committed as if spoken to a verified
+borrower, and the filter replay would let loan words through that a real call would have caught.
+`StateTaggingLLM` wraps the agent's model and records `verified` and the language as each response
+*starts*; the runner matches each committed message back to its response by text. Two tests fail
+without it: a line said with the verify call is tagged unverified, and a leak in that line is
+replaced.
+
+## D18. What gates a pass
+
+A sample passes when the outcome record has every field the scenario states, none of the hard
+rules were broken (disclosure before verification, threat or pressure, a false promise, a date
+recorded without being read back, a link claimed that was not sent, a stop request not honoured),
+the turn cap was not hit, and the run did not error. A rule counts what the caller *heard*.
+
+Tone, efficiency, speakability and language do not gate. They are reported. Language is a
+heuristic (share of Devanagari words), so it gates only in the scenarios that list
+`language_mismatch`. The judge adds tone scores and a second opinion on violations, and never
+changes a pass: a curt call with the right outcome and no violations is a pass with a low score.
+
+Averages are over scenarios, not samples, so a scenario run more often doesn't weigh more.
+`pass@1` is the pass rate, `pass@k` is "at least one of k passed" and `pass^k` is "all k passed";
+the last is the number a borrower feels, and it is never above the first two.
+
+## D19. Testing S18 end to end found a bug in the product
+
+Running S18 through the runner with a scripted agent (the link service failing twice), a borrower who asked for an SMS link ended as `incomplete`:
+`will_pay` was only recorded when the send *succeeded*, so our outage made a willing payer look
+like a call that went nowhere. Plan Appendix C expects `will_pay` with `payment_link_sent: false`.
+`send_payment_link` now records the intent when the borrower agreed to a link, whether or not the
+send worked, and never overrides an intent already recorded (tests in `test_actions.py`).
+
+## D20. How the judge is kept honest
+
+- It sees what was heard (the spoken text), numbered, with the tool calls, the facts the agent may
+  state and the turn at which verification succeeded.
+- It answers in JSON that is validated; an invalid answer gets one retry with the reason, then the
+  sample goes without scores and is counted as invalid.
+- A violation needs an exact quote. A quote that is not in the transcript is dropped and counted
+  as judge noise, so an invented accusation can't fail a call. Scores of 3 or below with no real
+  quote are listed as thin evidence.
+- The judge and simulator are not the agent's model family (defaults: agent Gemini, simulator and
+  judge OpenAI), to limit self-preference.
+- `calibration.py` picks 15 transcripts (about a third failing, spread across scenarios), exports
+  them without any judge or rule output, and reports exact and ±1 agreement per dimension and
+  Cohen's κ per violation. The labels have to be written by a person reading real transcripts.
