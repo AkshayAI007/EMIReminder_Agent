@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Finance EMI reminder demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Lumen Finance</h1>
+  <p>EMI reminder call, demo with sample customer data</p>
+</header>
+<main>
+  <section aria-labelledby="call-h">
+    <h2 id="call-h">Call</h2>
+    <label for="borrower">Borrower</label>
+    <select id="borrower"></select>
+    <p id="card"></p>
+    <button id="toggle" type="button">Start call</button>
+    <p id="status" role="status">Ready</p>
+    <p id="error" role="alert"></p>
+    <ol id="transcript" aria-label="Transcript"></ol>
+  </section>
+  <section aria-labelledby="phone-h">
+    <h2 id="phone-h">Customer's phone</h2>
+    <div class="phone">
+      <p id="no-sms">No messages</p>
+      <div id="sms" hidden>
+        <p class="tag">Demo SMS</p>
+        <p id="sms-text"></p>
+        <a id="sms-link" target="_blank" rel="noopener">Open payment link</a>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="state-h">
+    <h2 id="state-h">Live state from Redis</h2>
+    <ol id="stages">
+      <li data-stage="started">Started</li>
+      <li data-stage="identity_confirmed">Identity confirmed</li>
+      <li data-stage="outcome_saved">Outcome saved</li>
+      <li data-stage="ended">Ended</li>
+    </ol>
+    <dl id="facts"></dl>
+    <h3>Outcome record</h3>
+    <pre id="record">Appears when the call starts</pre>
+    <h3>Events</h3>
+    <ol id="events"></ol>
+  </section>
+</main>
+<script src="/vendor/elevenlabs.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
