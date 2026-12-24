@@ -1,0 +1,4 @@
+{
+  "tools": {"confirm_identity": "tool_...", "send_payment_link": "tool_...", "save_outcome": "tool_...", "request_callback": "tool_..."},
+  "agents": {"upcoming": "agent_...", "overdue": "agent_..."}
+}

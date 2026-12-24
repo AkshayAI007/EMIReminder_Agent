@@ -1,0 +1,16 @@
+{
+  "tool_config": {
+    "type": "client",
+    "name": "send_payment_link",
+    "description": "Send the payment link by SMS to the customer's registered number. Call when the customer asks for the link or agrees to receive it. The number and amount are already known; never ask for them. Before it, say only that you are sending it now, never that it was sent.",
+    "expects_response": true,
+    "response_timeout_secs": 10,
+    "pre_tool_speech": "force",
+    "tool_error_handling_mode": "passthrough",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  }
+}

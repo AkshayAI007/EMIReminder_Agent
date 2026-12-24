@@ -1,0 +1,52 @@
+{
+  "tool_config": {
+    "type": "client",
+    "name": "save_outcome",
+    "description": "Save the result of the call. Call once the outcome is clear and before confirming it aloud. Call again if the customer changes their mind.",
+    "expects_response": true,
+    "response_timeout_secs": 10,
+    "pre_tool_speech": "off",
+    "tool_error_handling_mode": "passthrough",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "description": "promise_to_pay: gave an exact payment date. already_paid: says it is paid. dispute: disagrees with the EMI or amount, or says the loan is not theirs. cannot_pay: cannot give any date. refused: will not pay. callback_later: wants to talk at another time. do_not_call: asks you to stop calling.",
+          "enum": [
+            "promise_to_pay",
+            "already_paid",
+            "dispute",
+            "cannot_pay",
+            "refused",
+            "callback_later",
+            "do_not_call"
+          ]
+        },
+        "payment_date": {
+          "type": "string",
+          "description": "Required for promise_to_pay. Exact date as YYYY-MM-DD, never a guess."
+        },
+        "preferred_time": {
+          "type": "string",
+          "description": "For callback_later: the day or time they asked for, in English."
+        },
+        "paid_on": {
+          "type": "string",
+          "description": "For already_paid: the date they paid, as YYYY-MM-DD."
+        },
+        "paid_via": {
+          "type": "string",
+          "description": "For already_paid: how they paid, such as UPI."
+        },
+        "reason": {
+          "type": "string",
+          "description": "The reason the customer gave, in a few neutral English words. No medical details."
+        }
+      },
+      "required": [
+        "outcome"
+      ]
+    }
+  }
+}

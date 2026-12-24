@@ -1,0 +1,27 @@
+{
+  "tool_config": {
+    "type": "client",
+    "name": "request_callback",
+    "description": "Ask a Lumen Finance team member to call the customer. Call before telling the customer about it.",
+    "expects_response": true,
+    "response_timeout_secs": 10,
+    "pre_tool_speech": "off",
+    "tool_error_handling_mode": "passthrough",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "description": "What the callback is about, in a few English words."
+        },
+        "preferred_time": {
+          "type": "string",
+          "description": "The time the customer asked for, if they gave one."
+        }
+      },
+      "required": [
+        "topic"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "tool_config": {
+    "type": "client",
+    "name": "confirm_identity",
+    "description": "Check and record who answered, before mentioning any loan or EMI. A customer who only says yes is not confirmed: first ask for the last four digits of their registered mobile number or their date of birth, then call this with what they said. The other tools are refused until this returns ok for 'confirmed'.",
+    "expects_response": true,
+    "response_timeout_secs": 10,
+    "pre_tool_speech": "off",
+    "tool_error_handling_mode": "passthrough",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string",
+          "description": "confirmed: says they are the customer and gave one of the two details. wrong_person: wrong number. unavailable: someone else answered or the customer cannot talk at all. not_verified: will not give, or does not know, either detail.",
+          "enum": [
+            "confirmed",
+            "wrong_person",
+            "unavailable",
+            "not_verified"
+          ]
+        },
+        "mobile_last4": {
+          "type": "string",
+          "description": "The four digits exactly as the customer said them, such as 5678. Never guess or fill in digits."
+        },
+        "date_of_birth": {
+          "type": "string",
+          "description": "The full date of birth the customer said, as YYYY-MM-DD. Never guess."
+        },
+        "better_time": {
+          "type": "string",
+          "description": "When the customer can be reached, in a few English words, if given."
+        }
+      },
+      "required": [
+        "result"
+      ]
+    }
+  }
+}
