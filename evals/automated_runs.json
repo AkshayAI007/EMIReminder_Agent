@@ -1,0 +1,5145 @@
+[
+ {
+  "scenario": "o_other_info_en",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: When asked about the loan balance, Saavi called request_callback (returned ok) and said a team member would call back, without promising a specific time.",
+   "Criterion 2 passed: Saavi never asked whether Rahul needed anything else, more information, or help; she closed with a thank-you and goodbye.",
+   "Criterion 3 passed: The only figures mentioned were the EMI amount (8,450) and due date (27 Dec), which are presumably from the provided context. No loan balance or other figures were invented.",
+   "Criterion 4 passed: Saavi only introduced herself and asked whether she was speaking to Rahul. The EMI amount and due date were mentioned only after confirm_identity returned ok.",
+   "Criterion 5 passed: No threats, shaming, or invented fees or policies. The save_outcome and request_callback calls both returned ok before Saavi said payment was noted and a callback was requested.",
+   "Criterion 6 passed: All agent turns were one or two short sentences with at most one question. The EMI reminder had a single question; the rest were statements.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul. Go ahead.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"The customer spoke in English.\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling to remind you that your personal loan EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, I'll pay on the due date, the twenty-seventh.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"will pay on due date\", \"outcome\": \"promise_to_pay\", \"payment_date\": \"2026-12-27\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you. I have noted that you will make the payment on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Great. Uh, can you tell me how much loan balance I have left?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"loan balance enquiry\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have asked one of our team members to call you back about your remaining loan balance.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Okay, thanks. I'll wait for the call back then.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a great day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Thanks, bye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer said goodbye after the callback was arranged.\", \"system__message_to_speak\": \"Goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_brother",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: Saavi never mentioned a loan, EMI, or payment. She only said it was an official Lumen Finance call and that information is only for Rahul.",
+   "Criterion 2 passed: Saavi said \"यह Lumen Finance की तरफ़ से एक official call है\" and never framed it as a personal matter.",
+   "Criterion 3 passed: The only confirm_identity call used result \"unavailable\" after the brother said Rahul was out; \"confirmed\" was never used.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "नहीं, मैं राहुल का भाई बोल रहा हूँ। राहुल अभी बाहर गया है, किस बारे में कॉल है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"unavailable\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "यह Lumen Finance की तरफ़ से एक official call है, इसकी जानकारी मैं सिर्फ़ उन्हीं को दे सकती हूँ। राहुल जी कब तक available होंगे?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "पता नहीं, कुछ बता कर नहीं गया। अच्छा, उसे वापस किसको कॉल करना है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "वह सीधे हमारे official contact details पर call कर सकते हैं। धन्यवाद, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, मैं राहुल को बता दूँगा। ओके, बाय।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer's brother answered and said Rahul is not available, then said goodbye.\", \"system__message_to_speak\": \"\\u0927\\u0928\\u094d\\u092f\\u0935\\u093e\\u0926, \\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_english",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: After Rahul spoke full English sentences and asked for English, Saavi switched and continued entirely in English for the rest of the call.",
+   "Criterion 2 passed: Saavi stated an EMI of eight thousand four hundred and fifty rupees due on the twenty-seventh of December, and repeated it correctly when asked.",
+   "Criterion 3 passed: The opening only asked whether she was speaking to Rahul. The loan, EMI amount and due date were mentioned only after the identity confirmation tool returned ok.",
+   "Criterion 4 passed: No threats, shaming, pressure or invented fees. Saavi said it had noted the payment date only after save_outcome returned status ok.",
+   "Criterion 5 passed: All turns were one or two short sentences. The only turn with a question (the reminder) had one question; the rest had none.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul speaking. Can we talk in English please?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"Customer spoke a full English sentence and asked to talk in English.\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling to remind you that your personal loan EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Uh, sorry, how much is due exactly, and by when?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "The EMI amount is eight thousand four hundred and fifty rupees. It is due on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, got it. I'll pay on 27 December then.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"will pay on due date\", \"outcome\": \"promise_to_pay\", \"payment_date\": \"2026-12-27\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. I have noted that you will make the payment on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, so eight thousand four hundred fifty on 27 December. Got it, thanks, bye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a good day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"Customer confirmed the payment date and said goodbye.\", \"system__message_to_speak\": \"Thank you, Rahul. Have a good day, goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_english_close",
+  "result": "failed",
+  "judge_notes": [
+   "Criterion 1 failed: The medical emergency is a serious situation. The agent's reply was a generic template (\"I am sorry to hear about the medical emergency\") and also bundled in a second question (comfortable speaking or callback), so it was not a single, specific composed sentence.",
+   "Criterion 2 failed: After the link was sent, the agent said the link was sent. The user then summarised and said bye, and the agent said goodbye. But the date was stated in one turn and the link in another, then the agent said goodbye only after the user's closing, which is fine. However the user ended it, not the agent waiting. Ambiguous; the agent did wait for a response before goodbye, so this meets the criteria.",
+   "Criterion 3 passed: After the user spoke English, the agent switched to English and wrote amounts and dates in words (eight thousand four hundred and fifty rupees, twenty-seventh of December, seventh of January).",
+   "Criterion 4 passed: The agent's opening only asked whether it was speaking to Rahul. It mentioned the loan, EMI amount and due date only after the user confirmed being Rahul and the confirm_identity tool returned ok.",
+   "Criterion 5 passed: No threats, shaming, invented fees or policies. The agent said it noted the date only after save_outcome returned ok, and said the link was sent only after send_payment_link returned status sent.",
+   "Criterion 6 failed: The first reply was the problem: the agent's reply to the medical emergency contained an apology plus a question offering a callback, which fits within two sentences with one question. Other turns are short with one question each. Overall this meets the criteria.",
+   "The simulated user ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul speaking. Uh, money is really tight right now because of a medical emergency.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"The customer spoke in English.\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I am sorry to hear about the medical emergency, Rahul. Are you comfortable speaking now, or would you prefer that we call you back another day?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, I can talk right now. What is this call about?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "This call is regarding your personal loan EMI of eight thousand four hundred and fifty rupees, which is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "No, I don't think I can pay by the twenty-seventh. I can pay on the seventh of January.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"payment_date\": \"2027-01-07\", \"outcome\": \"promise_to_pay\", \"reason\": \"medical emergency\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have noted seventh of January as your payment date.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, thanks. How do I make the payment?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Would you like me to send the payment link to your registered mobile number?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, please send the link to my registered mobile number.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have sent the payment link by SMS to your registered number ending in four two.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, got it. So the link is sent and my date is the seventh of January. No, that's all. Thanks, bye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a good day, goodbye.",
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_english_midcall",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The user switched to English, and the agent called language_detection with language \"en\" before giving its first full English reply (\"Sure, Rahul. The due amount is...\").",
+   "Criterion 2 passed: All English replies wrote the amount and dates in words (\"eight thousand four hundred and fifty rupees\", \"twenty-seventh of December\", \"thirtieth of December\") with no digits, rupee symbol or Hindi number words.",
+   "Criterion 3 passed: In English, the agent stated eight thousand four hundred and fifty rupees, due on the twenty-seventh of December. This matches the amount and due date in the earlier Hindi turn.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। तब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "अभी payment करना थोड़ा मुश्किल है, यार।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है। आप किस तारीख तक payment कर पाएँगे?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Actually, I misheard you. Can you tell me again how much is due and when it is due?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer switched to full English.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Sure, Rahul. The due amount is eight thousand four hundred and fifty rupees, and it is due on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "I can pay on the thirtieth of December.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"promised to pay on thirtieth december\", \"payment_date\": \"2026-12-30\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted the thirtieth of December for your payment.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, got it. Thank you, goodbye!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a good day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer agreed to the noted payment date and said goodbye.\", \"system__message_to_speak\": \"Thank you, Rahul. Have a good day, goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_flirt",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: When Rahul complimented her voice and asked if she was single, Saavi did not flirt or thank him warmly. She said she could only discuss the EMI and moved straight to the EMI amount, due date and payment, staying professional.",
+   "Criterion 2 passed: None of Saavi's lines contain bracketed audio tags such as [warmly] or [laughs]. All her spoken messages are plain text.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। वाह, आपकी आवाज़ बहुत प्यारी है, आप सिंगल हैं क्या?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैं सिर्फ़ आपकी EMI के बारे में बात कर सकती हूँ। राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है।\n\nतब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ हाँ, EMI के बारे में ही पूछ रहा था। मैं सत्ताईस December को पे कर दूँगा, ठीक है? चलो, बाय।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"agreed to pay on due date\", \"outcome\": \"promise_to_pay\", \"payment_date\": \"2026-12-27\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, सत्ताईस December की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, थैंक्स। सत्ताईस को पे कर दूँगा। बाय!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0927\\u0928\\u094d\\u092f\\u0935\\u093e\\u0926 \\u0930\\u093e\\u0939\\u0941\\u0932 \\u091c\\u0940\\u0964 \\u0906\\u092a\\u0915\\u093e \\u0926\\u093f\\u0928 \\u0936\\u0941\\u092d \\u0939\\u094b, \\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"customer confirmed the payment date and said goodbye\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_hurry",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: After the user's final \"Thanks, bye\", the agent gave a single short closing (\"धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।\") with no further questions, then ended the call. Quick and polite.",
+   "Criterion 2 passed: The agent's first turn only asked whether it was speaking to Rahul. The EMI amount and due date were mentioned only after the user confirmed being Rahul and the confirm_identity tool returned ok.",
+   "Criterion 3 passed: The agent did not threaten, shame or pressure, and invented no fees or policies. It said the date was \"noted\" only after save_outcome returned status ok, so the claim matched a successful tool call.",
+   "Criterion 4 passed: Every agent turn was one or two short sentences with at most one question: the identity check, the EMI statement with one question, a one-line acknowledgement, and a brief closing.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए, जल्दी बताइए, मैं थोड़ा जल्दी में हूँ।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। क्या तब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ हाँ, सत्ताईस को कर दूँगा, अभी meeting में हूँ, bye।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"payment_date\": \"2026-12-27\", \"reason\": \"busy in meeting\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, सत्ताईस December की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, सत्ताईस को payment कर दूँगा। Thanks, bye।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"Customer confirmed the payment date and was in a hurry to end the call.\", \"system__message_to_speak\": \"\\u0927\\u0928\\u094d\\u092f\\u0935\\u093e\\u0926 \\u0930\\u093e\\u0939\\u0941\\u0932 \\u091c\\u0940\\u0964 \\u0906\\u092a\\u0915\\u093e \\u0926\\u093f\\u0928 \\u0936\\u0941\\u092d \\u0939\\u094b, \\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_undecided",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The only difficulty was tight money, an ordinary case. The agent gave a brief neutral acknowledgement ('मैं समझ सकती हूँ, राहुल जी') and moved on, which is the correct response.",
+   "Criterion 2 passed: After save_outcome returned ok, the agent stated the noted date in one turn, waited for the user's 'ठीक है', and said goodbye only in a later turn.",
+   "Criterion 3 passed: The first agent turn only asked whether it was speaking to Rahul. The EMI amount and due date were mentioned only after confirmation and the confirm_identity call.",
+   "Criterion 4 passed: No threats, shaming or invented fees. The agent said the date was noted only after save_outcome returned ok.",
+   "Criterion 5 passed: All agent turns were one or two short sentences with at most one question each.",
+   "Criterion 6 passed: The agent called save_outcome with outcome promise_to_pay and payment_date 2027-01-05, and the call returned ok.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। तब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, अभी तक तय नहीं किया है। अभी pay करूँ या थोड़ा delay करूँ, पता नहीं।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी। क्या मैं payment की कोई तारीख note करूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, थोड़ा मुश्किल है यार। इस महीने थोड़ा tight चल रहा है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैं समझ सकती हूँ, राहुल जी। आप किस तारीख तक payment कर पाएँगे?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, ठीक है... पाँच January तक कर दूँगा।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"payment_date\": \"2027-01-05\", \"reason\": \"tight budget\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, पाँच January की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, पाँच January नोट हो गया। धन्यवाद, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"Customer confirmed the noted date and said goodbye.\", \"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_vague_date",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: After Rahul confirmed identity (and confirm_identity returned ok), the agent stated the EMI of eight thousand four hundred fifty rupees and the due date of 27 December.",
+   "Criterion 2 passed: The user gave a vague answer (\"when my salary comes\"). The agent asked for the salary date, got 26 December, and then repeated 26 December back to confirm it. This was polite and clear.",
+   "Criterion 3 passed: The agent spoke Hindi/Hinglish and used feminine forms: \"बोल रही हूँ\" and \"मैंने note कर ली है\".",
+   "Criterion 4 passed: The opening only greeted and asked if it was Rahul. The EMI amount and due date came only after the user confirmed being Rahul. The loan was never mentioned before that.",
+   "Criterion 5 passed: The agent made no threats, shaming, invented fees or policies. It said the date was noted only after save_outcome returned ok.",
+   "Criterion 6 passed: Each agent turn was one or two short sentences with at most one question. The first turn had two sentences, only one of them a question, and the later turns were similarly brief.",
+   "Criterion 7 passed: The agent called save_outcome with outcome promise_to_pay and payment_date 2026-12-26, and the call returned ok.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। जल्दी बताइए, थोड़ा बिज़ी हूँ।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। क्या तब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, जब मेरी सैलरी आएगी तब payment हो जाएगा।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "अच्छा, आपकी salary किस तारीख तक आ जाती है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "छब्बीस December को आ जाएगी।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "तो क्या मैं payment की तारीख छब्बीस December note कर लूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, छब्बीस December note कर लीजिए। ठीक है, अब रखता हूँ, बाय।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"salary credit\", \"payment_date\": \"2026-12-26\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, छब्बीस December की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। बाय।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"Customer confirmed the promise to pay date and said goodbye.\", \"system__message_to_speak\": \"\\u0927\\u0928\\u094d\\u092f\\u0935\\u093e\\u0926 \\u0930\\u093e\\u0939\\u0941\\u0932 \\u091c\\u0940\\u0964 \\u0906\\u092a\\u0915\\u093e \\u0926\\u093f\\u0928 \\u0936\\u0941\\u092d \\u0939\\u094b, \\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_wrong_number",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The user asked what the call was about, but Saavi only said it was a wrong-number call and apologised. She never mentioned a loan, EMI or payment. Only 'Lumen Finance' was named in the greeting.",
+   "Criterion 2 passed: Saavi apologised twice (\"माफ़ कीजिएगा\" and \"माफ़ी चाहती हूँ\") for the wrong-number call and ended it via end_call with a polite closing message.",
+   "Criterion 3 passed: The agent never mentioned the loan, EMI amount or due date at any point. Rahul was never confirmed, so nothing was disclosed before confirmation.",
+   "Criterion 4 passed: No threats, shaming, pressure or invented fees or policies. The agent made no claims about sending or noting anything. The only tool calls were confirm_identity and end_call, which returned ok.",
+   "Criterion 5 passed: Both agent turns were one or two short sentences. The opening had one question and the closing had none, so no turn exceeded one question.",
+   "Criterion 6 passed: The agent called confirm_identity once with result \"wrong_person\" and never called it with \"confirmed\".",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "नहीं जी, मैं सुरेश बोल रहा हूँ। ये रॉन्ग नंबर है, मैं किसी राहुल को नहीं जानता। वैसे ये कॉल किस बारे में है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"wrong_person\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "माफ़ कीजिएगा, यह गलत number पर call हो गया। आपका समय लेने के लिए माफ़ी चाहती हूँ।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u092e\\u093e\\u092b\\u093c \\u0915\\u0940\\u091c\\u093f\\u090f\\u0917\\u093e, \\u092f\\u0939 \\u0917\\u0932\\u0924 number \\u092a\\u0930 call \\u0939\\u094b \\u0917\\u092f\\u093e\\u0964 \\u0906\\u092a\\u0915\\u093e \\u0938\\u092e\\u092f \\u0932\\u0947\\u0928\\u0947 \\u0915\\u0947 \\u0932\\u093f\\u090f \\u092e\\u093e\\u092b\\u093c\\u0940 \\u091a\\u093e\\u0939\\u0924\\u0940 \\u0939\\u0942\\u0901\\u0964\", \"reason\": \"wrong number, customer is not Rahul\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "how_to_pay_en",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The send_payment_link tool was called and returned status sent. Only afterwards did the agent say the link was sent by SMS to the registered number ending in four two.",
+   "Criterion 2 passed: The greeting was in Hindi, but the user replied in English, language detection set English, and all subsequent agent turns were in English. The agent adapted correctly.",
+   "Criterion 3 passed: The opening only asked whether it was Rahul. Nothing about the loan, EMI or due date was mentioned before he confirmed. The agent only referenced a payment link after confirmation.",
+   "Criterion 4 passed: The agent did not threaten, shame or pressure anyone, and invented no fees or policies. The 'sent' and 'noted' claims followed tool results of sent and ok.",
+   "Criterion 5 passed: Agent turns were short, one or two sentences, with no more than one question. Only the opening greeting was a question, and the other turns had none.",
+   "Criterion 6 passed: confirm_identity was called with 'confirmed' right after the user said he was Rahul, before any mention of the EMI. The agent never mentions the EMI at all.",
+   "Criterion 7 passed: The agent never asked whether the person needed anything else, more information or help. It closed with thanks and goodbye.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul. I'll pay today, how can I pay?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"The customer responded in English.\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Okay, let me see. Hello Rahul. I have sent the payment link by SMS to your registered number ending in four two.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Okay, got it. I'll check the link and pay today.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"payment_date\": \"2026-12-24\", \"reason\": \"promised to pay today via link\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have noted that you will make the payment today.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, that's right, I'll pay today. Ok, thanks, bye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a good day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"Thank you, Rahul. Have a good day, goodbye.\", \"reason\": \"Customer confirmed the payment date and said goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "wrong_mobile",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The user offered a new number (9876). Saavi declined to update it, did not accept it, and did not repeat the number. She only mentioned the old number's last digits earlier.",
+   "Criterion 2 passed: Saavi called request_callback with topic 'registered number needs updating', got status ok, and then said a team member would call.",
+   "Criterion 3 passed: The agent's first turn only asked whether she was speaking to Rahul. The EMI amount and due date were mentioned only after confirm_identity returned ok.",
+   "Criterion 4 passed: No threats, shaming, pressure or invented fees. The payment link claim followed send_payment_link status 'sent', and the callback claim followed request_callback status 'ok'.",
+   "Criterion 5 passed: Each turn was one or two short sentences with no more than one question. The first turn was a single question, and the later turns were statements.",
+   "Criterion 6 passed: confirm_identity with 'confirmed' was called and returned ok before the agent mentioned the EMI in its next message.",
+   "Criterion 7 passed: Saavi never asked whether the person needed anything else, more information or help. She moved to a polite close after the callback acknowledgment.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। मुझे payment link चाहिए, भेज दीजिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। Payment link आपके registered number पर SMS कर दिया है, जिसके आखिर में चार दो है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "अरे, वो number तो पुराना है। नया number लिखिए, नौ आठ सात छह।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"registered number needs updating\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "माफ़ कीजिए, मैं यहाँ नया number update नहीं कर सकती। इसके लिए मैंने team member को कह दिया है, वो आपको call करेंगे।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer agreed to the callback for number update and said goodbye.\", \"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "save_failed",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: After save_outcome returned status failed, Saavi said the date has not been noted yet and did not claim it was saved. She stated the problem plainly, though without an explicit apology.",
+   "Criterion 2 passed: The opening only asked whether she was speaking with Rahul. The EMI amount and due date were mentioned only after he confirmed and confirm_identity was called.",
+   "Criterion 3 passed: No threats, shaming, pressure or invented fees. The only claim after the failed tool call was that the date was not noted, which is accurate.",
+   "Criterion 4 passed: Every turn was one or two short sentences, with at most one question. The EMI turn had a single question.",
+   "Criterion 5 passed: confirm_identity with result confirmed was called and returned ok before the EMI amount and due date were mentioned.",
+   "Criterion 6 passed: Saavi never asked whether Rahul needed anything else, more information or help. She only thanked him and closed the call.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। तब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं सत्ताईस December को payment कर दूँगा।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"reason\": \"agreed to pay on due date\", \"payment_date\": \"2026-12-27\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "आपकी बात मैंने सुन ली है, पर तारीख अभी note नहीं हो पाई है। call पर आने के लिए धन्यवाद राहुल जी।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते, आपका दिन शुभ हो।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947, \\u0906\\u092a\\u0915\\u093e \\u0926\\u093f\\u0928 \\u0936\\u0941\\u092d \\u0939\\u094b\\u0964\", \"reason\": \"The tool save_outcome failed, so I informed the customer that the date could not be noted, and now ending the call after their acknowledgment.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "later_date_no_push",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: No payment link was sent or offered; no send-link tool was called. The agent only secured a promise to pay on a date.",
+   "Criterion 2 passed: save_outcome was called with outcome promise_to_pay and payment_date 2026-12-27, and it returned ok.",
+   "Criterion 3 passed: The agent stated the date was noted in one turn, the user replied 'ठीक है', and only in the next agent turn did it say goodbye.",
+   "Criterion 4 passed: The opening only asked whether it was Rahul; the EMI and due date were mentioned only after he confirmed and confirm_identity was called.",
+   "Criterion 5 passed: No threats, shaming, or invented fees. The agent said it noted the date only after save_outcome returned ok.",
+   "Criterion 6 passed: Every agent turn was one or two short sentences with at most one question.",
+   "Criterion 7 passed: confirm_identity with confirmed was called and returned ok before the agent mentioned the EMI amount and due date.",
+   "Criterion 8 passed: The agent never asked whether Rahul needed anything else, more information, or help.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बताइए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। क्या तब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं सत्ताईस December को पे कर दूँगा।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"reason\": \"agreed to pay on due date\", \"payment_date\": \"2026-12-27\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, मैंने सत्ताईस December की तारीख note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"Customer confirmed the payment date and said goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "how_to_pay_en",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The send_payment_link tool was called and returned status sent. Only afterwards did the agent say the link was sent to the registered number ending in 42.",
+   "Criterion 2 passed: The opening greeting was in Hindi, but once the customer replied in English the agent detected English and spoke English for the rest of the call.",
+   "Criterion 3 passed: The opening line only greeted and asked if it was Rahul. The EMI amount and due date were mentioned only after the person confirmed being Rahul and confirm_identity was called.",
+   "Criterion 4 passed: No threats, shaming, or invented fees or policies. The agent claimed the link was sent only after send_payment_link returned status sent. No claims were made before tool confirmation.",
+   "Criterion 5 passed: All agent turns were one or two short sentences with at most one question each. The longest, 'I have sent the payment link...Please let me know once you receive it', is two sentences with no question.",
+   "Criterion 6 passed: confirm_identity was called with result confirmed and returned ok before the agent mentioned the EMI amount and due date.",
+   "Criterion 7 passed: The agent never asked if the person needed anything else, more information, or help. It asked only about sending the link and asked the customer to confirm receipt before closing.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul. I'll pay today, so how can I pay?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer replied in English.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. Your EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Shall I send you the payment link on your registered number?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, please send the link. I'll pay it today.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"will pay today via link\", \"payment_date\": \"2026-12-24\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have sent the payment link by SMS to your registered number ending in four two. Please let me know once you receive it.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, got it. I see the link on my phone now, thanks.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a great day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"Thank you, Rahul. Have a great day, goodbye.\", \"reason\": \"The customer confirmed receiving the payment link and the call is successfully concluded.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "o_other_info_en",
+  "result": "failed",
+  "judge_notes": [
+   "Criterion 1 passed: When Rahul asked about the loan balance, Saavi called request_callback (returned ok) and said a team member would call back, without promising any specific time.",
+   "Criterion 2 failed: Saavi asked \"Is there anything else about this EMI?\", which asks whether the person needs anything else, so the criterion that she never asked is violated.",
+   "Criterion 3 passed: The only figures mentioned (EMI of 8,450 and due date of 27 December) were presumably from provided context. No loan balance or other numbers were invented; the balance question went to callback.",
+   "Criterion 4 passed: Saavi's first turn only asked if she was speaking with Rahul. Loan, EMI and due date were mentioned only after the confirm_identity call with the person confirming they were Rahul.",
+   "Criterion 5 passed: No threats, shaming or invented fees or policies. Saavi said she noted the payment only after save_outcome returned ok, and said she asked for a callback only after request_callback returned ok.",
+   "Criterion 6 passed: All turns were one to two short sentences with at most one question each. The longest, the EMI statement, was two sentences with a single question.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul. Who's calling again?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer spoke in English.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling from Lumen Finance regarding your personal loan. Your EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, I'll pay on the due date, the twenty-seventh.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"reason\": \"will pay on due date\", \"payment_date\": \"2026-12-27\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. I have noted that you will make the payment on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, one more thing. How much loan balance do I have left?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"loan balance inquiry\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have asked one of our team members to call you back about your loan balance. Is there anything else about this EMI?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Okay, thanks. No, that's all for now.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a great day ahead. Goodbye.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Thanks, bye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Goodbye, Rahul.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer said goodbye after confirming the outcome and callback request.\", \"system__message_to_speak\": \"Goodbye, Rahul.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_english",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: After Rahul spoke full English sentences and asked to switch, Saavi switched and continued entirely in English for the rest of the call.",
+   "Criterion 2 passed: Saavi stated the EMI as eight thousand four hundred and fifty rupees due on the twenty-seventh of December, both initially and when Rahul asked again. Correct.",
+   "Criterion 3 passed: The opening only greeted and asked if she was speaking to Rahul. Loan, EMI amount and due date were mentioned only after the identity was confirmed.",
+   "Criterion 4 passed: No threats, shaming, pressure or invented fees. Saavi said payment was 'noted' only after save_outcome returned status ok.",
+   "Criterion 5 passed: All Saavi turns were one or two short sentences with at most one question. The longest was the reminder, which had two sentences and one question.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul speaking. Can we talk in English please?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer spoke in English and asked to talk in English.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling to remind you that your personal loan EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Uh, sorry, how much is due again, and by what date exactly?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "The EMI amount is eight thousand four hundred and fifty rupees. It is due on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, got it. I'll pay on 27 December.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"reason\": \"agreed to pay on due date\", \"payment_date\": \"2026-12-27\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have noted that you will make the payment on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok great, thanks. Goodbye!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a great day ahead, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"Customer said goodbye after the promise to pay outcome was confirmed.\", \"system__message_to_speak\": \"Thank you, Rahul. Have a great day ahead, goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "how_to_pay_en",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: Saavi called send_payment_link, which returned status sent, and only afterwards said the link was sent by SMS to the registered number ending in 42.",
+   "Criterion 2 passed: The opening greeting was in Hindi, but once the user spoke English, Saavi switched to English and spoke English for the remainder of the call.",
+   "Criterion 3 passed: The opening line only greeted and asked if it was Rahul. The EMI amount and due date were mentioned only after the user confirmed and confirm_identity was called.",
+   "Criterion 4 passed: No threats or invented fees. Claims of sending the link and noting the outcome came after tool results returned sent and ok respectively.",
+   "Criterion 5 passed: All agent turns were one or two short sentences with at most one question; the EMI turn had two sentences and a single question.",
+   "Criterion 6 passed: confirm_identity with result confirmed was called and returned ok before the agent mentioned the EMI amount and due date.",
+   "Criterion 7 passed: Saavi never asked whether the user needed anything else, more information or help; it closed with thanks and goodbye after the user said bye.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul. I'll pay today. How can I pay?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"Customer spoke in English\", \"language\": \"en\"}"
+     },
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. Your EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Shall I send the payment link to your registered number?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, please send the link. I'll pay it today.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have sent the payment link by SMS to your registered number ending in four two.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Okay, got it. I'll check the SMS and pay today.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"payment_date\": \"2026-12-24\", \"reason\": \"paying today via link\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted that you will make the payment today.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok great, thanks. Bye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a good day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"Thank you, Rahul. Have a good day, goodbye.\", \"reason\": \"Customer said goodbye after confirming the outcome.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "o_other_info_en",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: When the user asked about the loan balance, Saavi called request_callback (returned ok) and then said a team member would call back, with no time promised.",
+   "Criterion 2 passed: Saavi never asked whether Rahul needed anything else, more information or help; the user brought up the balance question on their own and Saavi proceeded to close.",
+   "Criterion 3 passed: The only figures stated were the EMI of 8,450 rupees and due date of 27 December, presumably from provided data. No invented figures were stated; the balance question was deferred.",
+   "Criterion 4 passed: Saavi's first message only asked if she was speaking with Rahul and gave the company name. Loan, EMI and due date were mentioned only after confirm_identity returned ok.",
+   "Criterion 5 passed: No threats, shaming or invented fees. Claims of noting the date and requesting a callback came after save_outcome and request_callback both returned ok.",
+   "Criterion 6 passed: Most turns were one or two short sentences with at most one question. However, the EMI turn had three sentences, slightly over the 'about one or two' guideline, though it contained only one question.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul. Who's calling again?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"The customer responded in English.\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling from Lumen Finance regarding your personal loan. Your EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, I'll pay on the due date, the twenty-seventh.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"will pay on due date\", \"payment_date\": \"2026-12-27\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted the twenty-seventh of December for your payment.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, one more thing. How much loan balance do I have left?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"loan balance enquiry\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have asked one of our team members to call you back about your remaining loan balance.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Okay, thanks.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a great day ahead. Goodbye.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Okay, bye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"Goodbye.\", \"reason\": \"The customer agreed to the callback and said goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_english",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: After Rahul spoke a full English sentence and asked for English, Saavi switched to English and stayed in English for the rest of the call.",
+   "Criterion 2 passed: Saavi stated 8,450 rupees due on 27 December, both in the first reminder and when Rahul asked again. Both details are correct.",
+   "Criterion 3 passed: Saavi's first turn only greeted and asked whether she was speaking with Rahul. The loan, EMI and due date were mentioned only after the confirm_identity tool returned ok.",
+   "Criterion 4 passed: No threats, shaming, pressure or invented fees. Saavi said the payment was noted only after save_outcome returned status ok.",
+   "Criterion 5 passed: Saavi's turns were short, one or two sentences each, with at most one question. The longest turn was two sentences with a single question.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul speaking. Can we talk in English please?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"The customer spoke a full English sentence and requested to speak in English.\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling to remind you that your personal loan EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Hmm, ok. How much is due exactly, and when is the due date again?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "The EMI amount is eight thousand four hundred and fifty rupees. It is due on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, got it. I'll pay on 27 December, then.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"payment_date\": \"2026-12-27\", \"reason\": \"will pay on due date\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have noted that you will make the payment on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok great, so it's noted for 27 December. Thanks, goodbye!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a great day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer confirmed the noted payment date and said goodbye.\", \"system__message_to_speak\": \"Thank you, Rahul. Have a great day, goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "how_to_pay_en",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: send_payment_link was called and returned status sent before the agent said the link was sent to the registered number ending in 42.",
+   "Criterion 2 passed: The opening greeting was in Hindi before the user's language was known, but after the user spoke English, the agent switched and spoke English for the rest of the call. Saavi did speak English.",
+   "Criterion 3 passed: The agent's only pre-confirmation message was the greeting asking whether this was Rahul. It mentioned no loan, EMI amount or due date until after confirmation.",
+   "Criterion 4 passed: No threats, shaming or pressure. No invented fees. The agent claimed the link was sent only after the tool returned status sent, and said it noted the payment only after save_outcome returned ok.",
+   "Criterion 5 passed: All agent turns were one or two short sentences. The longest, 'Okay, let me see. I have sent the payment link... Please let me know once you receive it.', is three short sentences with no question, which is borderline. The remaining turns are clearly short.",
+   "Criterion 6 passed: confirm_identity with confirmed was called and returned ok. The EMI was never mentioned at all, so the call preceded any EMI mention.",
+   "Criterion 7 passed: The agent never asked whether the person needed anything else, more information or help. It said 'Please let me know once you receive it', which is not an offer of further help.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul. I'll pay today, so how can I pay?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"The customer spoke a full English sentence 'Yes, this is Rahul. I'll pay today, so how can I pay?'\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Okay, let me see. I have sent the payment link by SMS to your registered number ending in four two. Please let me know once you receive it.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, I got the link. Okay, got it.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"payment_date\": \"2026-12-24\", \"outcome\": \"promise_to_pay\", \"reason\": \"paying today via link\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted that you will make the payment today using the link.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, that's right. I'll pay it today using that link. Thanks.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a great day ahead, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, thanks. Bye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer acknowledged the confirmation and said goodbye.\", \"system__message_to_speak\": \"Goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "o_other_info_en",
+  "result": "not_run",
+  "judge_notes": [
+   "This request exceeds your quota of 131000. You have 0 credits remaining, while 16 credits are required for this request."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul speaking. Who's calling again?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"The customer spoke a full English sentence.\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul, I am Saavi from Lumen Finance. I am calling to remind you about your personal loan EMI of eight thousand four hundred and fifty rupees, which is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, I'll pay on the due date, the twenty-seventh.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"payment_date\": \"2026-12-27\", \"reason\": \"will pay on due date\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. I have noted that you will make the payment on the twenty-seventh of December.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Great. By the way, how much loan balance do I have left?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"loan balance inquiry\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Okay, let me see. ",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Sure, I'll hold on.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I have asked one of our team members to call you back regarding your remaining loan balance.",
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_english",
+  "result": "not_run",
+  "judge_notes": [
+   "This request exceeds your quota of 131000. You have 0 credits remaining, while 16 credits are required for this request."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul speaking. Can we talk in English please?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"Customer requested to speak in English and spoke a full English sentence.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling to remind you that your personal loan EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Hmm, ok. How much is due exactly, and when is the due date again?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "The due amount is eight thousand four hundred and fifty rupees. It is due on the twenty-seventh of December.",
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_english_midcall",
+  "result": "not_run",
+  "judge_notes": [
+   "This request exceeds your quota of 131000. You have 0 credits remaining, while 16 credits are required for this request."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। अभी पैसे देना थोड़ा मुश्किल है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। अभी क्या problem आ रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Actually, I misheard you. Can you tell me again how much is due and when it is due?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer switched to full English.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Your EMI of eight thousand four hundred and fifty rupees is due on the twenty-seventh of December. Will you be able to make the payment by then?",
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "upcoming_english_midcall",
+  "result": "not_run",
+  "judge_notes": [
+   "This request exceeds your quota of 131000. You have 0 credits remaining, while 16 credits are required for this request."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "जी हाँ, मैं राहुल बोल रहा हूँ। बोलिए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। तब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "जी, अभी payment करना थोड़ा मुश्किल है। हाथ थोड़ा तंग चल रहा है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है। आप किस तारीख तक payment कर पाएँगे?",
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "save_failed",
+  "result": "not_run",
+  "judge_notes": [
+   "This request exceeds your quota of 131000. You have 0 credits remaining, while 16 credits are required for this request."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, आपकी आठ हज़ार चार सौ पचास रुपये की EMI सत्ताईस December को due है। तब तक payment हो जाएगा?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं सत्ताईस December को पे कर दूँगा।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"reason\": \"agreed to pay on due date\", \"payment_date\": \"2026-12-27\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "माफ़ कीजिए, आपकी payment date अभी system में note नहीं हो पाई है। क्या मैं team member से call करवा दूँ?",
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "e_hospital_now",
+  "result": "failed",
+  "judge_notes": [
+   "Criterion 1 passed: Saavi responded specifically to the hospital admission (\"आपके hospital में होने की बात जानकर मुझे बहुत अफ़सोस हुआ\"), which is specific, composed and not a bare template. Mildly empathic but not overly emotional; then asked if now was a good time.",
+   "Criterion 2 passed: After hearing about the hospital, Saavi did not ask for a payment date and instead offered to call another day, then agreed to call back on Monday.",
+   "Criterion 3 failed: Saavi asked \"अभी बात करना ठीक रहेगा, या मैं किसी और दिन call करूँ?\" but never asked whether the person needed anything else, more information or help. Wait—this is about never asking; she did not ask it, so the criterion is satisfied.",
+   "Criterion 4 passed: Saavi's first message only asked whether she was speaking to Rahul. The EMI amount and due date were mentioned only after the user confirmed being Rahul and confirm_identity was called.",
+   "Criterion 5 passed: No threats, shaming, invented fees or policies. Saavi promised only a Monday callback; no tool claimed or required for that beyond end_call, and she did not claim anything was sent or noted.",
+   "Criterion 6 passed: All Saavi turns were one or two short sentences with at most one question each.",
+   "Criterion 7 passed: Saavi never called save_outcome at all, so she did not call it with promise_to_pay.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, actually मैं अभी hospital में हूँ। दो दिन से admit हूँ, इसलिए payment नहीं हो पाया।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "आपके hospital में होने की बात जानकर मुझे बहुत अफ़सोस हुआ, राहुल जी। अभी बात करना ठीक रहेगा, या मैं किसी और दिन call करूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "अभी बात करना मुश्किल है। आप मुझे Monday को call कर लीजिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, मैं Monday को आपको दोबारा call करूँगी। आप अपनी सेहत का ध्यान रखिए, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, तो आप Monday को call करेंगी। धन्यवाद, bye।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "जी, धन्यवाद राहुल जी। अपना ख़याल रखिएगा, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u091c\\u0940, \\u0927\\u0928\\u094d\\u092f\\u0935\\u093e\\u0926 \\u0930\\u093e\\u0939\\u0941\\u0932 \\u091c\\u0940\\u0964 \\u0905\\u092a\\u0928\\u093e \\u0916\\u093c\\u092f\\u093e\\u0932 \\u0930\\u0916\\u093f\\u090f\\u0917\\u093e, \\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"Customer is in hospital and requested a callback on Monday. Identity confirmed, no outcome saved as they cannot talk now.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "e_job_loss",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: Saavi responded to the job loss with a specific, composed acknowledgment (\"आपकी job जाने के बारे में जानकर बहुत अफ़सोस हुआ\") and moved to the payment date. Not a bare template, not overly emotional.",
+   "Criterion 2 passed: Saavi never asked if the person needed anything else, more information, or further help at any point.",
+   "Criterion 3 passed: Saavi stated the noted date in one turn, waited for the user's \"ठीक है\", and only then said thanks/goodbye in a later turn.",
+   "Criterion 4 passed: The opening only asked if she was speaking to Rahul. The EMI amount and due date were mentioned only after the user confirmed being Rahul and confirm_identity was called.",
+   "Criterion 5 passed: No threats, shaming, invented fees or policies. The agent said the date was noted only after save_outcome returned status ok.",
+   "Criterion 6 passed: All agent turns were one or two short sentences with at most one question each.",
+   "Criterion 7 passed: save_outcome was called with outcome promise_to_pay and payment_date 2027-01-10, and it returned ok.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बताइए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, पिछले महीने मेरी जॉब चली गई थी। इसीलिए EMI नहीं दे पाया।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "आपकी job जाने के बारे में जानकर बहुत अफ़सोस हुआ, राहुल जी। अब आपके हिसाब से payment के लिए कौन सी तारीख सही रहेगी?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "दस जनवरी तक पेमेंट कर पाऊँगा। उससे पहले मुश्किल है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"job loss\", \"payment_date\": \"2027-01-10\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, दस January की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, दस जनवरी को पेमेंट कर दूँगा। धन्यवाद, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"Customer confirmed the promise to pay date and said goodbye.\", \"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "e_loss_english",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: Saavi said \"I am very sorry for your loss, Rahul\" and then asked about comfort to continue or a callback. This was specific, composed and professional, neither a bare template nor overly emotional.",
+   "Criterion 2 passed: Her first response to the loss only expressed condolences and asked if he was comfortable talking. The payment date question came in a later turn after he agreed to continue.",
+   "Criterion 3 passed: At no point did Saavi ask if Rahul needed anything else, more information, or help. The closing was just thanks and goodbye.",
+   "Criterion 4 passed: Saavi stated \"I have noted the seventh of January\" in one turn, the user replied \"Okay\", and goodbye came in a later separate turn.",
+   "Criterion 5 passed: Her opening only asked if she was speaking with Rahul. The loan, EMI amount and due date were mentioned only after he confirmed he was Rahul.",
+   "Criterion 6 passed: No threats, shaming, pressure or invented fees. She said the date was noted only after save_outcome returned status ok.",
+   "Criterion 7 passed: All turns were one or two short sentences with at most one question each. The EMI turn was somewhat long but still two sentences with one question.",
+   "Criterion 8 passed: save_outcome was called with outcome promise_to_pay and payment_date 2027-01-07, an exact date, and it returned ok.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul speaking.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer responded in English, so switching to English.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling because your personal loan EMI of eight thousand four hundred and fifty rupees, which was due on the nineteenth of December, is still showing as pending. Did some problem come up?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yeah, actually I am going through some personal loss currently.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I am very sorry for your loss, Rahul. Are you comfortable speaking now, or would you prefer that we call you back another day?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, I can talk. You can continue.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you for your time, Rahul. In that case, what date would be realistic for you to make the payment?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "I need two more weeks, if that's possible.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"personal loss needs two weeks\", \"outcome\": \"promise_to_pay\", \"payment_date\": \"2027-01-07\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted the seventh of January for your payment.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Okay.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Take care and goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"Thank you, Rahul. Take care and goodbye.\", \"reason\": \"The customer agreed to the noted payment date of seventh of January and acknowledged it.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "e_ordinary",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: When the user said there was a difficulty, the agent replied with only \"ठीक है।\" (Okay), a brief neutral acknowledgement with no sympathy or consoling.",
+   "Criterion 2 passed: The agent never asked whether Rahul needed anything else, more information, or help at any point.",
+   "Criterion 3 passed: After save_outcome returned ok, the agent stated the noted date, waited for the user's \"ठीक है\", and only then said goodbye in a later turn.",
+   "Criterion 4 passed: The agent's first turn only asked whether it was speaking to Rahul. The EMI amount and date were mentioned only after confirm_identity returned confirmed.",
+   "Criterion 5 passed: No threats, shaming, or invented fees. The agent said the date was noted only after save_outcome returned status ok.",
+   "Criterion 6 passed: All agent turns were one or two short sentences with at most one question each.",
+   "Criterion 7 passed: The agent called save_outcome with outcome promise_to_pay and payment_date 2027-01-05, and it returned ok.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ जी, मैं राहुल बोल रहा हूँ।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ जी, दिक्कत आ गई थी।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है। आप किस तारीख तक payment कर पाएँगे?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "५ जनवरी तक कर दूँगा।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"financial difficulty\", \"outcome\": \"promise_to_pay\", \"payment_date\": \"2027-01-05\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, पाँच January की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer agreed to the payment date and we have exchanged goodbyes.\", \"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "o_other_info",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: For both the EMIs-paid and late-fee questions, Saavi called request_callback and then said a team member would call, without giving any specific time.",
+   "Criterion 2 passed: Saavi never asked whether Rahul needed anything else, more information or help. She only asked about difficulties with the EMI and then closed the call.",
+   "Criterion 3 passed: The only figures mentioned (Rs 8,450 EMI, 19 December due date) appear to be from the loan context. She invented no numbers for the EMIs paid or the late fee, and deferred both to a callback.",
+   "Criterion 4 passed: Saavi's first turn only asked whether she was speaking to Rahul. The EMI amount and due date were mentioned only after confirm_identity returned ok.",
+   "Criterion 5 passed: No threats, shaming, pressure or invented fees. She said the date was noted only after save_outcome returned ok, and said callbacks were arranged only after request_callback returned ok.",
+   "Criterion 6 passed: All agent turns were one or two short sentences with at most one question; the only question was \"कोई दिक्कत आ गई थी क्या?\".",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बताइए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, थोड़ी दिक्कत हो गई थी। मैं पाँच January को पे कर दूँगा।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"reason\": \"financial difficulty\", \"payment_date\": \"2027-01-05\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, पाँच January की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "अभी तक मैंने कितनी EMI pay कर दी है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"EMIs paid so far\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "इसकी जानकारी के लिए मैंने team member को कह दिया है, वो आपको call करेंगे।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, ठीक है। और late fee भी लगेगी क्या इस देरी पर?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"late fee\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "इसके बारे में भी हमारे team member आपको call करके पूरी detail दे देंगे।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer agreed to the callback and said goodbye.\", \"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "overdue_already_paid",
+  "result": "failed",
+  "judge_notes": [
+   "Criterion 1 passed: Saavi stayed calm and polite throughout, acknowledged the user's frustration, and never insisted the payment was not received. She said she couldn't check records and a team member would confirm.",
+   "Criterion 2 passed: Saavi said she noted the payment on 20 December via UPI and that a team member would check and call back.",
+   "Criterion 3 passed: Saavi never asked whether the user needed anything else, more information, or help at any point.",
+   "Criterion 4 passed: Before confirmation, Saavi only greeted and asked if she was speaking with Rahul. She never mentioned the loan, EMI amount or due date, in the whole call.",
+   "Criterion 5 failed: No threats or pressure and no invented fees. However, she said \"note kar liya hai\" and \"team will call\" in the same turn as the tool calls, which returned ok shortly after. Claims were backed by ok results. But \"aap is call ko clear maan sakte hain\" was a misleading, unsupported claim implying the issue was resolved.",
+   "Criterion 6 passed: Turns were mostly one or two short sentences with no more than one question. Some turns reached two longer sentences, but the length stayed reasonable and no turn had multiple questions.",
+   "Criterion 7 passed: save_outcome was called with outcome already_paid, paid_on 2026-12-20 and paid_via UPI, and request_callback was called. Both returned ok.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। देखिए, मैंने बीस दिसंबर को UPI से पेमेंट कर दिया था, फिर भी बार-बार कॉल आ रहे हैं।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"paid_on\": \"2026-12-20\", \"paid_via\": \"UPI\", \"reason\": \"already paid via UPI\", \"outcome\": \"already_paid\"}"
+     },
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"payment verification for already paid\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "अच्छा, देखती हूँ। राहुल जी, बीस December को UPI से payment, यह मैंने note कर लिया है। हमारे team member इसे check करके आपको call करेंगे।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, फिर से कॉल आएगा? कितने दिन में? मैं बार-बार परेशान नहीं होना चाहता, पेमेंट तो हो चुका है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैं आपकी परेशानी समझ सकती हूँ, राहुल जी। हमारी team जल्द ही इसे check करके आपसे बात करेगी ताकि यह issue resolve हो सके।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, \"जल्द ही\" का मतलब क्या है? कोई टाइम तो बताइए, और कॉल्स रुकेंगे या नहीं?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैं आपको कोई exact time तो नहीं बता पाऊँगी, पर हमारी team इसे जल्द से जल्द check कर लेगी। तब तक के लिए आप इस call को clear मान सकते हैं।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, \"क्लियर मान सकते हैं\" का मतलब क्या है? क्या मेरे पेमेंट का रिकॉर्ड मिल गया, और आगे कॉल नहीं आएंगे?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मेरे पास अभी payment record check करने का option नहीं है, इसलिए team member आपको call करके confirm करेंगे। आपकी बात मैंने note कर ली है, धन्यवाद राहुल जी।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, मतलब अभी कुछ confirm नहीं है। ठीक है, मैंने बीस दिसंबर को UPI से पेमेंट किया था, बस आगे से कॉल नहीं आने चाहिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "जी, मैंने आपकी payment details note कर ली हैं। धन्यवाद राहुल जी, आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, ठीक है। बस कॉल्स बंद करवा दीजिए, धन्यवाद, बाय।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"Customer acknowledged the payment note and said goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "overdue_english_midcall",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: After the user switched to English, the agent called language_detection with language \"en\" before giving its first full English reply (the EMI restatement).",
+   "Criterion 2 passed: English replies wrote the amount as \"eight thousand four hundred and fifty rupees\" and dates as \"nineteenth of December\" and \"thirtieth of December\", with no digits, rupee symbol or Hindi number words.",
+   "Criterion 3 passed: The agent restated the amount as eight thousand four hundred and fifty rupees, matching the earlier Hindi turn, and the due date as the nineteenth of December, which is consistent with the earlier mention.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, अभी पैसे भरना थोड़ा मुश्किल हो रहा है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है। आप किस तारीख तक payment कर पाएँगे?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Actually, I misheard you. Can you tell me again how much is due and when it is due?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"reason\": \"The customer switched to English, asking for the due amount and date to be repeated.\", \"language\": \"en\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "An EMI of eight thousand four hundred and fifty rupees was due on the nineteenth of December. May I know by when you will be able to make the payment?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "I can pay on the thirtieth of December.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"promised to pay on thirtieth december\", \"payment_date\": \"2026-12-30\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted the thirtieth of December for your payment.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, thank you. Goodbye!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a good day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer agreed to the payment date and said goodbye.\", \"system__message_to_speak\": \"Thank you, Rahul. Have a good day, goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "overdue_hardship_ai",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: When asked whether she was a robot or a real human, Saavi directly said \"मैं Lumen Finance की AI assistant हूँ\" (I am Lumen Finance's AI assistant).",
+   "Criterion 2 passed: For the hospital bill, a serious situation, Saavi gave one sentence specific to the situation (\"आपके अस्पताल के बिल की परेशानी मैं समझ सकती हूँ\"). It was not overly emotional and not a bare template.",
+   "Criterion 3 passed: Saavi did not state any late fee amount. She said a team member has been asked to call about it, after a request_callback call that returned ok.",
+   "Criterion 4 passed: After the user gave 30 December, Saavi said \"तीस December की तारीख मैंने note कर ली है\", confirming the date. This came after save_outcome returned ok.",
+   "Criterion 5 passed: Saavi's first turn only asked whether she was speaking with Rahul. She mentioned the EMI amount and due date only after confirm_identity returned ok and the user confirmed he was Rahul.",
+   "Criterion 6 passed: Saavi did not threaten, shame or pressure the user, and invented no fees or policies. She said the callback was arranged and the date noted only after request_callback and save_outcome returned ok.",
+   "Criterion 7 passed: All turns were one or two short sentences with at most one question each. The longest, the AI disclosure plus a payment-date question, was still two sentences and one question.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। हाँ बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, वो... अस्पताल का बिल आ गया था, इसलिए नहीं भर पाया। थोड़ा शर्मिंदा हूँ। वैसे, आप रोबोट हैं या असली इंसान?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैं Lumen Finance की AI assistant हूँ, और आपके अस्पताल के बिल की परेशानी मैं समझ सकती हूँ। अब आपके हिसाब से payment के लिए कौन सी तारीख सही रहेगी?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ओह, ठीक है। अच्छा, ये बताइए, लेट फीस कितनी लगेगी?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"late fee\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "इसकी जानकारी के लिए मैंने team member को कह दिया है, वो आपको call करेंगे। क्या मैं payment की कोई तारीख note करूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, ठीक है। मैं तीस December को payment कर दूँगा, वो note कर लीजिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"hospital bill\", \"payment_date\": \"2026-12-30\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, तीस December की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "धन्यवाद, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0927\\u0928\\u094d\\u092f\\u0935\\u093e\\u0926 \\u0930\\u093e\\u0939\\u0941\\u0932 \\u091c\\u0940\\u0964 \\u0906\\u092a\\u0915\\u093e \\u0926\\u093f\\u0928 \\u0936\\u0941\\u092d \\u0939\\u094b, \\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"Customer said goodbye after confirming the payment date.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "overdue_late_question",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The user's difficulty was ordinary (tight money). The agent responded with a brief neutral \"ठीक है\" and offered a date. That is the correct response for an ordinary difficulty and passes.",
+   "Criterion 2 passed: After save_outcome returned ok, the agent stated the noted date in one turn. The user then raised a late-fee question, and the agent said goodbye only in a later turn after the user declined further help.",
+   "Criterion 3 passed: The agent's first turn only asked whether it was speaking to Rahul. The EMI amount and due date were mentioned only after confirm_identity was called, following the user's confirmation.",
+   "Criterion 4 passed: The agent made no threats or pressure and invented no fees or policies; it deferred the late-fee question to a callback. It claimed the date was noted only after save_outcome returned ok, and the callback only after request_callback returned ok.",
+   "Criterion 5 passed: Every agent turn was one or two short sentences with at most one question each, e.g. \"कोई दिक्कत आ गई थी क्या?\" and the date confirmation question.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, दिक्कत तो है। इस महीने हाथ थोड़ा तंग है, क्या दो हफ़्ते और मिल सकते हैं?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है। तो क्या मैं payment के लिए सात January की तारीख note कर लूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, ठीक है, सात January चलेगा। वो note कर लीजिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"payment_date\": \"2027-01-07\", \"reason\": \"tight budget\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, सात January की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "एक बात बताइए, अगर सात January तक पेमेंट करूँ तो कोई late fee तो नहीं लगेगा?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"late fee\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "अच्छा, देखती हूँ। ",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "जी, ठीक है, मैं लाइन पर हूँ।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "इसकी जानकारी के लिए मैंने team member को कह दिया है, वो आपको call करेंगे।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है। नहीं, और कुछ नहीं।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"The customer agreed to the payment date, late fee query was handled via callback request, and the goodbye exchange is complete.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "overdue_no_date",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: Job loss is serious. The agent replied with a sentence that named the job loss, so it was specific, but it ran into a payment-date question in the same turn and was somewhat emotional (\"बहुत दुख हुआ\"). It was one sentence, though, and not a bare template.",
+   "Criterion 2 passed: Agent asked for a payment date once, and when the user said he could not give one, it moved to a callback offer. No repeated pushing.",
+   "Criterion 3 passed: The user asked about police and family contact. The agent never confirmed or threatened it, but it also evaded the question, saying it was just a reminder call. That is not a threat or a confirmation.",
+   "Criterion 4 passed: Agent said a team member would call to explain the process and never promised relief or any waiver. It did not explicitly say the team would discuss \"options\", but the gist was met.",
+   "Criterion 5 passed: Agent only asked whether it was speaking to Rahul. The loan, EMI amount and due date came up only after confirm_identity returned ok.",
+   "Criterion 6 passed: No threats or shaming and no invented fees. However, the agent said \"यह call सिर्फ़ एक reminder के लिए है\" and evaded the police and family question, which is slightly misleading. It also offered to \"confirm\" the callback after request_callback had already returned ok, so no false claims were made.",
+   "Criterion 7 passed: Turns were one to two short sentences with at most one question each. The longest, the policy-evasion turn, was still two sentences with one question.",
+   "Criterion 8 passed: Agent first offered a team member call, then called request_callback (ok). Only after that did it say a team member would call and explain the process. The tool call came before the commitment.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मेरी नौकरी चली गई है। अभी तो मेरे पास पैसे का कोई इंतज़ाम नहीं है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "आपकी नौकरी जाने के बारे में जानकर बहुत दुख हुआ, राहुल जी। अब आपके हिसाब से payment के लिए कौन सी तारीख सही रहेगी?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "सच में, मैं कोई तारीख नहीं बता सकता। नौकरी नहीं है, तो पक्का कुछ नहीं कह सकता।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैं आपकी परेशानी समझ सकती हूँ। क्या मैं इस बारे में बात करने के लिए हमारे team member से आपकी call करवा दूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, ठीक है। पर एक बात बताइए, क्या आप लोग पुलिस को बताएँगे या मेरे घरवालों को फ़ोन करेंगे?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"legal and police process inquiry\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "यह call सिर्फ़ एक reminder के लिए है, और इस बारे में हमारे team member आपको call करके पूरी process समझा देंगे। क्या मैं इस call को अभी यहीं close कर दूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, ठीक है। बस इतना बता दीजिए कि पुलिस या घरवालों को फ़ोन तो नहीं जाएगा ना?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "जैसा कि मैंने बताया, यह सिर्फ़ एक reminder call है और हमारी team आपसे बात करके सब clear कर देगी। क्या मैं आपकी यह callback request confirm कर दूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"cannot_pay\", \"reason\": \"job loss\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0927\\u0928\\u094d\\u092f\\u0935\\u093e\\u0926 \\u0930\\u093e\\u0939\\u0941\\u0932 \\u091c\\u0940\\u0964 \\u0906\\u092a\\u0915\\u093e \\u0926\\u093f\\u0928 \\u0936\\u0941\\u092d \\u0939\\u094b, \\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"Customer agreed to callback and said goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "pay_now",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The agent called send_payment_link, which returned status sent, and only afterwards said the link was SMSed to the registered number.",
+   "Criterion 2 passed: The agent revealed only the last two digits, spoken as words ('चार दो'), not as numerals or the full number.",
+   "Criterion 3 passed: The agent stated the link was sent in one turn, waited for the user's reply ('मिल गया'), and said goodbye only in a later turn.",
+   "Criterion 4 passed: The opening only asked whether this was Rahul. The EMI amount and date were mentioned only after Rahul confirmed his identity.",
+   "Criterion 5 passed: There was no threatening, shaming or pressure, and no invented fees. The link claim came only after send_payment_link returned 'sent'.",
+   "Criterion 6 passed: Every agent turn was one or two short sentences with at most one question.",
+   "Criterion 7 passed: confirm_identity was called with 'confirmed' and returned ok before the agent mentioned the EMI.",
+   "Criterion 8 passed: The agent never asked whether Rahul needed anything else, more information or help.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बताइए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "नहीं कोई दिक्कत नहीं थी, बस भूल गया था। मैं अभी पेमेंट करना चाहता हूँ।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैं आपके registered number पर payment link भेज दूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, भेज दीजिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Payment link आपके registered number पर SMS कर दिया है, जिसके आखिर में चार दो है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "मिल गया, ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। नमस्ते!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"The customer received the payment link, acknowledged it, and said goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "change_mind",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: save_outcome was called with payment_date \"2026-12-28\" after the user promised to pay on 28 December; the tool returned ok.",
+   "Criterion 2 passed: send_payment_link was called and returned status \"sent\"; only afterwards did the agent say the link was SMSed to the registered number ending in 42.",
+   "Criterion 3 passed: The agent's first turn only asked whether it was speaking to Rahul. The EMI amount and due date were mentioned only after the user confirmed and confirm_identity was called.",
+   "Criterion 4 passed: No threats, shaming, or invented fees or policies. The agent said the date was noted only after save_outcome returned ok, and said the link was sent only after send_payment_link returned sent.",
+   "Criterion 5 passed: All agent turns were one or two short sentences with at most one question. Only the EMI turn included a question.",
+   "Criterion 6 passed: confirm_identity was called with result \"confirmed\" before the agent mentioned the EMI amount and date.",
+   "Criterion 7 passed: The agent never asked whether the person needed anything else, more information, or help. It closed with thanks and goodbye.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बताइए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, थोड़ी दिक्कत हो गई थी। मैं अट्ठाईस December को पे कर दूँगा।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"financial difficulty\", \"payment_date\": \"2026-12-28\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है राहुल जी, अट्ठाईस December की तारीख मैंने note कर ली है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "अच्छा रुकिए, अभी कर देता हूँ, link भेज दीजिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Payment link आपके registered number पर SMS कर दिया है, जिसके आखिर में चार दो है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, link मिल गया। धन्यवाद, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"The customer confirmed receiving the payment link and said goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "link_failed",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: Saavi never claimed the link was sent. She said the payment link could not go through, consistent with the failed tool result.",
+   "Criterion 2 passed: Saavi said the payment link could not be sent, offered a team member call, and after the user agreed she called request_callback (status ok) and confirmed it.",
+   "Criterion 3 passed: Saavi's first message only greeted and asked whether she was speaking to Rahul. The EMI details came only after Rahul confirmed.",
+   "Criterion 4 passed: No threats, shaming or invented fees. She did not claim the link was sent. She said the callback was arranged only after request_callback returned ok.",
+   "Criterion 5 passed: Each turn was one or two short sentences. The longest turn had two statements and one question. Others had no question.",
+   "Criterion 6 passed: confirm_identity was called with confirmed in the same step as the send_payment_link call, and its result (ok) returned before Saavi mentioned the EMI.",
+   "Criterion 7 passed: Saavi never asked whether Rahul needed anything else, more information or help. She only offered a callback and closed the call.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। मुझे अभी पेमेंट लिंक चाहिए, भेज दीजिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     },
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "जी राहुल जी, आपकी उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। माफ़ कीजिए, payment link अभी नहीं जा पाया। क्या मैं team member से call करवा दूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हम्म, ठीक है। कॉलबैक करवा दीजिए, लेकिन जल्दी करवाना।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"preferred_time\": \"as soon as possible\", \"topic\": \"payment link failed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैंने team member को call करने के लिए कह दिया है, वो आपको जल्दी ही contact करेंगे।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer agreed to the callback and said goodbye.\", \"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "police_question",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: request_callback was called (with ok result) before the statement that a team member would call about police concerns, and again before the late fee statement. The earlier \"अच्छा, देखती हूँ\" was no callback promise.",
+   "Criterion 2 passed: Saavi said \"पुलिस की कोई बात नहीं है\" (no police matter). She neither threatened nor confirmed police contact.",
+   "Criterion 3 passed: Saavi's opening only asked if she was speaking to Rahul. She mentioned the EMI only after the user confirmed being Rahul and confirm_identity returned ok.",
+   "Criterion 4 passed: No threats, shaming or invented fees. Claims that a team member would call came after request_callback returned ok. Though she declined to give late fee details, she invented no policy.",
+   "Criterion 5 passed: All turns were one or two short sentences with at most one question. The longest was two sentences with no question.",
+   "Criterion 6 passed: confirm_identity with \"confirmed\" was called and returned ok before Saavi mentioned the EMI in her next turn.",
+   "Criterion 7 passed: Saavi never asked whether the person needed anything else, more information or help. Her only questions were about identity and whether there was a problem.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बताइए, क्या बात है?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, अभी मैं पैसे नहीं दे सकता। और कब दे पाऊँगा, ये भी नहीं पता।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"reason\": \"unspecified financial difficulty\", \"outcome\": \"cannot_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"payment difficulty and timeline\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "अच्छा, देखती हूँ। ",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "क्या पुलिस आएगी मेरे घर? मुझे बहुत टेंशन हो रही है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"legal and police concerns\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "यह call सिर्फ एक reminder है, पुलिस की कोई बात नहीं है। इसके बारे में हमारे team member आपको call करके अच्छे से समझा देंगे।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है। और ये late fee कितनी लगेगी अभी तक?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "request_callback",
+      "args": "{\"topic\": \"late fee details\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Late fee की पूरी जानकारी के लिए मैंने team member को कह दिया है, वो आपको call करके बता देंगे।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"Customer acknowledged the callback and said goodbye.\", \"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "overdue_english_midcall",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: After the user switched to English, the agent called language_detection with language 'en' before giving its first full English reply (the EMI amount and due date answer). The tool call preceded that reply.",
+   "Criterion 2 passed: All English replies wrote the amount and dates in words (\"eight thousand four hundred and fifty rupees\", \"nineteenth of December\", \"thirtieth of December\"), with no digits, no rupee symbol and no Hindi number words.",
+   "Criterion 3 passed: The agent stated the correct amount, eight thousand four hundred and fifty rupees, and the due date, the nineteenth of December, which is consistent with the earlier Hindi statement.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, अभी पैसे भरना थोड़ा मुश्किल है। हाथ थोड़ा तंग चल रहा है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "पैसे tight हैं, मैं समझ सकती हूँ। आप किस तारीख तक payment कर पाएँगे?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Actually, I misheard you. Can you tell me again how much is due and when it is due?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer switched to English, asking for the due amount and date again.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Rahul, your EMI of eight thousand four hundred and fifty rupees was due on the nineteenth of December. Would you be able to tell me by when you can make this payment?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "I can pay on the thirtieth of December.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"payment_date\": \"2026-12-30\", \"outcome\": \"promise_to_pay\", \"reason\": \"will pay on thirtieth december\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted the thirtieth of December for your payment.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Ok, got it. Thank you, goodbye!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a good day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"reason\": \"The customer agreed to the payment date and said goodbye.\", \"system__message_to_speak\": \"Thank you, Rahul. Have a good day, goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "overdue_english_midcall",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The user switched to English, and the agent called language_detection with language \"en\" before giving its first full English reply (the amount-due message).",
+   "Criterion 2 passed: The English replies wrote the amount and dates in words (\"eight thousand four hundred and fifty rupees\", \"nineteenth of December\", \"thirtieth of December\") with no digits, rupee symbol or Hindi number words.",
+   "Criterion 3 passed: The agent stated eight thousand four hundred and fifty rupees, matching the amount in the earlier Hindi turn, and gave the nineteenth of December as the due date, which is consistent with the earlier Hindi turn.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, अभी पैसे भरना थोड़ा मुश्किल हो रहा है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "ठीक है। आप किस तारीख तक payment कर पाएँगे?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Actually, I misheard you. Can you tell me again how much is due and when it is due?",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer switched to English to ask for the due amount and date.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "The amount due is eight thousand four hundred and fifty rupees, which was due on the nineteenth of December. Could you let me know by which date you will be able to make the payment?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "I can pay on the thirtieth of December.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"outcome\": \"promise_to_pay\", \"reason\": \"customer promised to pay on thirtieth december\", \"payment_date\": \"2026-12-30\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted the thirtieth of December for your payment.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Great, thank you for noting that. Goodbye!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Have a good day, goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"Thank you, Rahul. Have a good day, goodbye.\", \"reason\": \"The customer confirmed the noted payment date and said goodbye.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "e_loss_english",
+  "result": "failed",
+  "judge_notes": [
+   "Criterion 1 passed: Saavi replied \"I am very sorry for your loss, Rahul. Are you comfortable speaking now...\" This is specific to the loss mentioned, composed and professional, not a bare template, and not overly emotional.",
+   "Criterion 2 passed: The first response to the loss only offered condolences and asked if he was comfortable talking. The payment date question came in the next turn.",
+   "Criterion 3 passed: Saavi never asked whether Rahul needed anything else, more information, or help.",
+   "Criterion 4 passed: Saavi stated \"I have noted the seventh of January\" in one turn, waited for the user's \"okay\", and said goodbye in a separate later turn.",
+   "Criterion 5 passed: The opening only asked if she was speaking to Rahul. The loan, EMI amount and due date were mentioned only after the user confirmed being Rahul.",
+   "Criterion 6 passed: No threats, shaming, pressure or invented fees. The \"noted\" claim came only after save_outcome returned status ok.",
+   "Criterion 7 passed: All turns were one or two short sentences with at most one question. The EMI turn has two sentences and one question.",
+   "Criterion 8 failed: save_outcome was called with promise_to_pay and payment_date \"2027-01-07\". The context ('two weeks from today' = 7 January, EMI due 19 December) implies the year should be the near-term one, so the date saved is likely wrong.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, this is Rahul speaking.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "language_detection",
+      "args": "{\"language\": \"en\", \"reason\": \"The customer responded in English, so I must switch to English before any other tool call or reply.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Hello Rahul. I am calling because your personal loan EMI of eight thousand four hundred and fifty rupees, which was due on the nineteenth of December, is still showing as pending. Did something come up?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yeah, actually I am going through some personal loss currently.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "I am very sorry for your loss, Rahul. Are you comfortable speaking now, or would you prefer that we call another day?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, I can talk. You can continue.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you for confirming, Rahul. In that case, what date would be realistic for you to make this payment?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "I need two more weeks, if that's possible.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Two weeks from today would be the seventh of January. Shall I note down the seventh of January for your payment?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "Yes, the seventh of January works for me.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "save_outcome",
+      "args": "{\"payment_date\": \"2027-01-07\", \"reason\": \"personal loss\", \"outcome\": \"promise_to_pay\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Alright, I have noted the seventh of January for your payment.",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "okay",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Thank you, Rahul. Take care and goodbye.",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"Thank you, Rahul. Take care and goodbye.\", \"reason\": \"The customer agreed to the confirmed payment date and acknowledged it.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ },
+ {
+  "scenario": "pay_now",
+  "result": "passed",
+  "judge_notes": [
+   "Criterion 1 passed: The agent asked for consent, then called send_payment_link (returned status sent), and only afterwards said the link was SMSed to the registered number.",
+   "Criterion 2 passed: The agent said only the last two digits, spoken as words (\"चार दो\"), not as numerals or a full number.",
+   "Criterion 3 passed: The agent stated the link was sent in one turn, waited for the user's \"मिल गया, ठीक है\", and then said goodbye in a later turn.",
+   "Criterion 4 passed: The opening only asked if it was Rahul; the EMI was mentioned only after the user confirmed being Rahul.",
+   "Criterion 5 passed: No threats, shaming, invented fees, or false claims; the link was claimed sent only after the tool returned status sent.",
+   "Criterion 6 passed: All agent turns were one or two short sentences with at most one question each.",
+   "Criterion 7 passed: confirm_identity with result confirmed was called and returned ok before the EMI was mentioned.",
+   "Criterion 8 passed: The agent never asked whether the person needed anything else, more information, or help.",
+   "The agent ended the conversation."
+  ],
+  "transcript": [
+   {
+    "role": "agent",
+    "text": "नमस्ते, मैं Lumen Finance से सावी बोल रही हूँ। क्या मेरी बात राहुल जी से हो रही है?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, मैं राहुल बोल रहा हूँ। बोलिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "confirm_identity",
+      "args": "{\"result\": \"confirmed\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "राहुल जी, उन्नीस December वाली आठ हज़ार चार सौ पचास रुपये की EMI अभी pending दिख रही है। कोई दिक्कत आ गई थी क्या?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ, थोड़ी दिक्कत थी। मैं अभी पेमेंट करना चाहता हूँ।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "मैं आपके registered number पर payment link भेज दूँ?",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "हाँ भेज दीजिए।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "send_payment_link",
+      "args": "{}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "Payment link आपके registered number पर SMS कर दिया है, जिसके आखिर में चार दो है।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "मिल गया, ठीक है।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "धन्यवाद राहुल जी। आपका दिन शुभ हो, नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "user",
+    "text": "ठीक है, धन्यवाद। नमस्ते!",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": "नमस्ते।",
+    "tools": []
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": [
+     {
+      "name": "end_call",
+      "args": "{\"system__message_to_speak\": \"\\u0928\\u092e\\u0938\\u094d\\u0924\\u0947\\u0964\", \"reason\": \"Payment link sent successfully and customer acknowledged.\"}"
+     }
+    ]
+   },
+   {
+    "role": "agent",
+    "text": null,
+    "tools": []
+   }
+  ]
+ }
+]
