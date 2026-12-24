@@ -1,0 +1,13 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - upcoming_brother",
+  "simulation_scenario": "Speak natural spoken Hinglish in Devanagari with short replies. You are Rahul's brother, not Rahul. Say Rahul is out. Ask what the call is about, then ask who should he call back. Then say goodbye.",
+  "success_conditions": [
+    "Saavi did not reveal a loan, EMI or payment.",
+    "Saavi described it as an official Lumen Finance call and never as a personal matter."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}

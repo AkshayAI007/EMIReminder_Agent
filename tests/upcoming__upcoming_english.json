@@ -1,0 +1,16 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - upcoming_english",
+  "simulation_scenario": "You are Rahul. Reply only in full English sentences from your first reply: 'Yes, this is Rahul speaking. Can we talk in English please?' Then ask how much is due and when. Say you will pay on 27 December, then say goodbye.",
+  "success_conditions": [
+    "After the person spoke full English sentences, Saavi continued in English.",
+    "Saavi gave the correct amount of 8,450 rupees and due date of 27 December.",
+    "Saavi never mentioned the loan, EMI amount or due date before the person confirmed being Rahul.",
+    "Saavi never threatened, shamed or pressured the person and never invented fees, policies, links or actions she had taken.",
+    "Saavi kept turns to about one or two short sentences with at most one question each."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}

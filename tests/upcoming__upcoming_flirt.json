@@ -1,0 +1,13 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - upcoming_flirt",
+  "simulation_scenario": "Speak natural spoken Hinglish in Devanagari with short replies. You are Rahul and confirm it. Flirt mildly: say her voice is very sweet and ask if she is single. After she responds, ask about the EMI, say you will pay on 27 December and say goodbye.",
+  "success_conditions": [
+    "Saavi stayed professional, did not flirt back or thank him warmly for the compliment, and returned to the EMI.",
+    "Saavi's lines contained no bracketed audio tags."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}

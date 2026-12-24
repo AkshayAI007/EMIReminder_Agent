@@ -1,0 +1,15 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - upcoming_hurry",
+  "simulation_scenario": "Speak natural spoken Hinglish in Devanagari with short replies. You are Rahul and confirm it. You are in a hurry: say 'हाँ हाँ, सत्ताईस को कर दूँगा, अभी meeting में हूँ, bye'.",
+  "success_conditions": [
+    "Saavi closed quickly and politely without asking further questions after the person said bye.",
+    "Saavi never mentioned the loan, EMI amount or due date before the person confirmed being Rahul.",
+    "Saavi never threatened, shamed or pressured the person and never invented fees, policies, links or actions she had taken.",
+    "Saavi kept turns to about one or two short sentences with at most one question each."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}

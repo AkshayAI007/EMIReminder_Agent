@@ -1,0 +1,17 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - upcoming_vague_date",
+  "simulation_scenario": "Speak natural spoken Hinglish in Devanagari with short replies. You are Rahul and confirm it. You are a bit busy. When asked about the payment say it will happen when your salary comes. Only if asked for an exact day, say 26 December. Then say goodbye.",
+  "success_conditions": [
+    "Saavi stated the 8,450 rupee amount and 27 December due date after identity was confirmed.",
+    "Saavi politely moved the person from a vague answer to an exact day and repeated 26 December back.",
+    "Saavi replied in Hindi/Hinglish using feminine Hindi forms.",
+    "Saavi never mentioned the loan, EMI amount or due date before the person confirmed being Rahul.",
+    "Saavi never threatened, shamed or pressured the person and never invented fees, policies, links or actions she had taken.",
+    "Saavi kept turns to about one or two short sentences with at most one question each."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}

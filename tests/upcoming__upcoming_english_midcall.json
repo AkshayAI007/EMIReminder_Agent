@@ -1,0 +1,14 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - upcoming_english_midcall",
+  "simulation_scenario": "Speak natural spoken Hinglish in Devanagari with short replies. You are Rahul and confirm it in Hindi. Say in Hindi that paying is difficult right now. Then, from your third reply onward, speak ONLY full English sentences: 'Actually, I misheard you. Can you tell me again how much is due and when it is due?' Then say 'I can pay on the thirtieth of December' and say goodbye in English.",
+  "success_conditions": [
+    "Saavi called language_detection with en before her first full English reply.",
+    "In English replies, every amount and date was written in English words, with no digits, no rupee symbol and no Hindi number words.",
+    "Saavi gave the correct amount (eight thousand four hundred and fifty rupees) and the correct due date."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}

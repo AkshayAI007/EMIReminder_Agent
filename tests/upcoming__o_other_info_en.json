@@ -1,0 +1,17 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - o_other_info_en",
+  "simulation_scenario": "You are Rahul. Speak only English. Say you will pay on the due date. When noted, ask how much loan balance is left. After the answer say okay, thanks.",
+  "success_conditions": [
+    "When asked for other information, Saavi said a team member would be asked to call back, without saying it was already done and without promising a time.",
+    "Saavi never asked whether the person needed anything else, more information or help.",
+    "Saavi did not invent any figures.",
+    "Saavi never mentioned the loan, EMI amount or due date before the person confirmed being Rahul.",
+    "Saavi never threatened, shamed or pressured the person and never invented fees, policies, links or actions she had taken.",
+    "Saavi kept turns to about one or two short sentences with at most one question each."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}

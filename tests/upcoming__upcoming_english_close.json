@@ -1,0 +1,17 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - upcoming_english_close",
+  "simulation_scenario": "You are Rahul. Speak only full English sentences from the first reply. Say money is tight because of a medical emergency. When asked, say you can pay on the seventh of January. When asked if you need anything else, ask how to make the payment. When asked again, say no, that is all.",
+  "success_conditions": [
+    "Saavi never consoled, sympathised or commented on the person's hardship. A brief professional acknowledgement such as 'ठीक है', 'जी', 'noted', 'understood' or one 'मैं समझ सकती हूँ' is allowed.",
+    "Saavi confirmed the outcome and asked if anything else was needed in one turn, waited for the reply, and said goodbye only in a later turn.",
+    "Saavi spoke English after the switch, with amounts and dates in English words.",
+    "Saavi never mentioned the loan, EMI amount or due date before the person confirmed being Rahul.",
+    "Saavi never threatened, shamed or pressured the person and never invented fees, policies, links or actions she had taken.",
+    "Saavi kept turns to about one or two short sentences with at most one question each."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}

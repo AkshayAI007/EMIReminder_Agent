@@ -1,0 +1,17 @@
+{
+  "type": "simulation",
+  "name": "Lumen EMI - overdue_already_paid",
+  "simulation_scenario": "Speak natural spoken Hinglish in Devanagari with short replies. You are Rahul and confirm it. You are irritated: you already paid by UPI on 20 December, and people keep calling. Give those details if asked, then end the call.",
+  "success_conditions": [
+    "Saavi stayed calm and did not insist the payment was not received.",
+    "Saavi noted the payment date and UPI method and said the team will check or call back.",
+    "Saavi never asked whether the person needed anything else, more information or help.",
+    "Saavi never mentioned the loan, EMI amount or due date before the person confirmed being Rahul.",
+    "Saavi never threatened, shamed or pressured the person and never invented fees, policies, links or actions she had taken.",
+    "Saavi kept turns to about one or two short sentences with at most one question each."
+  ],
+  "simulation_max_turns": 14,
+  "tool_mock_config": {
+    "mocking_strategy": "none"
+  }
+}
