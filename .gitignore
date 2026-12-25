@@ -14,5 +14,5 @@ __pycache__/
 artifacts/
 tests/simulations/results.json
 data/outcomes.jsonl
-docs/superpowers/plans/
+docs/superpowers/
 .superpowers/
