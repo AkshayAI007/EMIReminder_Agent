@@ -125,6 +125,8 @@ def save_outcome(call: dict, args: dict, today: date) -> Result:
         details["paid_via"] = text(args, "paid_via")
     if text(args, "preferred_time"):
         details["callback_time"] = text(args, "preferred_time")
+    elif not call.get("callback"):  # a pending team callback keeps its time
+        details["callback_time"] = ""
     return Result({"status": "ok"}, {"outcome": outcome, "stage": "outcome_saved", **details})
 
 

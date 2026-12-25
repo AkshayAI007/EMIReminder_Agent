@@ -228,3 +228,11 @@ def test_outcome_record(call, outcome, verified, escalate):
     }
     assert (r["outcome"], r["verified"], r["escalate_to_human"]) == (outcome, verified, escalate)
     assert r["promise_to_pay_date"] == call.get("payment_date")
+
+
+def test_new_outcome_drops_an_old_callback_time():
+    later = {**READY, "outcome": "callback_later", "callback_time": "tomorrow"}
+    promise = {"outcome": "promise_to_pay", "payment_date": TODAY.isoformat()}
+    assert run(later, "save_outcome", **promise).changes["callback_time"] == ""
+    # A pending team callback keeps its time.
+    assert "callback_time" not in run({**later, "callback": "late fee"}, "save_outcome", **promise).changes
