@@ -36,6 +36,8 @@ Agent IDs are left out of this repository because anyone holding them could plac
 
 Evals: [scenarios](evals/scenarios.md), [report](evals/REPORT.md), [saved automated runs](evals/automated_runs.json).
 
+The simulation runner, where a language model plays the borrower with mocked tools, is `uv run python tests/simulations/sim.py`. It uses ElevenLabs credits. It was written before borrowers were chosen at call time, so it needs borrower values added before it can run against the current agents.
+
 ## How a call is structured
 
 1. **Greet** and ask for the borrower by first name. Nothing about a loan is said.
