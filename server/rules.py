@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
 DROPPED_AFTER = timedelta(minutes=5)  # calls are limited to four minutes
+SEND_TIMEOUT = timedelta(seconds=30)  # the page gives up on a tool after ten
 PROMISE_DAYS = 60
 IDENTITY_ATTEMPTS = 2
 NOT_VERIFIED = "NOT VERIFIED. Do not mention any loan, EMI, amount or date. Close the call politely."
@@ -204,6 +205,16 @@ def outcome_record(call: dict) -> dict:
         "escalate_to_human": outcome in ESCALATE or bool(call.get("callback")),
         "notes": "; ".join(f"{label}: {value}" for label, value in notes if value),
     }
+
+
+def send_stalled(call: dict, now: datetime) -> bool:
+    """True when a send was started but its result was never recorded, so it may be tried again."""
+    started = call.get("link_started_at")
+    return (
+        call.get("link_status") == "sending"
+        and bool(started)
+        and now - datetime.fromisoformat(started) > SEND_TIMEOUT
+    )
 
 
 def view_stage(call: dict, now: datetime) -> str:

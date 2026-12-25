@@ -1,7 +1,10 @@
+from datetime import timedelta
+
 import fakeredis
 import pytest
+import redis
 
-from server.store import DAY, NotFound, Store
+from server.store import DAY, NotFound, Store, now
 
 LOAN = {
     "loan_id": "L1",
@@ -143,3 +146,36 @@ def test_record_logged_once(r):
     assert (
         logged[0]["outcome"] == "do_not_call" and logged[0]["escalate_to_human"] and not logged[0]["verified"]
     )
+
+
+def break_link_write(r, monkeypatch, failures):
+    """Make the write that records the send result fail this many times."""
+    real, left = r.pipeline, [failures]
+
+    def pipeline(*args, **kwargs):
+        if not args and not kwargs and left[0]:  # redis.transaction() always passes arguments
+            left[0] -= 1
+            raise redis.ConnectionError("blip")
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(r, "pipeline", pipeline)
+
+
+def test_redis_blip_after_sms_still_records_it_as_sent(r, monkeypatch):
+    sms = Sms()
+    s = ready(r, sms)
+    break_link_write(r, monkeypatch, 1)
+    assert s.run_tool("c1", "send_payment_link", {})["status"] == "sent"
+    assert s.get_call("c1")["link_status"] == "sent" and len(sms.sent) == 1
+
+
+def test_unrecorded_send_is_truthful_and_can_be_retried_later(r, monkeypatch):
+    sms = Sms()
+    s = ready(r, sms)
+    break_link_write(r, monkeypatch, 3)
+    assert s.run_tool("c1", "send_payment_link", {})["status"] == "sent"
+    assert s.get_call("c1")["link_status"] == "sending"
+    assert s.run_tool("c1", "send_payment_link", {})["status"] == "failed"  # may still be in progress
+    r.hset("call:c1", "link_started_at", (now() - timedelta(minutes=1)).isoformat())
+    assert s.run_tool("c1", "send_payment_link", {})["status"] == "sent"
+    assert s.get_call("c1")["link_status"] == "sent" and len(sms.sent) == 2

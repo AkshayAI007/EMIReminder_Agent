@@ -6,6 +6,8 @@ import secrets
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
+from redis import RedisError
+
 from server import rules
 
 DAY = 24 * 60 * 60
@@ -87,9 +89,13 @@ class Store:
 
     def run_tool(self, conv_id: str, tool: str, args: dict) -> dict:
         def decide(call, pipe):
+            if rules.send_stalled(call, now()):
+                call = call | {"link_status": "failed"}
             result = rules.apply(
                 call, tool, args, datetime.now(INDIA).date(), self.loans.get(call["loan_id"])
             )
+            if result.send_link:
+                result.changes["link_started_at"] = now().isoformat()
             if result.changes:
                 pipe.hset(f"call:{conv_id}", mapping=result.changes)
             if not result.send_link:
@@ -138,11 +144,20 @@ class Store:
         changes = {"link_status": status}
         if ok:
             changes |= {"link_token": token, "sms_text": message, "sms_at": now().isoformat()}
-        with self.redis.pipeline() as pipe:
-            pipe.hset(f"call:{conv_id}", mapping=changes)
-            self._event(pipe, conv_id, "send_payment_link", status)
-            pipe.execute()
+        self._record_send(conv_id, status, changes)
         return status
+
+    def _record_send(self, conv_id: str, status: str, changes: dict):
+        """Never raises: the SMS has already gone or not, and the agent must hear which."""
+        for _ in range(3):
+            try:
+                with self.redis.pipeline() as pipe:
+                    pipe.hset(f"call:{conv_id}", mapping=changes)
+                    self._event(pipe, conv_id, "send_payment_link", status)
+                    pipe.execute()
+                return
+            except RedisError as error:
+                log.error("Recording the send failed: %s", type(error).__name__)
 
     def end_call(self, conv_id: str, reason: str):
         def decide(call, pipe):
