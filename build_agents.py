@@ -230,7 +230,9 @@ def build(scenario: dict, tool_ids: list | None = None) -> dict:
                             "MUST be called before your reply whenever the language you are about to speak differs "
                             "from the current call language. Call with 'en' as soon as the customer speaks a "
                             "full English sentence or asks for English, at any point in the call, even after "
-                            "goodbyes. Call with 'hi' when they return to Hindi. Hinglish is Hindi: English "
+                            "goodbyes. Call with 'hi' only when the customer's reply is mostly Hindi or they "
+                            "ask for Hindi; never because Hinglish is the usual style, and never for a "
+                            "short reply such as 'Yes, hello'. Hinglish is Hindi: English "
                             "words such as EMI, payment, okay, wait, salary or due date inside Hindi speech "
                             "are NOT a switch."
                         ),
