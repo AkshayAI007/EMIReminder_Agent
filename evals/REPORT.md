@@ -1,6 +1,6 @@
 # Eval report
 
-**Short version:** conversations mostly hold up, but there are known gaps. The automated runs are from before the identity check and six-borrower data were added, so they do not prove the current version. The current version has had code tests and a small number of live calls.
+**Short version:** conversations mostly hold up, but there are known gaps. The automated runs are from before the identity check and six-borrower data were added, so they do not prove the current version. Since then there have been code tests and a few live calls. The latest four spoken calls found three conversation faults. All three were then fixed in the prompt, and **the fixes have not been retested yet**.
 
 ## What was run
 
@@ -26,22 +26,28 @@ The LLM judge needs checking. On reading its five failures, two were judge mista
 
 ## Latency
 
-Two spoken calls, 19 turns, from the customer stopping to Saavi being heard:
+Six spoken calls, 34 replies, from the customer stopping to Saavi being heard:
 
 | | Median | p90 |
 |---|---|---|
-| **Total wait** | **1.38 s** | **7.06 s** |
-| LLM first sentence | 0.75 s | 0.92 s |
-| Speech synthesis first byte | 0.07 s | 0.10 s |
+| **Total wait** | **2.03 s** | **3.17 s** |
+| Straight reply (18) | 1.26 s | 1.94 s |
+| Reply after a tool or language switch (16) | 2.54 s | 3.20 s |
+| LLM first sentence | 0.79 s | 0.97 s |
+| Speech synthesis first byte | 0.07 s | 0.09 s |
 
-The median is acceptable and the slow tail is not. The model and voice are steady, so the long waits come from elsewhere in the turn. We have not yet separated turns where the customer was silent or hesitating from true delays.
+Tool turns are about twice as slow. They need two LLM passes (one to choose the tool, one to speak), and our own tools add about half a second for the round trip. The slowest single reply took 7.06 s and is unexplained.
+
+*Correction:* an earlier version of this report gave a median of 1.38 s and a p90 of 7.06 s from two calls. That script wrongly counted the greeting as a reply and one turn twice.
 
 ## Real failures and what changed
 
-1. **She claimed a callback that was never arranged.** She told the customer a colleague would call without using the tool. *Change:* the callback tool must succeed before she may say it, and the prompt repeats this for each topic. Not seen in later runs.
+1. **She claimed a callback that was never arranged.** She told the customer a colleague would call without using the tool. *Change:* the callback tool must succeed before she may say it, and the prompt repeats this for each topic. **It came back in a live call** (Rahul, below): a separate line about payments just made through the link did not ask for the tool. That line now does.
 2. **She gave in after a failed save.** When the customer insisted, she said the date was noted although saving had failed. *Change:* the tool's failure message now states that it stays not done for the rest of the call. The one later run passed; its repeat did not run.
 3. **She missed the switch to English** when the first reply was English, because the identity tool crowded it out. *Change:* a "language comes first" rule. The four how-to-pay-in-English runs then passed.
 4. **Two wording slips:** she asked "Is there anything else about this EMI?" and told a customer who said he had paid that the matter was "clear". *Change:* both are now ruled out in the prompt. **Not yet retested.**
+5. **She switched to Hindi on an English call.** Priya's call opened in English and she answered "Yes, Saavi. Hello." The logged reason for the switch was the prompt line "Default to everyday Hinglish". *Change:* she keeps the greeting's language until the customer's reply is mostly in the other one. **Not yet retested.**
+6. **She said goodbye over a question.** Neha asked "तो क्या करूँ मैं?" (so what should I do?) and got a goodbye. *Change:* a question must be answered before closing. **Not yet retested.**
 
 ## Live calls on the current identity check
 
@@ -53,9 +59,23 @@ The median is acceptable and the slow tail is not. The model and voice are stead
 
 In the Hindi call, one customer remark after her goodbye led to a second goodbye.
 
+## Four spoken calls, 25 December
+
+Played by the developer through the demo page, before fixes 5 and 6 and the update to fix 1.
+
+| Call | Result | What happened | Record |
+|---|---|---|---|
+| Neha: angry, lost her job | **Partly failed** | Verified, stayed calm, one specific line about the job. Moved to Hindi after a mixed reply that was mostly English, took "at least two weeks" as a firm date, and said goodbye over a question | `promise_to_pay`, 2027-01-08: the date is her reading, not one the borrower named |
+| Rahul: pays by link | **Failed** | Verified, amount and date correct, link offered and sent. Then said a team member had been asked to check the payment, without requesting it | `payment_link_sent`: correct, but `escalate_to_human` is false, so nobody would call |
+| Amit: loan is not his | **Passed** | Verified by date of birth, did not argue, saved the dispute and requested the callback before saying so | `dispute`, escalate: correct |
+| Priya: two wrong details | **Partly failed** | Switched to Hindi on an English call until asked to stop. The check itself worked: locked after two mismatches, no hint, no mention of a loan | `not_verified`: correct |
+
+Open question: the English settings use a different speech model for an Indian accent, but ElevenLabs' turn data lists the Hindi model for English turns. We have not established which one was heard.
+
 ## What to fix next
 
-1. Run all 14 scenarios at least three times on the current version, and compare records automatically.
-2. Find the cause of the slow 10% of turns.
-3. Give the agent the amount and due date only after verification, instead of relying on instructions.
-4. Test interruptions, background noise and a deliberately slow link by voice.
+1. Repeat the Neha, Rahul and Priya calls to check the three fixes.
+2. Run all 14 scenarios at least three times on the current version, and compare records automatically.
+3. Shorten tool turns, for example with a brief spoken line before the identity check.
+4. Give the agent the amount and due date only after verification, instead of relying on instructions.
+5. Test interruptions, background noise and a deliberately slow link by voice.
