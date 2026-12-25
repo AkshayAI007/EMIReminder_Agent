@@ -187,7 +187,15 @@ BROKEN = {"link_failed": "send_payment_link", "save_failed": "save_outcome"}
 
 def cli(*args, body=None):
     done = subprocess.run(
-        ["npx.cmd", "-y", "@elevenlabs/cli@latest", "agents", *args, "--format", "json"],
+        [
+            "npx.cmd" if sys.platform == "win32" else "npx",
+            "-y",
+            "@elevenlabs/cli@1.21.0",
+            "agents",
+            *args,
+            "--format",
+            "json",
+        ],
         cwd=ROOT,
         input=body,
         capture_output=True,

@@ -8,7 +8,7 @@ You need [uv](https://docs.astral.sh/uv/), Node 20+, an ElevenLabs account and a
 
 1. Put `ELEVENLABS_API_KEY` and `REDIS_URL` (the `rediss://` address) in `.env`.
 2. Create the agents once in your own ElevenLabs account:
-   - Create a tool from each file in `agent/configs/tools/` with `npx -y @elevenlabs/cli@latest agents tools create --json - < agent/configs/tools/<name>.json`.
+   - Create a tool from each file in `agent/configs/tools/` with `npx -y @elevenlabs/cli@1.21.0 agents tools create --json - < agent/configs/tools/<name>.json`.
    - Copy `data/agents.example.json` to `data/agents.json`, fill in the four tool IDs and run `python agent/build_agents.py`.
    - Create the agents from `agent/configs/upcoming_tools.json` and `agent/configs/overdue_tools.json` with `agents create --json -`, then add their IDs to `data/agents.json`.
    - The Saavi voice must be in your ElevenLabs voices. It is a Voice Library voice, so this needs a paid plan.

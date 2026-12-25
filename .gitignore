@@ -4,6 +4,7 @@
 !.env.example
 # Personal ElevenLabs IDs: anyone with an agent ID could use the owner's credits
 data/agents.json
+agent/configs/*_tools.json
 tests/simulations/test_ids.json
 # Generated
 .venv/

@@ -2,6 +2,7 @@
 
 Usage: python agent/build_agents.py -> writes agent/configs/upcoming.json and overdue.json (no tools),
        agent/configs/tools/*.json, and agent/configs/*_tools.json once data/agents.json holds the tool IDs.
+The *_tools.json files contain your own tool IDs, so Git ignores them.
 The tool agents get each borrower from data/borrowers.json at call time. SCENARIOS only fills the no-tool agents.
 """
 

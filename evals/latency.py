@@ -21,7 +21,7 @@ NAMES = {
 
 
 def cli(*args):
-    command = ["npx.cmd" if sys.platform == "win32" else "npx", "-y", "@elevenlabs/cli@latest", "agents"]
+    command = ["npx.cmd" if sys.platform == "win32" else "npx", "-y", "@elevenlabs/cli@1.21.0", "agents"]
     done = subprocess.run(
         [*command, *args, "--format", "json"],
         cwd=ROOT,
