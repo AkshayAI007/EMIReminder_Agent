@@ -4,12 +4,12 @@
 !.env.example
 # Personal ElevenLabs IDs: anyone with an agent ID could use the owner's credits
 data/agents.json
-tests/tools/test_ids.json
+tests/simulations/test_ids.json
 # Generated
 .venv/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
-tests/tools/results.json
+tests/simulations/results.json
 data/outcomes.jsonl
 docs/superpowers/plans/

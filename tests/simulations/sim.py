@@ -1,9 +1,9 @@
 """Simulation tests for the two tool agents, with mocked tool results (text only, nothing reaches Redis).
 
-uv run python tests/tools/sim.py              run everything
-uv run python tests/tools/sim.py pay_now ...  run only the named tests
+uv run python tests/simulations/sim.py              run everything
+uv run python tests/simulations/sim.py pay_now ...  run only the named tests
 These mocked runs were made with fixed customer details, before borrowers were chosen at call time, so
-they need borrower values added before they can run again. Results go to tests/tools/results.json (ignored by Git).
+they need borrower values added before they can run again. Results go to tests/simulations/results.json (ignored by Git).
 """
 
 import json
@@ -220,7 +220,7 @@ def make(name, scenario, conditions):
 
 def all_tests():
     tests = {}
-    for path in sorted((ROOT / "tests").glob("*__*.json")):
+    for path in sorted((HERE / "scenarios").glob("*__*.json")):
         agent, name = path.stem.split("__")
         old = json.loads(path.read_text(encoding="utf-8"))
         scenario = old["simulation_scenario"]

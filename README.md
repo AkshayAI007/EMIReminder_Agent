@@ -8,9 +8,9 @@ You need [uv](https://docs.astral.sh/uv/), Node 20+, an ElevenLabs account and a
 
 1. Put `ELEVENLABS_API_KEY` and `REDIS_URL` (the `rediss://` address) in `.env`.
 2. Create the agents once in your own ElevenLabs account:
-   - Create a tool from each file in `configs/tools/` with `npx -y @elevenlabs/cli@latest agents tools create --json - < configs/tools/<name>.json`.
-   - Copy `data/agents.example.json` to `data/agents.json`, fill in the four tool IDs and run `python build_agents.py`.
-   - Create the agents from `configs/upcoming_tools.json` and `configs/overdue_tools.json` with `agents create --json -`, then add their IDs to `data/agents.json`.
+   - Create a tool from each file in `agent/configs/tools/` with `npx -y @elevenlabs/cli@latest agents tools create --json - < agent/configs/tools/<name>.json`.
+   - Copy `data/agents.example.json` to `data/agents.json`, fill in the four tool IDs and run `python agent/build_agents.py`.
+   - Create the agents from `agent/configs/upcoming_tools.json` and `agent/configs/overdue_tools.json` with `agents create --json -`, then add their IDs to `data/agents.json`.
    - The Saavi voice must be in your ElevenLabs voices. It is a Voice Library voice, so this needs a paid plan.
 3. Run `uv run python -m server.app` and open http://127.0.0.1:8000.
 4. Choose a borrower and start the call. The page shows that borrower's verification answers for whoever is playing them.
@@ -68,12 +68,13 @@ Each call ends with a record on the page, also appended to `data/outcomes.jsonl`
 
 | Path | What it is |
 |---|---|
-| `prompt_tools.md` | Saavi's instructions |
-| `build_agents.py` | Voice, turn-taking and tool settings; writes `configs/` |
+| `agent/prompts/tools.md` | Saavi's instructions |
+| `agent/build_agents.py` | Voice, turn-taking and tool settings; writes `agent/configs/` |
 | `data/borrowers.json` | Six mock borrowers |
 | `server/` | Rules, Redis storage, mock SMS and the web API |
 | `web/` | Demo page and mock payment page |
 | `tests/server/` | Automated code tests |
-| `tests/tools/sim.py` | Simulation runner (LLM plays the borrower) |
+| `tests/simulations/` | Simulation scenarios and runners (LLM plays the borrower) |
+| `evals/` | Scenarios, report and latency script |
 
-`prompt.md`, `configs/upcoming.json` and `configs/overdue.json` are the first version, without tools.
+`agent/prompts/no_tools.md`, `agent/configs/upcoming.json` and `agent/configs/overdue.json` are the first version, without tools.

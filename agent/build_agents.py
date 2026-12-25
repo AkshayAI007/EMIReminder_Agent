@@ -1,14 +1,15 @@
 """Generate the ElevenLabs configs for the Lumen Finance EMI reminder demo.
 
-Usage: python build_agents.py   -> writes configs/upcoming.json and configs/overdue.json (no tools),
-       configs/tools/*.json, and configs/*_tools.json once data/agents.json holds the tool IDs.
+Usage: python agent/build_agents.py -> writes agent/configs/upcoming.json and overdue.json (no tools),
+       agent/configs/tools/*.json, and agent/configs/*_tools.json once data/agents.json holds the tool IDs.
 The tool agents get each borrower from data/borrowers.json at call time. SCENARIOS only fills the no-tool agents.
 """
 
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).parent
+HERE = Path(__file__).parent
+ROOT = HERE.parent
 SAAVI = "LWFgMHXb8m0uANBUpzlq"  # Saavi - Firm, Polite and Professional
 
 SCENARIOS = {
@@ -201,7 +202,7 @@ def build(scenario: dict, tool_ids: list | None = None) -> dict:
             "disable_first_message_interruptions": not tool_ids,
             "max_conversation_duration_message": "माफ़ कीजिए, अभी मुझे कॉल यहीं रोकनी होगी। आपके समय के लिए धन्यवाद।",
             "prompt": {
-                "prompt": (ROOT / ("prompt_tools.md" if tool_ids else "prompt.md")).read_text(
+                "prompt": (HERE / "prompts" / ("tools.md" if tool_ids else "no_tools.md")).read_text(
                     encoding="utf-8"
                 ),
                 "llm": "gemini-3.5-flash",
@@ -311,7 +312,7 @@ def build(scenario: dict, tool_ids: list | None = None) -> dict:
 
 
 def write(name: str, data: dict):
-    path = ROOT / "configs" / name
+    path = HERE / "configs" / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     print("wrote", path)
