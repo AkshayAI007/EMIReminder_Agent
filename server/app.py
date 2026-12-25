@@ -20,7 +20,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from server import borrowers
 from server.rules import TOOLS, outcome_record
 from server.sms import send_demo_sms
-from server.store import INDIA, NotFound, Store
+from server.store import INDIA, NoFollowUp, NotFound, Store
 
 ROOT = Path(__file__).parent.parent
 PORT = 8000
@@ -57,7 +57,9 @@ def create_app(store: Store) -> FastAPI:
         origin = request.headers.get("origin")
         if origin and origin != f"http://{request.headers.get('host')}":
             return JSONResponse({"error": "Not allowed."}, 403)
-        return await call_next(request)
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-cache"  # or a browser keeps running the previous page files
+        return response
 
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
@@ -70,6 +72,10 @@ def create_app(store: Store) -> FastAPI:
     def not_found(request, error):
         return JSONResponse({"error": "Not found or expired."}, 404)
 
+    @app.exception_handler(NoFollowUp)
+    def no_follow_up(request, error):
+        return JSONResponse({"error": "This call does not need a follow-up."}, 409)
+
     @app.get("/api/config")
     def config():
         store.ping()
@@ -78,6 +84,20 @@ def create_app(store: Store) -> FastAPI:
             "agents": read_json("agents.json").get("agents", {}),
             "borrowers": [borrowers.details(b, today) for b in store.borrowers.values()],
         }
+
+    @app.get("/api/preview-config")
+    def preview_config():
+        """Keep the silent walkthrough available when the live store is unreachable."""
+        today = datetime.now(INDIA).date()
+        return {"borrowers": [borrowers.details(b, today) for b in store.borrowers.values()]}
+
+    @app.get("/api/log")
+    def call_log():
+        return {"calls": store.list_calls()}
+
+    @app.post("/api/calls/{conv_id}/handled")
+    def handled(conv_id: ConvId):
+        return {"handled_at": store.mark_handled(conv_id)}
 
     @app.post("/api/calls")
     def start(body: StartCall):

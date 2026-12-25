@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 
 import fakeredis
 import pytest
@@ -91,3 +92,83 @@ def test_borrowers_and_relative_dates(client):
         and d["variables"]["due_date_en"] == "twenty-ninth December"
     )
     assert len(borrowers.HINDI) == len(borrowers.ENGLISH) == 31
+
+
+def test_preview_config_does_not_need_redis_or_expose_agent_ids():
+    class Down:
+        def ping(self):
+            raise redis.ConnectionError("offline")
+
+    app = create_app(Store(Down(), send_demo_sms, "http://127.0.0.1:8000", borrowers.load()))
+    with TestClient(app, base_url="http://127.0.0.1:8000") as c:
+        assert c.get("/api/config").status_code == 503
+        response = c.get("/api/preview-config")
+        assert response.status_code == 200
+        data = response.json()
+        assert len(data["borrowers"]) == 6
+        assert "agents" not in data
+        assert "phone" not in data["borrowers"][0]
+
+
+def start(client, conv_id, borrower_id):
+    body = {"conversation_id": conv_id, "borrower_id": borrower_id}
+    assert client.post("/api/calls", json=body).status_code == 200
+
+
+def send(client, conv_id, name, **args):
+    return client.post(f"/api/calls/{conv_id}/tools/{name}", json=args).json()
+
+
+def test_log_is_empty_before_any_call(client):
+    assert client.get("/api/log").json() == {"calls": []}
+
+
+def test_log_lists_calls_newest_first_with_their_results(client):
+    start(client, "conv_a", "B001")
+    send(client, "conv_a", "confirm_identity", result="confirmed", mobile_last4="4242")
+    send(client, "conv_a", "send_payment_link")
+    client.post("/api/calls/conv_a/end", json={"reason": "agent"})
+    start(client, "conv_b", "B004")
+
+    response = client.get("/api/log")
+    newest, oldest = response.json()["calls"]
+    assert (newest["conversation_id"], newest["stage"], newest["ended_at"]) == ("conv_b", "started", None)
+    assert (oldest["name"], oldest["amount"], oldest["loan_type"]) == ("Rahul Mehta", 8450, "personal loan")
+    assert oldest["verified"] is True and oldest["outcome"] == "payment_link_sent"
+    assert oldest["link_status"] == "sent" and oldest["seconds"] >= 0
+    assert "+91" not in response.text and "1990-08-15" not in response.text and "4242" not in response.text
+
+
+def test_follow_up_can_be_marked_handled_once(client):
+    start(client, "conv_a", "B004")
+    send(client, "conv_a", "confirm_identity", result="confirmed", mobile_last4="7890")
+    send(client, "conv_a", "save_outcome", outcome="cannot_pay", reason="job loss")
+
+    first = client.post("/api/calls/conv_a/handled")
+    assert first.status_code == 200 and first.json()["handled_at"]
+    assert client.post("/api/calls/conv_a/handled").json() == first.json()
+    row = client.get("/api/log").json()["calls"][0]
+    assert (row["escalate_to_human"], row["reason"], row["handled_at"]) == (
+        True,
+        "job loss",
+        first.json()["handled_at"],
+    )
+    events = client.get("/api/calls/conv_a").json()["events"]
+    assert [e["type"] for e in events].count("handled") == 1
+
+
+def test_only_calls_needing_a_person_can_be_handled(client):
+    start(client, "conv_a", "B001")
+    assert client.post("/api/calls/conv_a/handled").status_code == 409
+    assert client.post("/api/calls/nope/handled").status_code == 404
+
+
+def test_browser_must_revalidate_page_files(client):
+    for path in ["/", "/style.css", "/app.js", "/js/call.js", "/pay.js", "/api/preview-config"]:
+        assert client.get(path).headers["cache-control"] == "no-cache", path
+
+
+def test_pages_ask_for_versioned_files_so_stale_copies_are_skipped(client):
+    assert 'href="/style.css?v=3"' in client.get("/").text and 'src="/app.js?v=3"' in client.get("/").text
+    page = (Path(__file__).parents[2] / "web" / "pay.html").read_text(encoding="utf-8")
+    assert 'href="/style.css?v=3"' in page and 'src="/pay.js?v=2"' in page

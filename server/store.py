@@ -21,6 +21,10 @@ class NotFound(Exception):
     pass
 
 
+class NoFollowUp(Exception):
+    pass
+
+
 def now() -> datetime:
     return datetime.now(UTC)
 
@@ -182,6 +186,54 @@ class Store:
         if not call:
             raise NotFound(conv_id)
         return call | {"stage": rules.view_stage(call, now())}
+
+    def list_calls(self, limit: int = 200) -> list[dict]:
+        """The calls still held in Redis, newest first. Holds no phone numbers or verification answers."""
+        loans = list(self.borrowers.items())
+        with self.redis.pipeline(transaction=False) as pipe:  # one round trip, not one per call
+            for _, loan in loans:
+                pipe.lrange(f"loan:{loan['loan_id']}:calls", 0, limit - 1)
+            found = [(who, loan, c) for (who, loan), ids in zip(loans, pipe.execute()) for c in ids]
+            for *_, conv_id in found:
+                pipe.hgetall(f"call:{conv_id}")
+            calls = pipe.execute()
+        rows = [  # the history list outlives the calls in it
+            self._row(conv_id, who, loan, call) for (who, loan, conv_id), call in zip(found, calls) if call
+        ]
+        return sorted(rows, key=lambda row: row["started_at"], reverse=True)[:limit]
+
+    def _row(self, conv_id: str, borrower_id: str, loan: dict, call: dict) -> dict:
+        started, ended = call["started_at"], call.get("ended_at")
+        seconds = (datetime.fromisoformat(ended) - datetime.fromisoformat(started)) if ended else None
+        return {
+            "conversation_id": conv_id,
+            "name": loan["name"],
+            "loan_type": loan["loan_type"],
+            "amount": loan["amount"],
+            "started_at": started,
+            "ended_at": ended,
+            "seconds": None if seconds is None else int(seconds.total_seconds()),
+            "stage": rules.view_stage(call, now()),
+            **{k: call.get(k) or None for k in ("link_status", "reason", "callback", "handled_at")},
+            "callback_time": call.get("callback_time") or call.get("better_time") or None,
+            **rules.outcome_record(call),
+            "borrower_id": borrower_id,
+        }
+
+    def mark_handled(self, conv_id: str) -> str:
+        """Record, once, that a person has followed up on a call that asked for one."""
+
+        def decide(call, pipe):
+            if call.get("handled_at"):
+                return call["handled_at"]
+            if not rules.outcome_record(call)["escalate_to_human"]:
+                raise NoFollowUp(conv_id)
+            at = now().isoformat()
+            pipe.hset(f"call:{conv_id}", "handled_at", at)
+            self._event(pipe, conv_id, "handled")
+            return at
+
+        return self._change(conv_id, decide)
 
     def events(self, conv_id: str) -> list[dict]:
         rows = self.redis.xrange(f"call:{conv_id}:events")

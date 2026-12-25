@@ -13,13 +13,24 @@ You need [uv](https://docs.astral.sh/uv/), Node 20+, an ElevenLabs account and a
    - Create the agents from `agent/configs/upcoming_tools.json` and `agent/configs/overdue_tools.json` with `agents create --json -`, then add their IDs to `data/agents.json`.
    - The Saavi voice must be in your ElevenLabs voices. It is a Voice Library voice, so this needs a paid plan.
 3. Run `uv run python -m server.app` and open http://127.0.0.1:8000.
-4. Choose a borrower and start the call. The page shows that borrower's verification answers for whoever is playing them.
+4. On the **Call** screen, choose a borrower and start a call. The answers that pass their identity check are shown beside it.
+
+## The page
+
+| Screen | What it shows |
+|---|---|
+| **Call** | Borrower queue, live transcript with server-confirmed actions inline, what the server currently permits, the borrower's phone and the outcome record |
+| **Log** | Live calls from the last seven days, with totals, filters, search and each call's server timeline |
+| **Follow-ups** | Calls the rules marked for a person (dispute, hardship, stop request, callback), with a "mark as handled" action |
+
+The **silent preview** is a scripted example that uses no microphone, ElevenLabs credits or Redis writes, so it does not appear in the log. It still works if Redis becomes unreachable while the server is running. Transcripts stay in the browser tab and are never stored on the server: download the record before choosing another borrower.
 
 Agent IDs are left out of this repository because anyone holding them could place calls on the owner's credits.
 
 | Check | Command |
 |---|---|
 | Rules, storage, web and outcome record tests | `uv run pytest` |
+| The page in a real browser, with a stand-in voice service and in-memory Redis | `uv run --with playwright python tests/web/smoke.py` |
 | A full call sequence against the real Redis | `uv run python -m tests.server.live_redis` |
 | Transcripts and latency of recent calls (no credits) | `uv run python evals/latency.py` |
 
@@ -72,7 +83,7 @@ Each call ends with a record on the page, also appended to `data/outcomes.jsonl`
 | `agent/build_agents.py` | Voice, turn-taking and tool settings; writes `agent/configs/` |
 | `data/borrowers.json` | Six mock borrowers |
 | `server/` | Rules, Redis storage, mock SMS and the web API |
-| `web/` | Demo page and mock payment page |
+| `web/` | The page (`app.js` and `js/`), the mock payment page and local fonts |
 | `tests/server/` | Automated code tests |
 | `tests/simulations/` | Simulation scenarios and runners (LLM plays the borrower) |
 | `evals/` | Scenarios, report and latency script |

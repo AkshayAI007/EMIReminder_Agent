@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo payment</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="/style.css">
+<title>Lumen Finance · Demo payment</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body class="pay">
 <main>
-  <section>
-    <p class="tag">Demo payment, no money is taken</p>
-    <h1>Lumen Finance EMI</h1>
-    <p id="who"></p>
-    <p id="amount" class="amount"></p>
-    <button id="pay" type="button" hidden>Pay</button>
+  <p class="brand">Lumen Finance</p>
+  <section class="card payment-card">
+    <span class="chip warn">Sandbox · no money is taken</span>
+    <h1>Your EMI</h1>
+    <p id="amount" class="amount">—</p>
+    <p id="who" class="muted"></p>
+    <button id="pay" class="button primary" type="button" hidden>Complete demo payment</button>
     <p id="status" role="status">Loading</p>
   </section>
+  <p class="fine">A sample payment page. No bank details are asked for.</p>
 </main>
-<script type="module" src="/pay.js"></script>
+<script type="module" src="/pay.js?v=2"></script>
 </body>
 </html>

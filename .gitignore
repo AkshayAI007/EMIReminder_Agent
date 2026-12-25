@@ -11,6 +11,8 @@ tests/simulations/test_ids.json
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+artifacts/
 tests/simulations/results.json
 data/outcomes.jsonl
 docs/superpowers/plans/
+.superpowers/

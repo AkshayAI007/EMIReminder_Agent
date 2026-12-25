@@ -1,55 +1,191 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumen Finance EMI reminder demo</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f6f3">
+  <meta name="description" content="Saavi, the EMI reminder agent for Lumen Finance.">
+  <title>Saavi · Lumen Finance</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/geist.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
-<header>
-  <h1>Lumen Finance</h1>
-  <p>EMI reminder call, demo with sample customer data</p>
-</header>
-<main>
-  <section aria-labelledby="call-h">
-    <h2 id="call-h">Call</h2>
-    <label for="borrower">Borrower</label>
-    <select id="borrower"></select>
-    <p id="card"></p>
-    <button id="toggle" type="button">Start call</button>
-    <p id="status" role="status">Ready</p>
-    <p id="error" role="alert"></p>
-    <ol id="transcript" aria-label="Transcript"></ol>
-  </section>
-  <section aria-labelledby="phone-h">
-    <h2 id="phone-h">Customer's phone</h2>
-    <div class="phone">
-      <p id="no-sms">No messages</p>
-      <div id="sms" hidden>
-        <p class="tag">Demo SMS</p>
-        <p id="sms-text"></p>
-        <a id="sms-link" target="_blank" rel="noopener">Open payment link</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#call"><img src="/favicon.svg" alt="" width="26" height="26">Saavi</a>
+    <nav aria-label="Views">
+      <a href="#call" data-view="call">Call</a>
+      <a href="#log" data-view="log">Log</a>
+      <a href="#followups" data-view="followups">Follow-ups <span id="followup-count" class="count" hidden>0</span></a>
+    </nav>
+    <div class="topbar-end">
+      <span class="chip sandbox"><i></i>Sandbox</span>
+      <button class="link-button" type="button" data-dialog="guide">How to test</button>
+      <button class="link-button" type="button" data-dialog="agent">Agent details</button>
+      <span class="org">Lumen Finance</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Call -->
+    <div id="view-call" class="view call-layout">
+      <aside class="queue" aria-label="Borrowers">
+        <div id="queue"><p class="muted pad">Loading borrowers</p></div>
+      </aside>
+
+      <section class="stage card" aria-labelledby="customer-name">
+        <header class="stage-head">
+          <div class="stage-who">
+            <h1 id="customer-name">Getting ready</h1>
+            <p class="status-line"><span id="live-dot" class="dot"></span><span id="duration" class="mono" aria-label="Call duration">00:00</span><span id="status" role="status">Connecting to the server</span></p>
+          </div>
+          <div class="stage-actions">
+            <button id="preview" class="button" type="button" disabled>Silent preview</button>
+            <button id="toggle" class="button primary" type="button" disabled>Start call</button>
+          </div>
+        </header>
+        <p id="error" class="notice bad" role="alert" hidden></p>
+        <div id="scroller" class="stage-body">
+          <div id="briefing" class="briefing">
+            <section class="opener">
+              <h2>Saavi will open with</h2>
+              <p id="opener" dir="auto">—</p>
+              <small>Nothing about the loan is said until the identity check passes.</small>
+            </section>
+            <section>
+              <h2>Where this instalment sits</h2>
+              <div id="ruler" class="ruler"></div>
+            </section>
+            <section>
+              <h2>Earlier calls with this borrower</h2>
+              <ul id="history" class="history"></ul>
+              <p id="history-empty" class="empty">No calls in the last seven days.</p>
+            </section>
+          </div>
+          <ol id="transcript" class="transcript" aria-label="Conversation" aria-live="polite" aria-relevant="additions" hidden></ol>
+          <div id="meter" class="meter" hidden><div id="bars" class="bars" aria-hidden="true"></div><span id="speaker"></span></div>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="Call details">
+        <div class="card panel">
+          <section>
+            <div class="card-head"><h2>Instalment</h2><span id="due-chip" class="chip">—</span></div>
+            <p id="loan-amount" class="amount">—</p>
+            <p class="loan-line"><span id="loan-type">—</span> · <span id="loan-id" class="mono">—</span></p>
+            <dl class="pairs">
+              <dt>Due date</dt><dd id="due-date">—</dd>
+              <dt>Language</dt><dd id="language">—</dd>
+            </dl>
+          </section>
+          <section class="roleplay">
+            <div class="card-head"><h2>Your answers as the borrower</h2></div>
+            <div class="answers">
+              <div><span>Mobile, last 4</span><strong id="mobile-answer">—</strong></div>
+              <div><span>Date of birth</span><strong id="dob-answer">—</strong></div>
+            </div>
+          </section>
+          <section>
+            <div class="card-head"><h2>What the server allows</h2></div>
+            <ul class="gates">
+              <li id="gate-identity"><span>Identity check</span><b>Waiting</b></li>
+              <li id="gate-link"><span>Send payment link</span><b>Locked</b></li>
+              <li id="gate-outcome"><span>Record an outcome</span><b>Locked</b></li>
+              <li id="gate-callback"><span>Request a callback</span><b>Locked</b></li>
+            </ul>
+          </section>
+        </div>
+
+        <section id="phone-card" class="card" hidden>
+          <div class="card-head"><h2>Borrower's phone</h2><span class="fine">No real SMS</span></div>
+          <div id="sms" class="sms" hidden>
+            <span class="fine">Lumen Finance</span>
+            <p id="sms-text"></p>
+            <a id="sms-link" class="button small" target="_blank" rel="noopener">Open payment page</a>
+            <button id="preview-pay" class="button small" type="button" hidden>Try sample payment</button>
+          </div>
+        </section>
+
+        <section id="record-card" class="card" hidden>
+          <div class="card-head"><h2>Outcome record</h2><button id="export" class="link-button" type="button" disabled>Download</button></div>
+          <dl id="facts" class="pairs" hidden></dl>
+          <details id="json" hidden><summary>View JSON</summary><pre id="record"></pre></details>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Log -->
+    <div id="view-log" class="view page" hidden>
+      <div class="page-head">
+        <div><h1>Call log</h1><p>Live calls from the last seven days. Silent previews are not recorded.</p></div>
+        <button class="button" type="button" data-refresh>Refresh</button>
+      </div>
+      <p class="notice bad" data-log-error role="alert" hidden></p>
+      <div class="card band">
+        <div class="figure"><span>Calls</span><strong id="stat-calls">–</strong><small>last 7 days</small></div>
+        <div class="figure"><span>Identity verified</span><strong id="stat-verified">–</strong><small>passed the server check</small></div>
+        <div class="figure"><span>Promised to pay</span><strong id="stat-promised">–</strong><small id="stat-promised-note">latest call per borrower</small></div>
+        <div class="figure person"><span>Waiting for a person</span><strong id="stat-person">–</strong><a href="#followups">Open follow-ups</a></div>
+        <div class="spread"><span>How calls ended</span><div id="dist" class="dist"></div><ul id="legend" class="legend"></ul></div>
+      </div>
+      <div class="card table-card">
+        <div class="toolbar">
+          <div id="filters" class="segmented" role="group" aria-label="Filter calls">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="good" aria-pressed="false">Resolved</button>
+            <button type="button" data-filter="warn" aria-pressed="false">Needs a person</button>
+            <button type="button" data-filter="muted" aria-pressed="false">Not reached</button>
+          </div>
+          <input id="search" type="search" placeholder="Search borrower or note" aria-label="Search borrower or note">
+        </div>
+        <table>
+          <thead><tr><th>Called</th><th>Borrower</th><th class="right">Amount</th><th>Outcome</th><th>Promised</th><th>Link</th><th class="right">Length</th></tr></thead>
+          <tbody id="log-body"></tbody>
+        </table>
+        <p id="log-empty" class="empty roomy">Loading calls</p>
       </div>
     </div>
-  </section>
-  <section aria-labelledby="state-h">
-    <h2 id="state-h">Live state from Redis</h2>
-    <ol id="stages">
-      <li data-stage="started">Started</li>
-      <li data-stage="identity_confirmed">Identity confirmed</li>
-      <li data-stage="outcome_saved">Outcome saved</li>
-      <li data-stage="ended">Ended</li>
+
+    <!-- Follow-ups -->
+    <div id="view-followups" class="view page" hidden>
+      <div class="page-head">
+        <div><h1>Follow-ups</h1><p>Disputes, hardship, stop requests and callbacks. The server decides what lands here, not the model.</p></div>
+        <button class="button" type="button" data-refresh>Refresh</button>
+      </div>
+      <p class="notice bad" data-log-error role="alert" hidden></p>
+      <div id="followups-open" class="tickets"></div>
+      <p id="followups-empty" class="card empty roomy" hidden>Nothing is waiting for a person.</p>
+      <section id="handled-section" hidden>
+        <h2 class="section-title">Handled</h2>
+        <div id="followups-done" class="tickets done"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head"><div><h2 id="drawer-title"></h2><p id="drawer-sub" class="muted"></p></div><button class="button small" type="button" data-close>Close</button></div>
+    <div id="drawer-body"></div>
+  </dialog>
+
+  <dialog id="info-dialog" class="modal" aria-labelledby="info-title">
+    <div class="drawer-head"><h2 id="info-title"></h2><button class="button small" type="button" data-close>Close</button></div>
+    <div id="info-body"></div>
+  </dialog>
+
+  <template id="guide-template">
+    <ol class="guide">
+      <li><strong>Pick a borrower</strong> from the queue. Three are due soon and three are overdue.</li>
+      <li><strong>Start the call</strong>, allow your microphone and answer as that person. Your answers are on the right.</li>
+      <li><strong>Push her</strong>: give a wrong answer, mention a job loss, dispute the amount, switch language or ask for a callback.</li>
+      <li><strong>Check the result</strong> in the log, and close any follow-up.</li>
     </ol>
-    <dl id="facts"></dl>
-    <h3>Outcome record</h3>
-    <pre id="record">Appears when the call starts</pre>
-    <h3>Events</h3>
-    <ol id="events"></ol>
-  </section>
-</main>
-<script src="/vendor/elevenlabs.js"></script>
-<script type="module" src="/app.js"></script>
+    <p class="fine">The silent preview is a scripted example. It uses no microphone, voice credits or server records.</p>
+  </template>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/vendor/elevenlabs.js"></script>
+  <script type="module" src="/app.js?v=3"></script>
 </body>
 </html>
